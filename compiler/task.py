@@ -2,6 +2,7 @@
 
 import json
 import os
+import re
 import subprocess
 import sys
 from threading import Lock
@@ -86,12 +87,15 @@ def compile_catalog(payload):
 
     PostgresVDB.__init__ = initialize_vectors
 
+    from auto_ontology.catalog.table_filter import TableFilter
     from auto_ontology.connectors.registry import create_connector
     from auto_ontology.dal import terms as vendor_terms
     from auto_ontology.ingestion_service.ingest import run_ingest
     from auto_ontology.semantic.compile import run_semantic_compilation
 
-    source = create_connector(os.environ["CONNECTION_STRINGS"])
+    smoke = os.getenv("REALBENCH_COMPILER_DEBUG") == "1" and payload.get("smoke")
+    table_filter = TableFilter(allow=re.compile(r"^shipments$")) if smoke else None
+    source = create_connector(os.environ["CONNECTION_STRINGS"], table_filter=table_filter)
     started = monotonic()
     try:
         run_ingest(source)
@@ -110,7 +114,7 @@ def compile_catalog(payload):
     for term in terms:
         attributes = vendor_terms.fetch_column_attributes_by_term_id(term["id"])
         exported.append({**term, "attributes": attributes})
-    return {"state": "ready", "ingest_seconds": round(ingested - started, 2),
+    return {"state": "ready", "scope": "smoke" if smoke else "full", "ingest_seconds": round(ingested - started, 2),
             "compile_seconds": round(monotonic() - ingested, 2), "table_visits": visits, "terms": exported,
             "model_calls": len(calls), "model_errors": len(failures),
             "embedding_model": os.getenv("EMBED_MODEL", ""), "embedding_dimensions": dimensions,
