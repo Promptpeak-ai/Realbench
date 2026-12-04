@@ -55,6 +55,10 @@ function start() {
       <ul class="lines">${Object.values(meta.tracks).map(track => `<li>${e(track)}</li>`).join("")}</ul>
     </section></div>`;
   const form = document.querySelector("#start-form");
+  if (meta.preview) {
+    document.querySelector("#notice").textContent = "Private preview · demo runs only";
+    [...form.elements.provider.options].forEach(option => { option.disabled = option.value !== "demo"; });
+  }
   form.elements.provider.onchange = () => { form.elements.model.value = form.elements.provider.value === "demo" ? "realbench-demo" : ""; };
   form.onsubmit = async event => {
     event.preventDefault();
@@ -264,6 +268,12 @@ async function integrations(token) {
     catch (failure) { error(failure.message); }
   }
   infrastructureStatus(infra);
+  if (meta.preview) {
+    form.querySelectorAll("[data-credential], [data-clear], [data-check], #pull-model, #prepare-ontology").forEach(control => {
+      control.disabled = true;
+    });
+    error("Private preview · credentials, model downloads and live connections are disabled.");
+  }
   document.querySelector("#pull-model").onclick = () => setup("pull", document.querySelector("#ollama-name").value);
   document.querySelector("#prepare-ontology").onclick = () => setup("ontology");
   document.querySelector("#refresh-infra").onclick = refreshInfrastructure;

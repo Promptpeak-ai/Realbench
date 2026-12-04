@@ -1,6 +1,8 @@
 name: Live local ontology build
 on:
   workflow_dispatch:
+env:
+  REALBENCH_COMPILER_DEBUG: "1"
 jobs:
   ontology:
     runs-on: ubuntu-latest

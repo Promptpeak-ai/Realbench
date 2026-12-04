@@ -85,6 +85,7 @@ services:
       POSTGRES_PASSWORD: ontology
       POSTGRES_DATABASE: ontology
       REALBENCH_TEMPLATE_DB: ontology
+      REALBENCH_COMPILER_DEBUG: ${REALBENCH_COMPILER_DEBUG:-0}
       CONNECTION_STRINGS: postgresql://bench_reader:bench_reader@postgres:5432/cronus
       DEFAULT_MODELS_ENDPOINT: http://ollama:11434/v1
       DEFAULT_MODELS_MODEL: ${ONTOLOGY_CHAT_MODEL:-qwen3:4b}

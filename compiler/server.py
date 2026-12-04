@@ -2,6 +2,7 @@
 
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 import json
+import os
 import re
 import subprocess
 import sys
@@ -44,6 +45,8 @@ class Handler(BaseHTTPRequestHandler):
                 input=json.dumps(payload), stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True, timeout=1100,
             )
             if execution.returncode:
+                if os.getenv("REALBENCH_COMPILER_DEBUG") == "1":
+                    print(execution.stderr[-12000:], file=sys.stderr, flush=True)
                 error = execution.stdout.strip().splitlines()[-1] if execution.stdout.strip() else ""
                 detail = error.removeprefix("REALBENCH_ERROR: ") if error.startswith("REALBENCH_ERROR: ") else "NVIDIA compiler could not finish"
                 return self.send(200, {"state": "blocked", "detail": detail})

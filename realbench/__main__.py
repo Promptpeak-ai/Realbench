@@ -2,6 +2,7 @@
 
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 import json
+import os
 from pathlib import Path
 import sys
 from urllib.parse import parse_qs, urlsplit
@@ -13,6 +14,7 @@ from .connectors import Blocked
 from . import provision
 from .storage import initialize, journal, read_settings, table_preview, secret_values, SECRET_NAMES
 
+PREVIEW = os.getenv("REALBENCH_PREVIEW") == "1"
 WEB = Path(__file__).resolve().parent.parent / "web"
 PROVIDERS = {"demo", "local", "openai", "anthropic", "openrouter"}
 ASSETS = {"/": ("index.html", "text/html"), "/style.css": ("style.css", "text/css"), "/app.js": ("app.js", "text/javascript")}
@@ -99,7 +101,7 @@ class Handler(BaseHTTPRequestHandler):
             if path == "/api/health":
                 return self.send({"status": "ok"})
             if path == "/api/meta":
-                return self.send({"version": VERSION, "cases": len(CASES), "tracks": LABELS, "attempts": ATTEMPTS})
+                return self.send({"version": VERSION, "cases": len(CASES), "tracks": LABELS, "attempts": ATTEMPTS, "preview": PREVIEW})
             if path == "/api/infrastructure":
                 return self.send(provision.status())
             if path == "/api/settings":
@@ -139,12 +141,16 @@ class Handler(BaseHTTPRequestHandler):
             if not isinstance(data, dict):
                 raise ValueError("Expected an object")
             if self.path == "/api/infrastructure":
+                if PREVIEW:
+                    return self.send({"error": "Model setup is disabled in this preview"}, 403)
                 provision.start(data.get("action"), data.get("model", ""))
                 return self.send({"status": "accepted"}, 202)
             if self.path == "/api/runs":
                 provider, model = data.get("provider"), data.get("model", "")
                 if provider not in PROVIDERS or not isinstance(model, str) or not 1 <= len(model.strip()) <= 160:
                     raise ValueError("A supported provider and a model identifier are required")
+                if PREVIEW and provider != "demo":
+                    return self.send({"error": "This mobile preview runs in demo mode"}, 403)
                 id = uuid4().hex[:12]
                 with journal() as db:
                     db.execute("INSERT INTO runs (id,state,provider,model,plan,total,settings) VALUES (?,?,?,?,?,?,?)",
@@ -178,11 +184,15 @@ class Handler(BaseHTTPRequestHandler):
                     credentials = data.get("credentials", {})
                     if not isinstance(credentials, dict):
                         raise ValueError("Invalid credential request")
+                    if PREVIEW and credentials:
+                        return self.send({"error": "Credential storage is disabled in this preview"}, 403)
                     secret_values(credentials)
                     db.execute("INSERT INTO settings (key,value) VALUES ('integrations',?) "
                                "ON CONFLICT(key) DO UPDATE SET value=excluded.value", (json.dumps(settings),))
                 return self.send(public_settings(settings))
             if self.path == "/api/integrations/check":
+                if PREVIEW:
+                    return self.send({"error": "Live integration checks are disabled in this preview"}, 403)
                 kind = data.get("integration")
                 if kind not in {"bc", "ao"}:
                     raise ValueError("Choose Business Central or Auto Ontology")
@@ -202,7 +212,9 @@ def main():
         work()
         return
     initialize()
-    ThreadingHTTPServer(("0.0.0.0", 8080), Handler).serve_forever()
+    host = os.getenv("REALBENCH_HOST", "0.0.0.0")
+    port = int(os.getenv("REALBENCH_HTTP_PORT", "8080"))
+    ThreadingHTTPServer((host, port), Handler).serve_forever()
 
 if __name__ == "__main__":
     main()
