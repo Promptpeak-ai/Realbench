@@ -27,8 +27,8 @@ function heading(title, description) {
     <h1>${e(title)}</h1><p class="lead">${e(description)}</p></header>`;
 }
 
-function table(columns, rows) {
-  return `<div class="scroller"><table><thead><tr>${columns.map(value => `<th scope="col">${e(value)}</th>`).join("")}</tr></thead>
+function table(label, columns, rows) {
+  return `<div class="scroller" role="region" aria-label="${e(label)}" tabindex="0"><table><thead><tr>${columns.map(value => `<th scope="col">${e(value)}</th>`).join("")}</tr></thead>
   <tbody>${rows.map(row => `<tr>${row.map(value => `<td>${value}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`;
 }
 
@@ -123,7 +123,7 @@ function start() {
         </fieldset>
       </div>
       <details class="run-plan">
-        <summary>CRONUS test plan <span class="muted">· ${meta.parallelism} parallel workers</span></summary>
+        <summary>CRONUS test plan ${meta.parallelism ? `<span class="muted">· ${meta.parallelism} parallel workers</span>` : ""}</summary>
         <ul class="plan-list">${tracks.map(track => `<li>${e(track)}</li>`).join("")}</ul>
       </details>
       <div class="run-action"><p id="run-readiness" class="muted" aria-live="polite"></p>
@@ -278,7 +278,7 @@ async function report(token, id) {
     </div>` +
     metrics([[count, "Stable cases"], [run.done + "/" + run.total, "Processed attempts"], [p95, "p95 scored attempt"], [costs.length ? "$" + costs.reduce((a, b) => a + b, 0).toFixed(4) : "—", "Reported API cost"]]) + `
     <section class="panel"><div class="section-head"><h2>Results by test area</h2><a href="/api/runs/${e(id)}/report.md" class="btn secondary">Download Markdown ↓</a></div>
-      ${table(["Test area", "Stable rate", "Planned cases", "Failed attempts", "Skipped", "Blocked", "Errors"], run.summary.map(track => [
+      ${table("Benchmark results", ["Test area", "Stable rate", "Planned cases", "Failed attempts", "Skipped", "Blocked", "Errors"], run.summary.map(track => [
         e(track.label), score(track), track.planned, track.fail, track.skipped, track.blocked, track.error,
       ]))}
     </section>${ontologyReport(run)}<section class="panel top-gap">
@@ -338,7 +338,7 @@ async function compare(token) {
       const confirmed = await Promise.all(groups.get(picker.value).slice(0, 6).map(run => api("runs/" + encodeURIComponent(run.id) + "?detail=summary")));
       if (token !== sequence || currentRequest !== requestId) return;
       const areas = new Map(confirmed.flatMap(run => run.summary.map(track => [track.track, track.label])));
-      target.innerHTML = table(["Test area", ...confirmed.map(run => `${run.model} · ${run.provider}`)], Array.from(areas, ([key, label]) => [
+      target.innerHTML = table("Model comparison", ["Test area", ...confirmed.map(run => `${run.model} · ${run.provider}`)], Array.from(areas, ([key, label]) => [
         e(label), ...confirmed.map(run => score(run.summary.find(track => track.track === key))),
       ]));
     } catch (failure) {
@@ -359,7 +359,7 @@ async function testData(token) {
   if (source === "sql") {
     main.innerHTML += `<section class="panel"><h2>Warehouse tables</h2><label>Table
     <select id="table-name">${data.tables.map(name => `<option ${name === sqlName ? "selected" : ""}>${e(name)}</option>`).join("")}</select></label>
-    ${table(sqlView.columns, sqlView.rows.map(row => row.map(e)))}
+    ${table(sqlName, sqlView.columns, sqlView.rows.map(row => row.map(e)))}
     <div class="toolbar top-gap"><button id="prev" class="btn secondary" ${sqlOffset === 0 ? "disabled" : ""}>Previous</button>
     <span>${sqlView.total ? sqlOffset + 1 : 0}–${sqlOffset + sqlView.rows.length} of ${sqlView.total}</span>
     <button id="next" class="btn secondary" ${sqlOffset + 30 >= sqlView.total ? "disabled" : ""}>Next</button></div></section>`;
@@ -408,7 +408,7 @@ async function testData(token) {
     <input id="erp-search" type="search" placeholder="Order, customer, or invoice number"></label><div id="erp-list"></div></section>`;
     function records(query) {
       const matches = data.erp.filter(item => `${item.id} ${item.order} ${item.customer} ${item.type}`.toLowerCase().includes(query.toLowerCase()));
-      document.querySelector("#erp-list").innerHTML = table(["Record", "Type", "Order", "Customer", "Item", "Quantity", "Net EUR"],
+      document.querySelector("#erp-list").innerHTML = table("Business Central fixture records", ["Record", "Type", "Order", "Customer", "Item", "Quantity", "Net EUR"],
         matches.slice(0, 50).map(item => [item.id, item.type, item.order, item.customer, item.item, item.quantity, item.net].map(e)))
         + `<p class="muted">Showing ${Math.min(50, matches.length)} of ${matches.length} records</p>`;
     }
