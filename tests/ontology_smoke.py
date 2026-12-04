@@ -13,7 +13,7 @@ ensure_model(model)
 address = os.environ["REALBENCH_COMPILER_URL"]
 payload = {"id": "000000000001", "provider": "local", "model": model, "credentials": {},
            "smoke": os.getenv("ONTOLOGY_SMOKE_SCOPE") == "focused"}
-artifact = json.loads(request(address + "/build", payload, timeout=1130)[1])
+artifact = json.loads(request(address + "/build", payload, timeout=int(os.getenv("REALBENCH_ONTOLOGY_TIMEOUT_SECONDS", "2700")) + 30)[1])
 stats = {key: value for key, value in artifact.items() if key != "terms"}
 stats.update(term_count=len(artifact.get("terms", [])), coverage=ontology_coverage(artifact))
 print(json.dumps(stats, indent=2), flush=True)

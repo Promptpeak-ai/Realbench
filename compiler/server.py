@@ -9,6 +9,7 @@ import sys
 from threading import Lock
 
 BUILD = Lock()
+TIMEOUT_SECONDS = int(os.getenv("REALBENCH_ONTOLOGY_TIMEOUT_SECONDS", "2700"))
 
 class Handler(BaseHTTPRequestHandler):
     def send(self, code, payload):
@@ -42,7 +43,7 @@ class Handler(BaseHTTPRequestHandler):
         try:
             execution = subprocess.run(
                 [sys.executable, "-m", "compiler.task"],
-                input=json.dumps(payload), stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True, timeout=1100,
+                input=json.dumps(payload), stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True, timeout=TIMEOUT_SECONDS,
             )
             if execution.returncode:
                 if os.getenv("REALBENCH_COMPILER_DEBUG") == "1":
@@ -53,7 +54,7 @@ class Handler(BaseHTTPRequestHandler):
             output = json.loads(execution.stdout.strip().splitlines()[-1])
             self.send(200, output)
         except subprocess.TimeoutExpired:
-            self.send(200, {"state": "blocked", "detail": "NVIDIA ontology build exceeded its time budget"})
+            self.send(200, {"state": "blocked", "detail": "NVIDIA ontology build exceeded its configured time budget"})
         except (ValueError, IndexError):
             self.send(200, {"state": "blocked", "detail": "NVIDIA compiler returned an invalid catalog"})
         finally:

@@ -210,7 +210,7 @@ def build_ontology(run, credentials):
         artifact = json.loads(request(url + "/build", {
             "id": run_id, "provider": provider, "model": run["model"],
             "credentials": {secret_name: key} if key else {},
-        }, timeout=1130)[1])
+        }, timeout=int(os.getenv("REALBENCH_ONTOLOGY_TIMEOUT_SECONDS", "2700")) + 30)[1])
     except (Blocked, ValueError, KeyError) as exc:
         artifact = {"state": "blocked", "detail": str(exc) if isinstance(exc, Blocked) else "Invalid compiler response"}
     artifact["coverage"] = ontology_coverage(artifact)
