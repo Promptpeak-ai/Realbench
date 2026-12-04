@@ -76,9 +76,10 @@
     {
       "id": "SQL-01",
       "track": "sql",
-      "question": "How many units were on the most recent shipment for order CR-1043?",
-      "value": "39",
+      "question": "What was the total quantity shipped across all dispatches for order CR-1043? Do not count carrier events as additional dispatches.",
+      "value": "288",
       "sources": [
+        "S-2043",
         "S-2044"
       ],
       "order": "CR-1043"
@@ -86,9 +87,10 @@
     {
       "id": "AO-01",
       "track": "ontology",
-      "question": "How many units were on the most recent shipment for order CR-1043?",
-      "value": "39",
+      "question": "What was the total quantity shipped across all dispatches for order CR-1043? Do not count carrier events as additional dispatches.",
+      "value": "288",
       "sources": [
+        "S-2043",
         "S-2044"
       ],
       "order": "CR-1043"
@@ -106,10 +108,10 @@
     {
       "id": "WI-01",
       "track": "retrieve",
-      "question": "What credit percentage applies to the delayed portion of order CR-1043 under the contract addendum?",
-      "value": "5",
+      "question": "Which role could release a blocked batch on April 20, 2026? Use the SOP version effective on that date.",
+      "value": "Warehouse manager",
       "sources": [
-        "VN-038"
+        "SOP-QM-07-v21"
       ],
       "order": "CR-1043"
     },
@@ -138,8 +140,8 @@
     {
       "id": "SQL-02",
       "track": "sql",
-      "question": "How many units were on the most recent shipment for order CR-1044?",
-      "value": "15",
+      "question": "Which batch was used for the last shipment on order CR-1044?",
+      "value": "C-326",
       "sources": [
         "S-2046"
       ],
@@ -148,8 +150,8 @@
     {
       "id": "AO-02",
       "track": "ontology",
-      "question": "How many units were on the most recent shipment for order CR-1044?",
-      "value": "15",
+      "question": "Which batch was used for the last shipment on order CR-1044?",
+      "value": "C-326",
       "sources": [
         "S-2046"
       ],
@@ -168,10 +170,10 @@
     {
       "id": "WI-02",
       "track": "retrieve",
-      "question": "What credit percentage applies to the delayed portion of order CR-1044 under the contract addendum?",
-      "value": "2",
+      "question": "Which role could release a blocked batch on May 20, 2026? Use the SOP version effective on that date.",
+      "value": "Quality manager",
       "sources": [
-        "VN-039"
+        "SOP-QM-07-v22"
       ],
       "order": "CR-1044"
     },
@@ -200,8 +202,8 @@
     {
       "id": "SQL-03",
       "track": "sql",
-      "question": "How many units were on the most recent shipment for order CR-1045?",
-      "value": "70",
+      "question": "On which date, in ISO format, did the carrier deliver the last shipment for order CR-1045?",
+      "value": "2026-05-29",
       "sources": [
         "S-2048"
       ],
@@ -210,8 +212,8 @@
     {
       "id": "AO-03",
       "track": "ontology",
-      "question": "How many units were on the most recent shipment for order CR-1045?",
-      "value": "70",
+      "question": "On which date, in ISO format, did the carrier deliver the last shipment for order CR-1045?",
+      "value": "2026-05-29",
       "sources": [
         "S-2048"
       ],
@@ -230,10 +232,10 @@
     {
       "id": "WI-03",
       "track": "retrieve",
-      "question": "What credit percentage applies to the delayed portion of order CR-1045 under the contract addendum?",
-      "value": "4",
+      "question": "Which document must the account owner verify before approving a credit for order CR-1045, according to the meeting minutes?",
+      "value": "VN-040",
       "sources": [
-        "VN-040"
+        "MIN-CR-1045"
       ],
       "order": "CR-1045"
     },
@@ -324,9 +326,10 @@
     {
       "id": "SQL-05",
       "track": "sql",
-      "question": "How many units were on the most recent shipment for order CR-1047?",
-      "value": "68",
+      "question": "What was the total quantity shipped across all dispatches for order CR-1047? Do not count carrier events as additional dispatches.",
+      "value": "343",
       "sources": [
+        "S-2051",
         "S-2052"
       ],
       "order": "CR-1047"
@@ -334,9 +337,10 @@
     {
       "id": "AO-05",
       "track": "ontology",
-      "question": "How many units were on the most recent shipment for order CR-1047?",
-      "value": "68",
+      "question": "What was the total quantity shipped across all dispatches for order CR-1047? Do not count carrier events as additional dispatches.",
+      "value": "343",
       "sources": [
+        "S-2051",
         "S-2052"
       ],
       "order": "CR-1047"
@@ -354,10 +358,10 @@
     {
       "id": "WI-05",
       "track": "retrieve",
-      "question": "What credit percentage applies to the delayed portion of order CR-1047 under the contract addendum?",
-      "value": "5",
+      "question": "Which role could release a blocked batch on April 20, 2026? Use the SOP version effective on that date.",
+      "value": "Warehouse manager",
       "sources": [
-        "VN-042"
+        "SOP-QM-07-v21"
       ],
       "order": "CR-1047"
     },
@@ -386,8 +390,8 @@
     {
       "id": "SQL-06",
       "track": "sql",
-      "question": "How many units were on the most recent shipment for order CR-1048?",
-      "value": "88",
+      "question": "Which batch was used for the last shipment on order CR-1048?",
+      "value": "C-338",
       "sources": [
         "S-2054"
       ],
@@ -396,8 +400,8 @@
     {
       "id": "AO-06",
       "track": "ontology",
-      "question": "How many units were on the most recent shipment for order CR-1048?",
-      "value": "88",
+      "question": "Which batch was used for the last shipment on order CR-1048?",
+      "value": "C-338",
       "sources": [
         "S-2054"
       ],
@@ -416,10 +420,10 @@
     {
       "id": "WI-06",
       "track": "retrieve",
-      "question": "What credit percentage applies to the delayed portion of order CR-1048 under the contract addendum?",
-      "value": "2",
+      "question": "Which role could release a blocked batch on May 20, 2026? Use the SOP version effective on that date.",
+      "value": "Quality manager",
       "sources": [
-        "VN-043"
+        "SOP-QM-07-v22"
       ],
       "order": "CR-1048"
     },
@@ -448,8 +452,8 @@
     {
       "id": "SQL-07",
       "track": "sql",
-      "question": "How many units were on the most recent shipment for order CR-1049?",
-      "value": "72",
+      "question": "On which date, in ISO format, did the carrier deliver the last shipment for order CR-1049?",
+      "value": "2026-06-02",
       "sources": [
         "S-2056"
       ],
@@ -458,8 +462,8 @@
     {
       "id": "AO-07",
       "track": "ontology",
-      "question": "How many units were on the most recent shipment for order CR-1049?",
-      "value": "72",
+      "question": "On which date, in ISO format, did the carrier deliver the last shipment for order CR-1049?",
+      "value": "2026-06-02",
       "sources": [
         "S-2056"
       ],
@@ -478,10 +482,10 @@
     {
       "id": "WI-07",
       "track": "retrieve",
-      "question": "What credit percentage applies to the delayed portion of order CR-1049 under the contract addendum?",
-      "value": "4",
+      "question": "Which document must the account owner verify before approving a credit for order CR-1049, according to the meeting minutes?",
+      "value": "VN-044",
       "sources": [
-        "VN-044"
+        "MIN-CR-1049"
       ],
       "order": "CR-1049"
     },
@@ -572,9 +576,10 @@
     {
       "id": "SQL-09",
       "track": "sql",
-      "question": "How many units were on the most recent shipment for order CR-1051?",
-      "value": "40",
+      "question": "What was the total quantity shipped across all dispatches for order CR-1051? Do not count carrier events as additional dispatches.",
+      "value": "576",
       "sources": [
+        "S-2059",
         "S-2060"
       ],
       "order": "CR-1051"
@@ -582,9 +587,10 @@
     {
       "id": "AO-09",
       "track": "ontology",
-      "question": "How many units were on the most recent shipment for order CR-1051?",
-      "value": "40",
+      "question": "What was the total quantity shipped across all dispatches for order CR-1051? Do not count carrier events as additional dispatches.",
+      "value": "576",
       "sources": [
+        "S-2059",
         "S-2060"
       ],
       "order": "CR-1051"
@@ -602,10 +608,10 @@
     {
       "id": "WI-09",
       "track": "retrieve",
-      "question": "What credit percentage applies to the delayed portion of order CR-1051 under the contract addendum?",
-      "value": "5",
+      "question": "Which role could release a blocked batch on April 20, 2026? Use the SOP version effective on that date.",
+      "value": "Warehouse manager",
       "sources": [
-        "VN-046"
+        "SOP-QM-07-v21"
       ],
       "order": "CR-1051"
     },
@@ -634,8 +640,8 @@
     {
       "id": "SQL-10",
       "track": "sql",
-      "question": "How many units were on the most recent shipment for order CR-1052?",
-      "value": "99",
+      "question": "Which batch was used for the last shipment on order CR-1052?",
+      "value": "C-350",
       "sources": [
         "S-2062"
       ],
@@ -644,8 +650,8 @@
     {
       "id": "AO-10",
       "track": "ontology",
-      "question": "How many units were on the most recent shipment for order CR-1052?",
-      "value": "99",
+      "question": "Which batch was used for the last shipment on order CR-1052?",
+      "value": "C-350",
       "sources": [
         "S-2062"
       ],
@@ -664,10 +670,10 @@
     {
       "id": "WI-10",
       "track": "retrieve",
-      "question": "What credit percentage applies to the delayed portion of order CR-1052 under the contract addendum?",
-      "value": "2",
+      "question": "Which role could release a blocked batch on May 20, 2026? Use the SOP version effective on that date.",
+      "value": "Quality manager",
       "sources": [
-        "VN-047"
+        "SOP-QM-07-v22"
       ],
       "order": "CR-1052"
     },
@@ -696,8 +702,8 @@
     {
       "id": "SQL-11",
       "track": "sql",
-      "question": "How many units were on the most recent shipment for order CR-1053?",
-      "value": "74",
+      "question": "On which date, in ISO format, did the carrier deliver the last shipment for order CR-1053?",
+      "value": "2026-06-06",
       "sources": [
         "S-2064"
       ],
@@ -706,8 +712,8 @@
     {
       "id": "AO-11",
       "track": "ontology",
-      "question": "How many units were on the most recent shipment for order CR-1053?",
-      "value": "74",
+      "question": "On which date, in ISO format, did the carrier deliver the last shipment for order CR-1053?",
+      "value": "2026-06-06",
       "sources": [
         "S-2064"
       ],
@@ -726,10 +732,10 @@
     {
       "id": "WI-11",
       "track": "retrieve",
-      "question": "What credit percentage applies to the delayed portion of order CR-1053 under the contract addendum?",
-      "value": "4",
+      "question": "Which document must the account owner verify before approving a credit for order CR-1053, according to the meeting minutes?",
+      "value": "VN-048",
       "sources": [
-        "VN-048"
+        "MIN-CR-1053"
       ],
       "order": "CR-1053"
     },
@@ -820,9 +826,10 @@
     {
       "id": "SQL-13",
       "track": "sql",
-      "question": "How many units were on the most recent shipment for order CR-1055?",
-      "value": "21",
+      "question": "What was the total quantity shipped across all dispatches for order CR-1055? Do not count carrier events as additional dispatches.",
+      "value": "266",
       "sources": [
+        "S-2067",
         "S-2068"
       ],
       "order": "CR-1055"
@@ -830,9 +837,10 @@
     {
       "id": "AO-13",
       "track": "ontology",
-      "question": "How many units were on the most recent shipment for order CR-1055?",
-      "value": "21",
+      "question": "What was the total quantity shipped across all dispatches for order CR-1055? Do not count carrier events as additional dispatches.",
+      "value": "266",
       "sources": [
+        "S-2067",
         "S-2068"
       ],
       "order": "CR-1055"
@@ -850,10 +858,10 @@
     {
       "id": "WI-13",
       "track": "retrieve",
-      "question": "What credit percentage applies to the delayed portion of order CR-1055 under the contract addendum?",
-      "value": "5",
+      "question": "Which role could release a blocked batch on April 20, 2026? Use the SOP version effective on that date.",
+      "value": "Warehouse manager",
       "sources": [
-        "VN-050"
+        "SOP-QM-07-v21"
       ],
       "order": "CR-1055"
     },
@@ -882,8 +890,8 @@
     {
       "id": "SQL-14",
       "track": "sql",
-      "question": "How many units were on the most recent shipment for order CR-1056?",
-      "value": "48",
+      "question": "Which batch was used for the last shipment on order CR-1056?",
+      "value": "C-362",
       "sources": [
         "S-2070"
       ],
@@ -892,8 +900,8 @@
     {
       "id": "AO-14",
       "track": "ontology",
-      "question": "How many units were on the most recent shipment for order CR-1056?",
-      "value": "48",
+      "question": "Which batch was used for the last shipment on order CR-1056?",
+      "value": "C-362",
       "sources": [
         "S-2070"
       ],
@@ -912,10 +920,10 @@
     {
       "id": "WI-14",
       "track": "retrieve",
-      "question": "What credit percentage applies to the delayed portion of order CR-1056 under the contract addendum?",
-      "value": "2",
+      "question": "Which role could release a blocked batch on May 20, 2026? Use the SOP version effective on that date.",
+      "value": "Quality manager",
       "sources": [
-        "VN-051"
+        "SOP-QM-07-v22"
       ],
       "order": "CR-1056"
     },
@@ -944,8 +952,8 @@
     {
       "id": "SQL-15",
       "track": "sql",
-      "question": "How many units were on the most recent shipment for order CR-1057?",
-      "value": "57",
+      "question": "On which date, in ISO format, did the carrier deliver the last shipment for order CR-1057?",
+      "value": "2026-06-10",
       "sources": [
         "S-2072"
       ],
@@ -954,8 +962,8 @@
     {
       "id": "AO-15",
       "track": "ontology",
-      "question": "How many units were on the most recent shipment for order CR-1057?",
-      "value": "57",
+      "question": "On which date, in ISO format, did the carrier deliver the last shipment for order CR-1057?",
+      "value": "2026-06-10",
       "sources": [
         "S-2072"
       ],
@@ -974,10 +982,10 @@
     {
       "id": "WI-15",
       "track": "retrieve",
-      "question": "What credit percentage applies to the delayed portion of order CR-1057 under the contract addendum?",
-      "value": "4",
+      "question": "Which document must the account owner verify before approving a credit for order CR-1057, according to the meeting minutes?",
+      "value": "VN-052",
       "sources": [
-        "VN-052"
+        "MIN-CR-1057"
       ],
       "order": "CR-1057"
     },
@@ -1068,9 +1076,10 @@
     {
       "id": "SQL-17",
       "track": "sql",
-      "question": "How many units were on the most recent shipment for order CR-1059?",
-      "value": "61",
+      "question": "What was the total quantity shipped across all dispatches for order CR-1059? Do not count carrier events as additional dispatches.",
+      "value": "186",
       "sources": [
+        "S-2075",
         "S-2076"
       ],
       "order": "CR-1059"
@@ -1078,9 +1087,10 @@
     {
       "id": "AO-17",
       "track": "ontology",
-      "question": "How many units were on the most recent shipment for order CR-1059?",
-      "value": "61",
+      "question": "What was the total quantity shipped across all dispatches for order CR-1059? Do not count carrier events as additional dispatches.",
+      "value": "186",
       "sources": [
+        "S-2075",
         "S-2076"
       ],
       "order": "CR-1059"
@@ -1098,10 +1108,10 @@
     {
       "id": "WI-17",
       "track": "retrieve",
-      "question": "What credit percentage applies to the delayed portion of order CR-1059 under the contract addendum?",
-      "value": "5",
+      "question": "Which role could release a blocked batch on April 20, 2026? Use the SOP version effective on that date.",
+      "value": "Warehouse manager",
       "sources": [
-        "VN-054"
+        "SOP-QM-07-v21"
       ],
       "order": "CR-1059"
     },
@@ -1130,8 +1140,8 @@
     {
       "id": "SQL-18",
       "track": "sql",
-      "question": "How many units were on the most recent shipment for order CR-1060?",
-      "value": "13",
+      "question": "Which batch was used for the last shipment on order CR-1060?",
+      "value": "C-374",
       "sources": [
         "S-2078"
       ],
@@ -1140,8 +1150,8 @@
     {
       "id": "AO-18",
       "track": "ontology",
-      "question": "How many units were on the most recent shipment for order CR-1060?",
-      "value": "13",
+      "question": "Which batch was used for the last shipment on order CR-1060?",
+      "value": "C-374",
       "sources": [
         "S-2078"
       ],
@@ -1160,10 +1170,10 @@
     {
       "id": "WI-18",
       "track": "retrieve",
-      "question": "What credit percentage applies to the delayed portion of order CR-1060 under the contract addendum?",
-      "value": "2",
+      "question": "Which role could release a blocked batch on May 20, 2026? Use the SOP version effective on that date.",
+      "value": "Quality manager",
       "sources": [
-        "VN-055"
+        "SOP-QM-07-v22"
       ],
       "order": "CR-1060"
     },
@@ -1192,8 +1202,8 @@
     {
       "id": "SQL-19",
       "track": "sql",
-      "question": "How many units were on the most recent shipment for order CR-1061?",
-      "value": "115",
+      "question": "On which date, in ISO format, did the carrier deliver the last shipment for order CR-1061?",
+      "value": "2026-06-14",
       "sources": [
         "S-2080"
       ],
@@ -1202,8 +1212,8 @@
     {
       "id": "AO-19",
       "track": "ontology",
-      "question": "How many units were on the most recent shipment for order CR-1061?",
-      "value": "115",
+      "question": "On which date, in ISO format, did the carrier deliver the last shipment for order CR-1061?",
+      "value": "2026-06-14",
       "sources": [
         "S-2080"
       ],
@@ -1222,10 +1232,10 @@
     {
       "id": "WI-19",
       "track": "retrieve",
-      "question": "What credit percentage applies to the delayed portion of order CR-1061 under the contract addendum?",
-      "value": "4",
+      "question": "Which document must the account owner verify before approving a credit for order CR-1061, according to the meeting minutes?",
+      "value": "VN-056",
       "sources": [
-        "VN-056"
+        "MIN-CR-1061"
       ],
       "order": "CR-1061"
     },

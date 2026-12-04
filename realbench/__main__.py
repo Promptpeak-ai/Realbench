@@ -38,6 +38,10 @@ def report(run):
         detail = row.get("detail", row.get("actual", {}))
         lines.append(f"- **{row['id']} / {row['attempt']}** {row['status']} · {row['seconds']} s · {tokens} tokens. "
                      f"Expected: {safe(row['expected'])}. Observed: {safe(detail)}")
+        review = row.get("review")
+        if review:
+            lines.append(f"  - Review ({safe(review['provider'])}/{safe(review['model'])}): "
+                         f"{'pass' if review['pass'] else 'fail'}. {safe(review.get('reason', ''))}")
         for call in row["tool_calls"]:
             lines.append(f"  - Tool: {safe(call['tool'])}. Arguments: {safe(call['arguments'])}.")
     return "\n".join(lines) + "\n"

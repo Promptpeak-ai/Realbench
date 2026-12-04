@@ -10,6 +10,8 @@ jobs:
         run: |
           docker compose exec -T web python -c "import json,urllib.request; assert 'calculated' in json.load(urllib.request.urlopen('http://ontology:3001/api/semantic-compilation/status')); assert 'models' in json.load(urllib.request.urlopen('http://ollama:11434/api/tags'))"
           docker compose exec -T ontology-ingest python -c "import urllib.request; urllib.request.urlopen('http://localhost:3002/health/live')"
+      - name: Check scoring and provider routing behavior
+        run: docker compose run --rm --no-deps -v "$PWD/tests:/tests:ro" web python -m unittest discover -s /tests -p 'test_*.py'
       - id: smoke
         run: python3 tests/smoke.py
       - name: Confirm SQLite persists across a restart

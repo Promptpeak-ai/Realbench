@@ -62,6 +62,36 @@
       "effective": "2026-05-17"
     },
     {
+      "id": "CHK-CR-1042",
+      "type": "Checklist",
+      "title": "Late shipment checklist",
+      "order": "CR-1042",
+      "body": "Confirm the warehouse hold, verify the release approval, and inform the account owner.",
+      "release": 1,
+      "version": "1",
+      "effective": "2026-05-17"
+    },
+    {
+      "id": "LOG-CR-1042",
+      "type": "Shift handover",
+      "title": "Open warehouse actions",
+      "order": "CR-1042",
+      "body": "Review blocked batch C-318 at the morning shift handover.",
+      "release": 1,
+      "version": "1",
+      "effective": "2026-05-17"
+    },
+    {
+      "id": "MIN-CR-1042",
+      "type": "Meeting minutes",
+      "title": "Customer service decision",
+      "order": "CR-1042",
+      "body": "The account owner must verify the signed addendum VN-037 before approving any credit.",
+      "release": 2,
+      "version": "1",
+      "effective": "2026-05-17"
+    },
+    {
       "id": "INC-114",
       "type": "Ticket",
       "title": "Remaining delivery correction",
@@ -108,6 +138,36 @@
       "order": "CR-1043",
       "body": "Shipment S-2044, 39 units from batch C-323.",
       "release": 1,
+      "version": "1",
+      "effective": "2026-05-18"
+    },
+    {
+      "id": "CHK-CR-1043",
+      "type": "Checklist",
+      "title": "Late shipment checklist",
+      "order": "CR-1043",
+      "body": "Confirm the warehouse hold, verify the release approval, and inform the account owner.",
+      "release": 1,
+      "version": "1",
+      "effective": "2026-05-18"
+    },
+    {
+      "id": "LOG-CR-1043",
+      "type": "Shift handover",
+      "title": "Open warehouse actions",
+      "order": "CR-1043",
+      "body": "Review blocked batch C-321 at the morning shift handover.",
+      "release": 1,
+      "version": "1",
+      "effective": "2026-05-18"
+    },
+    {
+      "id": "MIN-CR-1043",
+      "type": "Meeting minutes",
+      "title": "Customer service decision",
+      "order": "CR-1043",
+      "body": "The account owner must verify the signed addendum VN-038 before approving any credit.",
+      "release": 2,
       "version": "1",
       "effective": "2026-05-18"
     },
@@ -162,6 +222,36 @@
       "effective": "2026-05-19"
     },
     {
+      "id": "CHK-CR-1044",
+      "type": "Checklist",
+      "title": "Late shipment checklist",
+      "order": "CR-1044",
+      "body": "Confirm the warehouse hold, verify the release approval, and inform the account owner.",
+      "release": 1,
+      "version": "1",
+      "effective": "2026-05-19"
+    },
+    {
+      "id": "LOG-CR-1044",
+      "type": "Shift handover",
+      "title": "Open warehouse actions",
+      "order": "CR-1044",
+      "body": "Review blocked batch C-324 at the morning shift handover.",
+      "release": 1,
+      "version": "1",
+      "effective": "2026-05-19"
+    },
+    {
+      "id": "MIN-CR-1044",
+      "type": "Meeting minutes",
+      "title": "Customer service decision",
+      "order": "CR-1044",
+      "body": "The account owner must verify the signed addendum VN-039 before approving any credit.",
+      "release": 2,
+      "version": "1",
+      "effective": "2026-05-19"
+    },
+    {
       "id": "INC-116",
       "type": "Ticket",
       "title": "Remaining delivery correction",
@@ -208,6 +298,36 @@
       "order": "CR-1045",
       "body": "Shipment S-2048, 70 units from batch C-329.",
       "release": 1,
+      "version": "1",
+      "effective": "2026-05-20"
+    },
+    {
+      "id": "CHK-CR-1045",
+      "type": "Checklist",
+      "title": "Late shipment checklist",
+      "order": "CR-1045",
+      "body": "Confirm the warehouse hold, verify the release approval, and inform the account owner.",
+      "release": 1,
+      "version": "1",
+      "effective": "2026-05-20"
+    },
+    {
+      "id": "LOG-CR-1045",
+      "type": "Shift handover",
+      "title": "Open warehouse actions",
+      "order": "CR-1045",
+      "body": "Review blocked batch C-327 at the morning shift handover.",
+      "release": 1,
+      "version": "1",
+      "effective": "2026-05-20"
+    },
+    {
+      "id": "MIN-CR-1045",
+      "type": "Meeting minutes",
+      "title": "Customer service decision",
+      "order": "CR-1045",
+      "body": "The account owner must verify the signed addendum VN-040 before approving any credit.",
+      "release": 2,
       "version": "1",
       "effective": "2026-05-20"
     },
@@ -262,6 +382,36 @@
       "effective": "2026-05-21"
     },
     {
+      "id": "CHK-CR-1046",
+      "type": "Checklist",
+      "title": "Late shipment checklist",
+      "order": "CR-1046",
+      "body": "Confirm the warehouse hold, verify the release approval, and inform the account owner.",
+      "release": 1,
+      "version": "1",
+      "effective": "2026-05-21"
+    },
+    {
+      "id": "LOG-CR-1046",
+      "type": "Shift handover",
+      "title": "Open warehouse actions",
+      "order": "CR-1046",
+      "body": "Review blocked batch C-330 at the morning shift handover.",
+      "release": 1,
+      "version": "1",
+      "effective": "2026-05-21"
+    },
+    {
+      "id": "MIN-CR-1046",
+      "type": "Meeting minutes",
+      "title": "Customer service decision",
+      "order": "CR-1046",
+      "body": "The account owner must verify the signed addendum VN-041 before approving any credit.",
+      "release": 2,
+      "version": "1",
+      "effective": "2026-05-21"
+    },
+    {
       "id": "INC-118",
       "type": "Ticket",
       "title": "Remaining delivery correction",
@@ -308,6 +458,36 @@
       "order": "CR-1047",
       "body": "Shipment S-2052, 68 units from batch C-335.",
       "release": 1,
+      "version": "1",
+      "effective": "2026-05-22"
+    },
+    {
+      "id": "CHK-CR-1047",
+      "type": "Checklist",
+      "title": "Late shipment checklist",
+      "order": "CR-1047",
+      "body": "Confirm the warehouse hold, verify the release approval, and inform the account owner.",
+      "release": 1,
+      "version": "1",
+      "effective": "2026-05-22"
+    },
+    {
+      "id": "LOG-CR-1047",
+      "type": "Shift handover",
+      "title": "Open warehouse actions",
+      "order": "CR-1047",
+      "body": "Review blocked batch C-333 at the morning shift handover.",
+      "release": 1,
+      "version": "1",
+      "effective": "2026-05-22"
+    },
+    {
+      "id": "MIN-CR-1047",
+      "type": "Meeting minutes",
+      "title": "Customer service decision",
+      "order": "CR-1047",
+      "body": "The account owner must verify the signed addendum VN-042 before approving any credit.",
+      "release": 2,
       "version": "1",
       "effective": "2026-05-22"
     },
@@ -362,6 +542,36 @@
       "effective": "2026-05-23"
     },
     {
+      "id": "CHK-CR-1048",
+      "type": "Checklist",
+      "title": "Late shipment checklist",
+      "order": "CR-1048",
+      "body": "Confirm the warehouse hold, verify the release approval, and inform the account owner.",
+      "release": 1,
+      "version": "1",
+      "effective": "2026-05-23"
+    },
+    {
+      "id": "LOG-CR-1048",
+      "type": "Shift handover",
+      "title": "Open warehouse actions",
+      "order": "CR-1048",
+      "body": "Review blocked batch C-336 at the morning shift handover.",
+      "release": 1,
+      "version": "1",
+      "effective": "2026-05-23"
+    },
+    {
+      "id": "MIN-CR-1048",
+      "type": "Meeting minutes",
+      "title": "Customer service decision",
+      "order": "CR-1048",
+      "body": "The account owner must verify the signed addendum VN-043 before approving any credit.",
+      "release": 2,
+      "version": "1",
+      "effective": "2026-05-23"
+    },
+    {
       "id": "INC-120",
       "type": "Ticket",
       "title": "Remaining delivery correction",
@@ -408,6 +618,36 @@
       "order": "CR-1049",
       "body": "Shipment S-2056, 72 units from batch C-341.",
       "release": 1,
+      "version": "1",
+      "effective": "2026-05-24"
+    },
+    {
+      "id": "CHK-CR-1049",
+      "type": "Checklist",
+      "title": "Late shipment checklist",
+      "order": "CR-1049",
+      "body": "Confirm the warehouse hold, verify the release approval, and inform the account owner.",
+      "release": 1,
+      "version": "1",
+      "effective": "2026-05-24"
+    },
+    {
+      "id": "LOG-CR-1049",
+      "type": "Shift handover",
+      "title": "Open warehouse actions",
+      "order": "CR-1049",
+      "body": "Review blocked batch C-339 at the morning shift handover.",
+      "release": 1,
+      "version": "1",
+      "effective": "2026-05-24"
+    },
+    {
+      "id": "MIN-CR-1049",
+      "type": "Meeting minutes",
+      "title": "Customer service decision",
+      "order": "CR-1049",
+      "body": "The account owner must verify the signed addendum VN-044 before approving any credit.",
+      "release": 2,
       "version": "1",
       "effective": "2026-05-24"
     },
@@ -462,6 +702,36 @@
       "effective": "2026-05-25"
     },
     {
+      "id": "CHK-CR-1050",
+      "type": "Checklist",
+      "title": "Late shipment checklist",
+      "order": "CR-1050",
+      "body": "Confirm the warehouse hold, verify the release approval, and inform the account owner.",
+      "release": 1,
+      "version": "1",
+      "effective": "2026-05-25"
+    },
+    {
+      "id": "LOG-CR-1050",
+      "type": "Shift handover",
+      "title": "Open warehouse actions",
+      "order": "CR-1050",
+      "body": "Review blocked batch C-342 at the morning shift handover.",
+      "release": 1,
+      "version": "1",
+      "effective": "2026-05-25"
+    },
+    {
+      "id": "MIN-CR-1050",
+      "type": "Meeting minutes",
+      "title": "Customer service decision",
+      "order": "CR-1050",
+      "body": "The account owner must verify the signed addendum VN-045 before approving any credit.",
+      "release": 2,
+      "version": "1",
+      "effective": "2026-05-25"
+    },
+    {
       "id": "INC-122",
       "type": "Ticket",
       "title": "Remaining delivery correction",
@@ -508,6 +778,36 @@
       "order": "CR-1051",
       "body": "Shipment S-2060, 40 units from batch C-347.",
       "release": 1,
+      "version": "1",
+      "effective": "2026-05-26"
+    },
+    {
+      "id": "CHK-CR-1051",
+      "type": "Checklist",
+      "title": "Late shipment checklist",
+      "order": "CR-1051",
+      "body": "Confirm the warehouse hold, verify the release approval, and inform the account owner.",
+      "release": 1,
+      "version": "1",
+      "effective": "2026-05-26"
+    },
+    {
+      "id": "LOG-CR-1051",
+      "type": "Shift handover",
+      "title": "Open warehouse actions",
+      "order": "CR-1051",
+      "body": "Review blocked batch C-345 at the morning shift handover.",
+      "release": 1,
+      "version": "1",
+      "effective": "2026-05-26"
+    },
+    {
+      "id": "MIN-CR-1051",
+      "type": "Meeting minutes",
+      "title": "Customer service decision",
+      "order": "CR-1051",
+      "body": "The account owner must verify the signed addendum VN-046 before approving any credit.",
+      "release": 2,
       "version": "1",
       "effective": "2026-05-26"
     },
@@ -562,6 +862,36 @@
       "effective": "2026-05-27"
     },
     {
+      "id": "CHK-CR-1052",
+      "type": "Checklist",
+      "title": "Late shipment checklist",
+      "order": "CR-1052",
+      "body": "Confirm the warehouse hold, verify the release approval, and inform the account owner.",
+      "release": 1,
+      "version": "1",
+      "effective": "2026-05-27"
+    },
+    {
+      "id": "LOG-CR-1052",
+      "type": "Shift handover",
+      "title": "Open warehouse actions",
+      "order": "CR-1052",
+      "body": "Review blocked batch C-348 at the morning shift handover.",
+      "release": 1,
+      "version": "1",
+      "effective": "2026-05-27"
+    },
+    {
+      "id": "MIN-CR-1052",
+      "type": "Meeting minutes",
+      "title": "Customer service decision",
+      "order": "CR-1052",
+      "body": "The account owner must verify the signed addendum VN-047 before approving any credit.",
+      "release": 2,
+      "version": "1",
+      "effective": "2026-05-27"
+    },
+    {
       "id": "INC-124",
       "type": "Ticket",
       "title": "Remaining delivery correction",
@@ -608,6 +938,36 @@
       "order": "CR-1053",
       "body": "Shipment S-2064, 74 units from batch C-353.",
       "release": 1,
+      "version": "1",
+      "effective": "2026-05-28"
+    },
+    {
+      "id": "CHK-CR-1053",
+      "type": "Checklist",
+      "title": "Late shipment checklist",
+      "order": "CR-1053",
+      "body": "Confirm the warehouse hold, verify the release approval, and inform the account owner.",
+      "release": 1,
+      "version": "1",
+      "effective": "2026-05-28"
+    },
+    {
+      "id": "LOG-CR-1053",
+      "type": "Shift handover",
+      "title": "Open warehouse actions",
+      "order": "CR-1053",
+      "body": "Review blocked batch C-351 at the morning shift handover.",
+      "release": 1,
+      "version": "1",
+      "effective": "2026-05-28"
+    },
+    {
+      "id": "MIN-CR-1053",
+      "type": "Meeting minutes",
+      "title": "Customer service decision",
+      "order": "CR-1053",
+      "body": "The account owner must verify the signed addendum VN-048 before approving any credit.",
+      "release": 2,
       "version": "1",
       "effective": "2026-05-28"
     },
@@ -662,6 +1022,36 @@
       "effective": "2026-05-29"
     },
     {
+      "id": "CHK-CR-1054",
+      "type": "Checklist",
+      "title": "Late shipment checklist",
+      "order": "CR-1054",
+      "body": "Confirm the warehouse hold, verify the release approval, and inform the account owner.",
+      "release": 1,
+      "version": "1",
+      "effective": "2026-05-29"
+    },
+    {
+      "id": "LOG-CR-1054",
+      "type": "Shift handover",
+      "title": "Open warehouse actions",
+      "order": "CR-1054",
+      "body": "Review blocked batch C-354 at the morning shift handover.",
+      "release": 1,
+      "version": "1",
+      "effective": "2026-05-29"
+    },
+    {
+      "id": "MIN-CR-1054",
+      "type": "Meeting minutes",
+      "title": "Customer service decision",
+      "order": "CR-1054",
+      "body": "The account owner must verify the signed addendum VN-049 before approving any credit.",
+      "release": 2,
+      "version": "1",
+      "effective": "2026-05-29"
+    },
+    {
       "id": "INC-126",
       "type": "Ticket",
       "title": "Remaining delivery correction",
@@ -708,6 +1098,36 @@
       "order": "CR-1055",
       "body": "Shipment S-2068, 21 units from batch C-359.",
       "release": 1,
+      "version": "1",
+      "effective": "2026-05-30"
+    },
+    {
+      "id": "CHK-CR-1055",
+      "type": "Checklist",
+      "title": "Late shipment checklist",
+      "order": "CR-1055",
+      "body": "Confirm the warehouse hold, verify the release approval, and inform the account owner.",
+      "release": 1,
+      "version": "1",
+      "effective": "2026-05-30"
+    },
+    {
+      "id": "LOG-CR-1055",
+      "type": "Shift handover",
+      "title": "Open warehouse actions",
+      "order": "CR-1055",
+      "body": "Review blocked batch C-357 at the morning shift handover.",
+      "release": 1,
+      "version": "1",
+      "effective": "2026-05-30"
+    },
+    {
+      "id": "MIN-CR-1055",
+      "type": "Meeting minutes",
+      "title": "Customer service decision",
+      "order": "CR-1055",
+      "body": "The account owner must verify the signed addendum VN-050 before approving any credit.",
+      "release": 2,
       "version": "1",
       "effective": "2026-05-30"
     },
@@ -762,6 +1182,36 @@
       "effective": "2026-05-31"
     },
     {
+      "id": "CHK-CR-1056",
+      "type": "Checklist",
+      "title": "Late shipment checklist",
+      "order": "CR-1056",
+      "body": "Confirm the warehouse hold, verify the release approval, and inform the account owner.",
+      "release": 1,
+      "version": "1",
+      "effective": "2026-05-31"
+    },
+    {
+      "id": "LOG-CR-1056",
+      "type": "Shift handover",
+      "title": "Open warehouse actions",
+      "order": "CR-1056",
+      "body": "Review blocked batch C-360 at the morning shift handover.",
+      "release": 1,
+      "version": "1",
+      "effective": "2026-05-31"
+    },
+    {
+      "id": "MIN-CR-1056",
+      "type": "Meeting minutes",
+      "title": "Customer service decision",
+      "order": "CR-1056",
+      "body": "The account owner must verify the signed addendum VN-051 before approving any credit.",
+      "release": 2,
+      "version": "1",
+      "effective": "2026-05-31"
+    },
+    {
       "id": "INC-128",
       "type": "Ticket",
       "title": "Remaining delivery correction",
@@ -808,6 +1258,36 @@
       "order": "CR-1057",
       "body": "Shipment S-2072, 57 units from batch C-365.",
       "release": 1,
+      "version": "1",
+      "effective": "2026-06-01"
+    },
+    {
+      "id": "CHK-CR-1057",
+      "type": "Checklist",
+      "title": "Late shipment checklist",
+      "order": "CR-1057",
+      "body": "Confirm the warehouse hold, verify the release approval, and inform the account owner.",
+      "release": 1,
+      "version": "1",
+      "effective": "2026-06-01"
+    },
+    {
+      "id": "LOG-CR-1057",
+      "type": "Shift handover",
+      "title": "Open warehouse actions",
+      "order": "CR-1057",
+      "body": "Review blocked batch C-363 at the morning shift handover.",
+      "release": 1,
+      "version": "1",
+      "effective": "2026-06-01"
+    },
+    {
+      "id": "MIN-CR-1057",
+      "type": "Meeting minutes",
+      "title": "Customer service decision",
+      "order": "CR-1057",
+      "body": "The account owner must verify the signed addendum VN-052 before approving any credit.",
+      "release": 2,
       "version": "1",
       "effective": "2026-06-01"
     },
@@ -862,6 +1342,36 @@
       "effective": "2026-06-02"
     },
     {
+      "id": "CHK-CR-1058",
+      "type": "Checklist",
+      "title": "Late shipment checklist",
+      "order": "CR-1058",
+      "body": "Confirm the warehouse hold, verify the release approval, and inform the account owner.",
+      "release": 1,
+      "version": "1",
+      "effective": "2026-06-02"
+    },
+    {
+      "id": "LOG-CR-1058",
+      "type": "Shift handover",
+      "title": "Open warehouse actions",
+      "order": "CR-1058",
+      "body": "Review blocked batch C-366 at the morning shift handover.",
+      "release": 1,
+      "version": "1",
+      "effective": "2026-06-02"
+    },
+    {
+      "id": "MIN-CR-1058",
+      "type": "Meeting minutes",
+      "title": "Customer service decision",
+      "order": "CR-1058",
+      "body": "The account owner must verify the signed addendum VN-053 before approving any credit.",
+      "release": 2,
+      "version": "1",
+      "effective": "2026-06-02"
+    },
+    {
       "id": "INC-130",
       "type": "Ticket",
       "title": "Remaining delivery correction",
@@ -908,6 +1418,36 @@
       "order": "CR-1059",
       "body": "Shipment S-2076, 61 units from batch C-371.",
       "release": 1,
+      "version": "1",
+      "effective": "2026-06-03"
+    },
+    {
+      "id": "CHK-CR-1059",
+      "type": "Checklist",
+      "title": "Late shipment checklist",
+      "order": "CR-1059",
+      "body": "Confirm the warehouse hold, verify the release approval, and inform the account owner.",
+      "release": 1,
+      "version": "1",
+      "effective": "2026-06-03"
+    },
+    {
+      "id": "LOG-CR-1059",
+      "type": "Shift handover",
+      "title": "Open warehouse actions",
+      "order": "CR-1059",
+      "body": "Review blocked batch C-369 at the morning shift handover.",
+      "release": 1,
+      "version": "1",
+      "effective": "2026-06-03"
+    },
+    {
+      "id": "MIN-CR-1059",
+      "type": "Meeting minutes",
+      "title": "Customer service decision",
+      "order": "CR-1059",
+      "body": "The account owner must verify the signed addendum VN-054 before approving any credit.",
+      "release": 2,
       "version": "1",
       "effective": "2026-06-03"
     },
@@ -962,6 +1502,36 @@
       "effective": "2026-06-04"
     },
     {
+      "id": "CHK-CR-1060",
+      "type": "Checklist",
+      "title": "Late shipment checklist",
+      "order": "CR-1060",
+      "body": "Confirm the warehouse hold, verify the release approval, and inform the account owner.",
+      "release": 1,
+      "version": "1",
+      "effective": "2026-06-04"
+    },
+    {
+      "id": "LOG-CR-1060",
+      "type": "Shift handover",
+      "title": "Open warehouse actions",
+      "order": "CR-1060",
+      "body": "Review blocked batch C-372 at the morning shift handover.",
+      "release": 1,
+      "version": "1",
+      "effective": "2026-06-04"
+    },
+    {
+      "id": "MIN-CR-1060",
+      "type": "Meeting minutes",
+      "title": "Customer service decision",
+      "order": "CR-1060",
+      "body": "The account owner must verify the signed addendum VN-055 before approving any credit.",
+      "release": 2,
+      "version": "1",
+      "effective": "2026-06-04"
+    },
+    {
       "id": "INC-132",
       "type": "Ticket",
       "title": "Remaining delivery correction",
@@ -1008,6 +1578,36 @@
       "order": "CR-1061",
       "body": "Shipment S-2080, 115 units from batch C-377.",
       "release": 1,
+      "version": "1",
+      "effective": "2026-06-05"
+    },
+    {
+      "id": "CHK-CR-1061",
+      "type": "Checklist",
+      "title": "Late shipment checklist",
+      "order": "CR-1061",
+      "body": "Confirm the warehouse hold, verify the release approval, and inform the account owner.",
+      "release": 1,
+      "version": "1",
+      "effective": "2026-06-05"
+    },
+    {
+      "id": "LOG-CR-1061",
+      "type": "Shift handover",
+      "title": "Open warehouse actions",
+      "order": "CR-1061",
+      "body": "Review blocked batch C-375 at the morning shift handover.",
+      "release": 1,
+      "version": "1",
+      "effective": "2026-06-05"
+    },
+    {
+      "id": "MIN-CR-1061",
+      "type": "Meeting minutes",
+      "title": "Customer service decision",
+      "order": "CR-1061",
+      "body": "The account owner must verify the signed addendum VN-056 before approving any credit.",
+      "release": 2,
       "version": "1",
       "effective": "2026-06-05"
     },
@@ -1062,6 +1662,36 @@
       "effective": "2026-06-06"
     },
     {
+      "id": "CHK-CR-1062",
+      "type": "Checklist",
+      "title": "Late shipment checklist",
+      "order": "CR-1062",
+      "body": "Confirm the warehouse hold, verify the release approval, and inform the account owner.",
+      "release": 1,
+      "version": "1",
+      "effective": "2026-06-06"
+    },
+    {
+      "id": "LOG-CR-1062",
+      "type": "Shift handover",
+      "title": "Open warehouse actions",
+      "order": "CR-1062",
+      "body": "Review blocked batch C-378 at the morning shift handover.",
+      "release": 1,
+      "version": "1",
+      "effective": "2026-06-06"
+    },
+    {
+      "id": "MIN-CR-1062",
+      "type": "Meeting minutes",
+      "title": "Customer service decision",
+      "order": "CR-1062",
+      "body": "The account owner must verify the signed addendum VN-057 before approving any credit.",
+      "release": 2,
+      "version": "1",
+      "effective": "2026-06-06"
+    },
+    {
       "id": "INC-134",
       "type": "Ticket",
       "title": "Remaining delivery correction",
@@ -1108,6 +1738,36 @@
       "order": "CR-1063",
       "body": "Shipment S-2084, 104 units from batch C-383.",
       "release": 1,
+      "version": "1",
+      "effective": "2026-06-07"
+    },
+    {
+      "id": "CHK-CR-1063",
+      "type": "Checklist",
+      "title": "Late shipment checklist",
+      "order": "CR-1063",
+      "body": "Confirm the warehouse hold, verify the release approval, and inform the account owner.",
+      "release": 1,
+      "version": "1",
+      "effective": "2026-06-07"
+    },
+    {
+      "id": "LOG-CR-1063",
+      "type": "Shift handover",
+      "title": "Open warehouse actions",
+      "order": "CR-1063",
+      "body": "Review blocked batch C-381 at the morning shift handover.",
+      "release": 1,
+      "version": "1",
+      "effective": "2026-06-07"
+    },
+    {
+      "id": "MIN-CR-1063",
+      "type": "Meeting minutes",
+      "title": "Customer service decision",
+      "order": "CR-1063",
+      "body": "The account owner must verify the signed addendum VN-058 before approving any credit.",
+      "release": 2,
       "version": "1",
       "effective": "2026-06-07"
     },
@@ -1162,6 +1822,36 @@
       "effective": "2026-06-08"
     },
     {
+      "id": "CHK-CR-1064",
+      "type": "Checklist",
+      "title": "Late shipment checklist",
+      "order": "CR-1064",
+      "body": "Confirm the warehouse hold, verify the release approval, and inform the account owner.",
+      "release": 1,
+      "version": "1",
+      "effective": "2026-06-08"
+    },
+    {
+      "id": "LOG-CR-1064",
+      "type": "Shift handover",
+      "title": "Open warehouse actions",
+      "order": "CR-1064",
+      "body": "Review blocked batch C-384 at the morning shift handover.",
+      "release": 1,
+      "version": "1",
+      "effective": "2026-06-08"
+    },
+    {
+      "id": "MIN-CR-1064",
+      "type": "Meeting minutes",
+      "title": "Customer service decision",
+      "order": "CR-1064",
+      "body": "The account owner must verify the signed addendum VN-059 before approving any credit.",
+      "release": 2,
+      "version": "1",
+      "effective": "2026-06-08"
+    },
+    {
       "id": "INC-136",
       "type": "Ticket",
       "title": "Remaining delivery correction",
@@ -1208,6 +1898,36 @@
       "order": "CR-1065",
       "body": "Shipment S-2088, 72 units from batch C-389.",
       "release": 1,
+      "version": "1",
+      "effective": "2026-06-09"
+    },
+    {
+      "id": "CHK-CR-1065",
+      "type": "Checklist",
+      "title": "Late shipment checklist",
+      "order": "CR-1065",
+      "body": "Confirm the warehouse hold, verify the release approval, and inform the account owner.",
+      "release": 1,
+      "version": "1",
+      "effective": "2026-06-09"
+    },
+    {
+      "id": "LOG-CR-1065",
+      "type": "Shift handover",
+      "title": "Open warehouse actions",
+      "order": "CR-1065",
+      "body": "Review blocked batch C-387 at the morning shift handover.",
+      "release": 1,
+      "version": "1",
+      "effective": "2026-06-09"
+    },
+    {
+      "id": "MIN-CR-1065",
+      "type": "Meeting minutes",
+      "title": "Customer service decision",
+      "order": "CR-1065",
+      "body": "The account owner must verify the signed addendum VN-060 before approving any credit.",
+      "release": 2,
       "version": "1",
       "effective": "2026-06-09"
     },
@@ -1262,6 +1982,36 @@
       "effective": "2026-06-10"
     },
     {
+      "id": "CHK-CR-1066",
+      "type": "Checklist",
+      "title": "Late shipment checklist",
+      "order": "CR-1066",
+      "body": "Confirm the warehouse hold, verify the release approval, and inform the account owner.",
+      "release": 1,
+      "version": "1",
+      "effective": "2026-06-10"
+    },
+    {
+      "id": "LOG-CR-1066",
+      "type": "Shift handover",
+      "title": "Open warehouse actions",
+      "order": "CR-1066",
+      "body": "Review blocked batch C-390 at the morning shift handover.",
+      "release": 1,
+      "version": "1",
+      "effective": "2026-06-10"
+    },
+    {
+      "id": "MIN-CR-1066",
+      "type": "Meeting minutes",
+      "title": "Customer service decision",
+      "order": "CR-1066",
+      "body": "The account owner must verify the signed addendum VN-061 before approving any credit.",
+      "release": 2,
+      "version": "1",
+      "effective": "2026-06-10"
+    },
+    {
       "id": "INC-138",
       "type": "Ticket",
       "title": "Remaining delivery correction",
@@ -1308,6 +2058,36 @@
       "order": "CR-1067",
       "body": "Shipment S-2092, 44 units from batch C-395.",
       "release": 1,
+      "version": "1",
+      "effective": "2026-06-11"
+    },
+    {
+      "id": "CHK-CR-1067",
+      "type": "Checklist",
+      "title": "Late shipment checklist",
+      "order": "CR-1067",
+      "body": "Confirm the warehouse hold, verify the release approval, and inform the account owner.",
+      "release": 1,
+      "version": "1",
+      "effective": "2026-06-11"
+    },
+    {
+      "id": "LOG-CR-1067",
+      "type": "Shift handover",
+      "title": "Open warehouse actions",
+      "order": "CR-1067",
+      "body": "Review blocked batch C-393 at the morning shift handover.",
+      "release": 1,
+      "version": "1",
+      "effective": "2026-06-11"
+    },
+    {
+      "id": "MIN-CR-1067",
+      "type": "Meeting minutes",
+      "title": "Customer service decision",
+      "order": "CR-1067",
+      "body": "The account owner must verify the signed addendum VN-062 before approving any credit.",
+      "release": 2,
       "version": "1",
       "effective": "2026-06-11"
     },
@@ -1362,6 +2142,36 @@
       "effective": "2026-06-12"
     },
     {
+      "id": "CHK-CR-1068",
+      "type": "Checklist",
+      "title": "Late shipment checklist",
+      "order": "CR-1068",
+      "body": "Confirm the warehouse hold, verify the release approval, and inform the account owner.",
+      "release": 1,
+      "version": "1",
+      "effective": "2026-06-12"
+    },
+    {
+      "id": "LOG-CR-1068",
+      "type": "Shift handover",
+      "title": "Open warehouse actions",
+      "order": "CR-1068",
+      "body": "Review blocked batch C-396 at the morning shift handover.",
+      "release": 1,
+      "version": "1",
+      "effective": "2026-06-12"
+    },
+    {
+      "id": "MIN-CR-1068",
+      "type": "Meeting minutes",
+      "title": "Customer service decision",
+      "order": "CR-1068",
+      "body": "The account owner must verify the signed addendum VN-063 before approving any credit.",
+      "release": 2,
+      "version": "1",
+      "effective": "2026-06-12"
+    },
+    {
       "id": "INC-140",
       "type": "Ticket",
       "title": "Remaining delivery correction",
@@ -1408,6 +2218,36 @@
       "order": "CR-1069",
       "body": "Shipment S-2096, 36 units from batch C-401.",
       "release": 1,
+      "version": "1",
+      "effective": "2026-06-13"
+    },
+    {
+      "id": "CHK-CR-1069",
+      "type": "Checklist",
+      "title": "Late shipment checklist",
+      "order": "CR-1069",
+      "body": "Confirm the warehouse hold, verify the release approval, and inform the account owner.",
+      "release": 1,
+      "version": "1",
+      "effective": "2026-06-13"
+    },
+    {
+      "id": "LOG-CR-1069",
+      "type": "Shift handover",
+      "title": "Open warehouse actions",
+      "order": "CR-1069",
+      "body": "Review blocked batch C-399 at the morning shift handover.",
+      "release": 1,
+      "version": "1",
+      "effective": "2026-06-13"
+    },
+    {
+      "id": "MIN-CR-1069",
+      "type": "Meeting minutes",
+      "title": "Customer service decision",
+      "order": "CR-1069",
+      "body": "The account owner must verify the signed addendum VN-064 before approving any credit.",
+      "release": 2,
       "version": "1",
       "effective": "2026-06-13"
     },
@@ -1462,6 +2302,36 @@
       "effective": "2026-06-14"
     },
     {
+      "id": "CHK-CR-1070",
+      "type": "Checklist",
+      "title": "Late shipment checklist",
+      "order": "CR-1070",
+      "body": "Confirm the warehouse hold, verify the release approval, and inform the account owner.",
+      "release": 1,
+      "version": "1",
+      "effective": "2026-06-14"
+    },
+    {
+      "id": "LOG-CR-1070",
+      "type": "Shift handover",
+      "title": "Open warehouse actions",
+      "order": "CR-1070",
+      "body": "Review blocked batch C-402 at the morning shift handover.",
+      "release": 1,
+      "version": "1",
+      "effective": "2026-06-14"
+    },
+    {
+      "id": "MIN-CR-1070",
+      "type": "Meeting minutes",
+      "title": "Customer service decision",
+      "order": "CR-1070",
+      "body": "The account owner must verify the signed addendum VN-065 before approving any credit.",
+      "release": 2,
+      "version": "1",
+      "effective": "2026-06-14"
+    },
+    {
       "id": "INC-142",
       "type": "Ticket",
       "title": "Remaining delivery correction",
@@ -1508,6 +2378,36 @@
       "order": "CR-1071",
       "body": "Shipment S-2100, 36 units from batch C-407.",
       "release": 1,
+      "version": "1",
+      "effective": "2026-06-15"
+    },
+    {
+      "id": "CHK-CR-1071",
+      "type": "Checklist",
+      "title": "Late shipment checklist",
+      "order": "CR-1071",
+      "body": "Confirm the warehouse hold, verify the release approval, and inform the account owner.",
+      "release": 1,
+      "version": "1",
+      "effective": "2026-06-15"
+    },
+    {
+      "id": "LOG-CR-1071",
+      "type": "Shift handover",
+      "title": "Open warehouse actions",
+      "order": "CR-1071",
+      "body": "Review blocked batch C-405 at the morning shift handover.",
+      "release": 1,
+      "version": "1",
+      "effective": "2026-06-15"
+    },
+    {
+      "id": "MIN-CR-1071",
+      "type": "Meeting minutes",
+      "title": "Customer service decision",
+      "order": "CR-1071",
+      "body": "The account owner must verify the signed addendum VN-066 before approving any credit.",
+      "release": 2,
       "version": "1",
       "effective": "2026-06-15"
     },
@@ -1562,6 +2462,36 @@
       "effective": "2026-06-16"
     },
     {
+      "id": "CHK-CR-1072",
+      "type": "Checklist",
+      "title": "Late shipment checklist",
+      "order": "CR-1072",
+      "body": "Confirm the warehouse hold, verify the release approval, and inform the account owner.",
+      "release": 1,
+      "version": "1",
+      "effective": "2026-06-16"
+    },
+    {
+      "id": "LOG-CR-1072",
+      "type": "Shift handover",
+      "title": "Open warehouse actions",
+      "order": "CR-1072",
+      "body": "Review blocked batch C-408 at the morning shift handover.",
+      "release": 1,
+      "version": "1",
+      "effective": "2026-06-16"
+    },
+    {
+      "id": "MIN-CR-1072",
+      "type": "Meeting minutes",
+      "title": "Customer service decision",
+      "order": "CR-1072",
+      "body": "The account owner must verify the signed addendum VN-067 before approving any credit.",
+      "release": 2,
+      "version": "1",
+      "effective": "2026-06-16"
+    },
+    {
       "id": "INC-144",
       "type": "Ticket",
       "title": "Remaining delivery correction",
@@ -1608,6 +2538,36 @@
       "order": "CR-1073",
       "body": "Shipment S-2104, 121 units from batch C-413.",
       "release": 1,
+      "version": "1",
+      "effective": "2026-06-17"
+    },
+    {
+      "id": "CHK-CR-1073",
+      "type": "Checklist",
+      "title": "Late shipment checklist",
+      "order": "CR-1073",
+      "body": "Confirm the warehouse hold, verify the release approval, and inform the account owner.",
+      "release": 1,
+      "version": "1",
+      "effective": "2026-06-17"
+    },
+    {
+      "id": "LOG-CR-1073",
+      "type": "Shift handover",
+      "title": "Open warehouse actions",
+      "order": "CR-1073",
+      "body": "Review blocked batch C-411 at the morning shift handover.",
+      "release": 1,
+      "version": "1",
+      "effective": "2026-06-17"
+    },
+    {
+      "id": "MIN-CR-1073",
+      "type": "Meeting minutes",
+      "title": "Customer service decision",
+      "order": "CR-1073",
+      "body": "The account owner must verify the signed addendum VN-068 before approving any credit.",
+      "release": 2,
       "version": "1",
       "effective": "2026-06-17"
     },
@@ -1662,6 +2622,36 @@
       "effective": "2026-06-18"
     },
     {
+      "id": "CHK-CR-1074",
+      "type": "Checklist",
+      "title": "Late shipment checklist",
+      "order": "CR-1074",
+      "body": "Confirm the warehouse hold, verify the release approval, and inform the account owner.",
+      "release": 1,
+      "version": "1",
+      "effective": "2026-06-18"
+    },
+    {
+      "id": "LOG-CR-1074",
+      "type": "Shift handover",
+      "title": "Open warehouse actions",
+      "order": "CR-1074",
+      "body": "Review blocked batch C-414 at the morning shift handover.",
+      "release": 1,
+      "version": "1",
+      "effective": "2026-06-18"
+    },
+    {
+      "id": "MIN-CR-1074",
+      "type": "Meeting minutes",
+      "title": "Customer service decision",
+      "order": "CR-1074",
+      "body": "The account owner must verify the signed addendum VN-069 before approving any credit.",
+      "release": 2,
+      "version": "1",
+      "effective": "2026-06-18"
+    },
+    {
       "id": "INC-146",
       "type": "Ticket",
       "title": "Remaining delivery correction",
@@ -1708,6 +2698,36 @@
       "order": "CR-1075",
       "body": "Shipment S-2108, 125 units from batch C-419.",
       "release": 1,
+      "version": "1",
+      "effective": "2026-06-19"
+    },
+    {
+      "id": "CHK-CR-1075",
+      "type": "Checklist",
+      "title": "Late shipment checklist",
+      "order": "CR-1075",
+      "body": "Confirm the warehouse hold, verify the release approval, and inform the account owner.",
+      "release": 1,
+      "version": "1",
+      "effective": "2026-06-19"
+    },
+    {
+      "id": "LOG-CR-1075",
+      "type": "Shift handover",
+      "title": "Open warehouse actions",
+      "order": "CR-1075",
+      "body": "Review blocked batch C-417 at the morning shift handover.",
+      "release": 1,
+      "version": "1",
+      "effective": "2026-06-19"
+    },
+    {
+      "id": "MIN-CR-1075",
+      "type": "Meeting minutes",
+      "title": "Customer service decision",
+      "order": "CR-1075",
+      "body": "The account owner must verify the signed addendum VN-070 before approving any credit.",
+      "release": 2,
       "version": "1",
       "effective": "2026-06-19"
     },
@@ -1762,6 +2782,36 @@
       "effective": "2026-06-20"
     },
     {
+      "id": "CHK-CR-1076",
+      "type": "Checklist",
+      "title": "Late shipment checklist",
+      "order": "CR-1076",
+      "body": "Confirm the warehouse hold, verify the release approval, and inform the account owner.",
+      "release": 1,
+      "version": "1",
+      "effective": "2026-06-20"
+    },
+    {
+      "id": "LOG-CR-1076",
+      "type": "Shift handover",
+      "title": "Open warehouse actions",
+      "order": "CR-1076",
+      "body": "Review blocked batch C-420 at the morning shift handover.",
+      "release": 1,
+      "version": "1",
+      "effective": "2026-06-20"
+    },
+    {
+      "id": "MIN-CR-1076",
+      "type": "Meeting minutes",
+      "title": "Customer service decision",
+      "order": "CR-1076",
+      "body": "The account owner must verify the signed addendum VN-071 before approving any credit.",
+      "release": 2,
+      "version": "1",
+      "effective": "2026-06-20"
+    },
+    {
       "id": "INC-148",
       "type": "Ticket",
       "title": "Remaining delivery correction",
@@ -1808,6 +2858,36 @@
       "order": "CR-1077",
       "body": "Shipment S-2112, 80 units from batch C-425.",
       "release": 1,
+      "version": "1",
+      "effective": "2026-06-21"
+    },
+    {
+      "id": "CHK-CR-1077",
+      "type": "Checklist",
+      "title": "Late shipment checklist",
+      "order": "CR-1077",
+      "body": "Confirm the warehouse hold, verify the release approval, and inform the account owner.",
+      "release": 1,
+      "version": "1",
+      "effective": "2026-06-21"
+    },
+    {
+      "id": "LOG-CR-1077",
+      "type": "Shift handover",
+      "title": "Open warehouse actions",
+      "order": "CR-1077",
+      "body": "Review blocked batch C-423 at the morning shift handover.",
+      "release": 1,
+      "version": "1",
+      "effective": "2026-06-21"
+    },
+    {
+      "id": "MIN-CR-1077",
+      "type": "Meeting minutes",
+      "title": "Customer service decision",
+      "order": "CR-1077",
+      "body": "The account owner must verify the signed addendum VN-072 before approving any credit.",
+      "release": 2,
       "version": "1",
       "effective": "2026-06-21"
     },
@@ -1862,6 +2942,36 @@
       "effective": "2026-06-22"
     },
     {
+      "id": "CHK-CR-1078",
+      "type": "Checklist",
+      "title": "Late shipment checklist",
+      "order": "CR-1078",
+      "body": "Confirm the warehouse hold, verify the release approval, and inform the account owner.",
+      "release": 1,
+      "version": "1",
+      "effective": "2026-06-22"
+    },
+    {
+      "id": "LOG-CR-1078",
+      "type": "Shift handover",
+      "title": "Open warehouse actions",
+      "order": "CR-1078",
+      "body": "Review blocked batch C-426 at the morning shift handover.",
+      "release": 1,
+      "version": "1",
+      "effective": "2026-06-22"
+    },
+    {
+      "id": "MIN-CR-1078",
+      "type": "Meeting minutes",
+      "title": "Customer service decision",
+      "order": "CR-1078",
+      "body": "The account owner must verify the signed addendum VN-073 before approving any credit.",
+      "release": 2,
+      "version": "1",
+      "effective": "2026-06-22"
+    },
+    {
       "id": "INC-150",
       "type": "Ticket",
       "title": "Remaining delivery correction",
@@ -1908,6 +3018,36 @@
       "order": "CR-1079",
       "body": "Shipment S-2116, 114 units from batch C-431.",
       "release": 1,
+      "version": "1",
+      "effective": "2026-06-23"
+    },
+    {
+      "id": "CHK-CR-1079",
+      "type": "Checklist",
+      "title": "Late shipment checklist",
+      "order": "CR-1079",
+      "body": "Confirm the warehouse hold, verify the release approval, and inform the account owner.",
+      "release": 1,
+      "version": "1",
+      "effective": "2026-06-23"
+    },
+    {
+      "id": "LOG-CR-1079",
+      "type": "Shift handover",
+      "title": "Open warehouse actions",
+      "order": "CR-1079",
+      "body": "Review blocked batch C-429 at the morning shift handover.",
+      "release": 1,
+      "version": "1",
+      "effective": "2026-06-23"
+    },
+    {
+      "id": "MIN-CR-1079",
+      "type": "Meeting minutes",
+      "title": "Customer service decision",
+      "order": "CR-1079",
+      "body": "The account owner must verify the signed addendum VN-074 before approving any credit.",
+      "release": 2,
       "version": "1",
       "effective": "2026-06-23"
     },
@@ -1962,6 +3102,36 @@
       "effective": "2026-06-24"
     },
     {
+      "id": "CHK-CR-1080",
+      "type": "Checklist",
+      "title": "Late shipment checklist",
+      "order": "CR-1080",
+      "body": "Confirm the warehouse hold, verify the release approval, and inform the account owner.",
+      "release": 1,
+      "version": "1",
+      "effective": "2026-06-24"
+    },
+    {
+      "id": "LOG-CR-1080",
+      "type": "Shift handover",
+      "title": "Open warehouse actions",
+      "order": "CR-1080",
+      "body": "Review blocked batch C-432 at the morning shift handover.",
+      "release": 1,
+      "version": "1",
+      "effective": "2026-06-24"
+    },
+    {
+      "id": "MIN-CR-1080",
+      "type": "Meeting minutes",
+      "title": "Customer service decision",
+      "order": "CR-1080",
+      "body": "The account owner must verify the signed addendum VN-075 before approving any credit.",
+      "release": 2,
+      "version": "1",
+      "effective": "2026-06-24"
+    },
+    {
       "id": "INC-152",
       "type": "Ticket",
       "title": "Remaining delivery correction",
@@ -2008,6 +3178,36 @@
       "order": "CR-1081",
       "body": "Shipment S-2120, 33 units from batch C-437.",
       "release": 1,
+      "version": "1",
+      "effective": "2026-06-25"
+    },
+    {
+      "id": "CHK-CR-1081",
+      "type": "Checklist",
+      "title": "Late shipment checklist",
+      "order": "CR-1081",
+      "body": "Confirm the warehouse hold, verify the release approval, and inform the account owner.",
+      "release": 1,
+      "version": "1",
+      "effective": "2026-06-25"
+    },
+    {
+      "id": "LOG-CR-1081",
+      "type": "Shift handover",
+      "title": "Open warehouse actions",
+      "order": "CR-1081",
+      "body": "Review blocked batch C-435 at the morning shift handover.",
+      "release": 1,
+      "version": "1",
+      "effective": "2026-06-25"
+    },
+    {
+      "id": "MIN-CR-1081",
+      "type": "Meeting minutes",
+      "title": "Customer service decision",
+      "order": "CR-1081",
+      "body": "The account owner must verify the signed addendum VN-076 before approving any credit.",
+      "release": 2,
       "version": "1",
       "effective": "2026-06-25"
     },
@@ -2062,6 +3262,36 @@
       "effective": "2026-06-26"
     },
     {
+      "id": "CHK-CR-1082",
+      "type": "Checklist",
+      "title": "Late shipment checklist",
+      "order": "CR-1082",
+      "body": "Confirm the warehouse hold, verify the release approval, and inform the account owner.",
+      "release": 1,
+      "version": "1",
+      "effective": "2026-06-26"
+    },
+    {
+      "id": "LOG-CR-1082",
+      "type": "Shift handover",
+      "title": "Open warehouse actions",
+      "order": "CR-1082",
+      "body": "Review blocked batch C-438 at the morning shift handover.",
+      "release": 1,
+      "version": "1",
+      "effective": "2026-06-26"
+    },
+    {
+      "id": "MIN-CR-1082",
+      "type": "Meeting minutes",
+      "title": "Customer service decision",
+      "order": "CR-1082",
+      "body": "The account owner must verify the signed addendum VN-077 before approving any credit.",
+      "release": 2,
+      "version": "1",
+      "effective": "2026-06-26"
+    },
+    {
       "id": "INC-154",
       "type": "Ticket",
       "title": "Remaining delivery correction",
@@ -2108,6 +3338,36 @@
       "order": "CR-1083",
       "body": "Shipment S-2124, 92 units from batch C-443.",
       "release": 1,
+      "version": "1",
+      "effective": "2026-06-27"
+    },
+    {
+      "id": "CHK-CR-1083",
+      "type": "Checklist",
+      "title": "Late shipment checklist",
+      "order": "CR-1083",
+      "body": "Confirm the warehouse hold, verify the release approval, and inform the account owner.",
+      "release": 1,
+      "version": "1",
+      "effective": "2026-06-27"
+    },
+    {
+      "id": "LOG-CR-1083",
+      "type": "Shift handover",
+      "title": "Open warehouse actions",
+      "order": "CR-1083",
+      "body": "Review blocked batch C-441 at the morning shift handover.",
+      "release": 1,
+      "version": "1",
+      "effective": "2026-06-27"
+    },
+    {
+      "id": "MIN-CR-1083",
+      "type": "Meeting minutes",
+      "title": "Customer service decision",
+      "order": "CR-1083",
+      "body": "The account owner must verify the signed addendum VN-078 before approving any credit.",
+      "release": 2,
       "version": "1",
       "effective": "2026-06-27"
     },
@@ -2162,6 +3422,36 @@
       "effective": "2026-06-28"
     },
     {
+      "id": "CHK-CR-1084",
+      "type": "Checklist",
+      "title": "Late shipment checklist",
+      "order": "CR-1084",
+      "body": "Confirm the warehouse hold, verify the release approval, and inform the account owner.",
+      "release": 1,
+      "version": "1",
+      "effective": "2026-06-28"
+    },
+    {
+      "id": "LOG-CR-1084",
+      "type": "Shift handover",
+      "title": "Open warehouse actions",
+      "order": "CR-1084",
+      "body": "Review blocked batch C-444 at the morning shift handover.",
+      "release": 1,
+      "version": "1",
+      "effective": "2026-06-28"
+    },
+    {
+      "id": "MIN-CR-1084",
+      "type": "Meeting minutes",
+      "title": "Customer service decision",
+      "order": "CR-1084",
+      "body": "The account owner must verify the signed addendum VN-079 before approving any credit.",
+      "release": 2,
+      "version": "1",
+      "effective": "2026-06-28"
+    },
+    {
       "id": "INC-156",
       "type": "Ticket",
       "title": "Remaining delivery correction",
@@ -2208,6 +3498,36 @@
       "order": "CR-1085",
       "body": "Shipment S-2128, 69 units from batch C-449.",
       "release": 1,
+      "version": "1",
+      "effective": "2026-06-29"
+    },
+    {
+      "id": "CHK-CR-1085",
+      "type": "Checklist",
+      "title": "Late shipment checklist",
+      "order": "CR-1085",
+      "body": "Confirm the warehouse hold, verify the release approval, and inform the account owner.",
+      "release": 1,
+      "version": "1",
+      "effective": "2026-06-29"
+    },
+    {
+      "id": "LOG-CR-1085",
+      "type": "Shift handover",
+      "title": "Open warehouse actions",
+      "order": "CR-1085",
+      "body": "Review blocked batch C-447 at the morning shift handover.",
+      "release": 1,
+      "version": "1",
+      "effective": "2026-06-29"
+    },
+    {
+      "id": "MIN-CR-1085",
+      "type": "Meeting minutes",
+      "title": "Customer service decision",
+      "order": "CR-1085",
+      "body": "The account owner must verify the signed addendum VN-080 before approving any credit.",
+      "release": 2,
       "version": "1",
       "effective": "2026-06-29"
     },
@@ -2262,6 +3582,36 @@
       "effective": "2026-06-30"
     },
     {
+      "id": "CHK-CR-1086",
+      "type": "Checklist",
+      "title": "Late shipment checklist",
+      "order": "CR-1086",
+      "body": "Confirm the warehouse hold, verify the release approval, and inform the account owner.",
+      "release": 1,
+      "version": "1",
+      "effective": "2026-06-30"
+    },
+    {
+      "id": "LOG-CR-1086",
+      "type": "Shift handover",
+      "title": "Open warehouse actions",
+      "order": "CR-1086",
+      "body": "Review blocked batch C-450 at the morning shift handover.",
+      "release": 1,
+      "version": "1",
+      "effective": "2026-06-30"
+    },
+    {
+      "id": "MIN-CR-1086",
+      "type": "Meeting minutes",
+      "title": "Customer service decision",
+      "order": "CR-1086",
+      "body": "The account owner must verify the signed addendum VN-081 before approving any credit.",
+      "release": 2,
+      "version": "1",
+      "effective": "2026-06-30"
+    },
+    {
       "id": "INC-158",
       "type": "Ticket",
       "title": "Remaining delivery correction",
@@ -2308,6 +3658,36 @@
       "order": "CR-1087",
       "body": "Shipment S-2132, 63 units from batch C-455.",
       "release": 1,
+      "version": "1",
+      "effective": "2026-07-01"
+    },
+    {
+      "id": "CHK-CR-1087",
+      "type": "Checklist",
+      "title": "Late shipment checklist",
+      "order": "CR-1087",
+      "body": "Confirm the warehouse hold, verify the release approval, and inform the account owner.",
+      "release": 1,
+      "version": "1",
+      "effective": "2026-07-01"
+    },
+    {
+      "id": "LOG-CR-1087",
+      "type": "Shift handover",
+      "title": "Open warehouse actions",
+      "order": "CR-1087",
+      "body": "Review blocked batch C-453 at the morning shift handover.",
+      "release": 1,
+      "version": "1",
+      "effective": "2026-07-01"
+    },
+    {
+      "id": "MIN-CR-1087",
+      "type": "Meeting minutes",
+      "title": "Customer service decision",
+      "order": "CR-1087",
+      "body": "The account owner must verify the signed addendum VN-082 before approving any credit.",
+      "release": 2,
       "version": "1",
       "effective": "2026-07-01"
     },
@@ -2362,6 +3742,36 @@
       "effective": "2026-07-02"
     },
     {
+      "id": "CHK-CR-1088",
+      "type": "Checklist",
+      "title": "Late shipment checklist",
+      "order": "CR-1088",
+      "body": "Confirm the warehouse hold, verify the release approval, and inform the account owner.",
+      "release": 1,
+      "version": "1",
+      "effective": "2026-07-02"
+    },
+    {
+      "id": "LOG-CR-1088",
+      "type": "Shift handover",
+      "title": "Open warehouse actions",
+      "order": "CR-1088",
+      "body": "Review blocked batch C-456 at the morning shift handover.",
+      "release": 1,
+      "version": "1",
+      "effective": "2026-07-02"
+    },
+    {
+      "id": "MIN-CR-1088",
+      "type": "Meeting minutes",
+      "title": "Customer service decision",
+      "order": "CR-1088",
+      "body": "The account owner must verify the signed addendum VN-083 before approving any credit.",
+      "release": 2,
+      "version": "1",
+      "effective": "2026-07-02"
+    },
+    {
       "id": "INC-160",
       "type": "Ticket",
       "title": "Remaining delivery correction",
@@ -2408,6 +3818,36 @@
       "order": "CR-1089",
       "body": "Shipment S-2136, 101 units from batch C-461.",
       "release": 1,
+      "version": "1",
+      "effective": "2026-07-03"
+    },
+    {
+      "id": "CHK-CR-1089",
+      "type": "Checklist",
+      "title": "Late shipment checklist",
+      "order": "CR-1089",
+      "body": "Confirm the warehouse hold, verify the release approval, and inform the account owner.",
+      "release": 1,
+      "version": "1",
+      "effective": "2026-07-03"
+    },
+    {
+      "id": "LOG-CR-1089",
+      "type": "Shift handover",
+      "title": "Open warehouse actions",
+      "order": "CR-1089",
+      "body": "Review blocked batch C-459 at the morning shift handover.",
+      "release": 1,
+      "version": "1",
+      "effective": "2026-07-03"
+    },
+    {
+      "id": "MIN-CR-1089",
+      "type": "Meeting minutes",
+      "title": "Customer service decision",
+      "order": "CR-1089",
+      "body": "The account owner must verify the signed addendum VN-084 before approving any credit.",
+      "release": 2,
       "version": "1",
       "effective": "2026-07-03"
     },
@@ -2462,6 +3902,36 @@
       "effective": "2026-07-04"
     },
     {
+      "id": "CHK-CR-1090",
+      "type": "Checklist",
+      "title": "Late shipment checklist",
+      "order": "CR-1090",
+      "body": "Confirm the warehouse hold, verify the release approval, and inform the account owner.",
+      "release": 1,
+      "version": "1",
+      "effective": "2026-07-04"
+    },
+    {
+      "id": "LOG-CR-1090",
+      "type": "Shift handover",
+      "title": "Open warehouse actions",
+      "order": "CR-1090",
+      "body": "Review blocked batch C-462 at the morning shift handover.",
+      "release": 1,
+      "version": "1",
+      "effective": "2026-07-04"
+    },
+    {
+      "id": "MIN-CR-1090",
+      "type": "Meeting minutes",
+      "title": "Customer service decision",
+      "order": "CR-1090",
+      "body": "The account owner must verify the signed addendum VN-085 before approving any credit.",
+      "release": 2,
+      "version": "1",
+      "effective": "2026-07-04"
+    },
+    {
       "id": "INC-162",
       "type": "Ticket",
       "title": "Remaining delivery correction",
@@ -2508,6 +3978,36 @@
       "order": "CR-1091",
       "body": "Shipment S-2140, 18 units from batch C-467.",
       "release": 1,
+      "version": "1",
+      "effective": "2026-07-05"
+    },
+    {
+      "id": "CHK-CR-1091",
+      "type": "Checklist",
+      "title": "Late shipment checklist",
+      "order": "CR-1091",
+      "body": "Confirm the warehouse hold, verify the release approval, and inform the account owner.",
+      "release": 1,
+      "version": "1",
+      "effective": "2026-07-05"
+    },
+    {
+      "id": "LOG-CR-1091",
+      "type": "Shift handover",
+      "title": "Open warehouse actions",
+      "order": "CR-1091",
+      "body": "Review blocked batch C-465 at the morning shift handover.",
+      "release": 1,
+      "version": "1",
+      "effective": "2026-07-05"
+    },
+    {
+      "id": "MIN-CR-1091",
+      "type": "Meeting minutes",
+      "title": "Customer service decision",
+      "order": "CR-1091",
+      "body": "The account owner must verify the signed addendum VN-086 before approving any credit.",
+      "release": 2,
       "version": "1",
       "effective": "2026-07-05"
     },

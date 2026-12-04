@@ -103,6 +103,9 @@ def build_corpus():
             (f"QM-{order}", "Inspection report", f"Dimensional inspection {lot_ids[0]}", f"Measurement: 12.13 mm. Upper limit: 12.05 mm. Batch {lot_ids[0]} blocked.", 1),
             (f"EM-{order}", "Email", "Missing partial quantity", f"We are still missing {qty} units for {order}. Please confirm the delivery date.", 1),
             (f"LS-{order}", "Packing slip", "Remaining delivery", f"Shipment {shipment_ids[1]}, {qty} units from batch {lot_ids[2]}.", 1),
+            (f"CHK-{order}", "Checklist", "Late shipment checklist", "Confirm the warehouse hold, verify the release approval, and inform the account owner.", 1),
+            (f"LOG-{order}", "Shift handover", "Open warehouse actions", f"Review blocked batch {lot_ids[0]} at the morning shift handover.", 1),
+            (f"MIN-{order}", "Meeting minutes", "Customer service decision", f"The account owner must verify the signed addendum {contract} before approving any credit.", 2),
             (ticket, "Ticket", "Remaining delivery correction", f"Correction: Batch {lot_ids[0]} was blocked. The remaining {qty} units shipped under {shipment_ids[1]}.", 2),
         ]
         for doc_id, kind, title, body, release in additions:
@@ -112,15 +115,31 @@ def build_corpus():
                            sources=[contract, ticket])
         if index >= 20:
             continue
+        sql_question, sql_value, sql_sources = [
+            (f"How many units were on the most recent shipment for order {order}?", str(qty), (shipment_ids[1],)),
+            (f"What was the total quantity shipped across all dispatches for order {order}? Do not count carrier events as additional dispatches.",
+             str(initial + qty), shipment_ids),
+            (f"Which batch was used for the last shipment on order {order}?", lot_ids[2], (shipment_ids[1],)),
+            (f"On which date, in ISO format, did the carrier deliver the last shipment for order {order}?",
+             (start + timedelta(days=9)).isoformat(), (shipment_ids[1],)),
+        ][index % 4]
+        wiki_question, wiki_value, wiki_sources = [
+            (f"What credit percentage applies to the delayed portion of order {order} under the contract addendum?", str(percent), (contract,)),
+            ("Which role could release a blocked batch on April 20, 2026? Use the SOP version effective on that date.",
+             "Warehouse manager", (archive[0],)),
+            ("Which role could release a blocked batch on May 20, 2026? Use the SOP version effective on that date.",
+             "Quality manager", (archive[1],)),
+            (f"Which document must the account owner verify before approving a credit for order {order}, according to the meeting minutes?",
+             contract, (f"MIN-{order}",)),
+        ][index % 4]
         cases.extend([
             Case(f"BC-{index:02}", "bc", f"What is the net amount in EUR on invoice {late_invoice} for order {order}?",
                  f"{qty * price:.2f}", (late_invoice,), order),
-            Case(f"SQL-{index:02}", "sql", f"How many units were on the most recent shipment for order {order}?", str(qty), (shipment_ids[1],), order),
-            Case(f"AO-{index:02}", "ontology", f"How many units were on the most recent shipment for order {order}?", str(qty), (shipment_ids[1],), order),
+            Case(f"SQL-{index:02}", "sql", sql_question, sql_value, sql_sources, order),
+            Case(f"AO-{index:02}", "ontology", sql_question, sql_value, sql_sources, order),
             Case(f"IN-{index:02}", "ingest", f"Update the wiki page for order {order}. Which batch was blocked according to the correction ticket?",
                  lot_ids[0], (ticket,), order),
-            Case(f"WI-{index:02}", "retrieve", f"What credit percentage applies to the delayed portion of order {order} under the contract addendum?",
-                 str(percent), (contract,), order),
+            Case(f"WI-{index:02}", "retrieve", wiki_question, wiki_value, wiki_sources, order),
             Case(f"MX-{index:02}", "combined", f"What is the credit in EUR for the delayed remainder of order {order}? Use the ERP, warehouse, and contract records.",
                  metadata[order]["credit"], (late_invoice, shipment_ids[1], contract), order),
         ])
