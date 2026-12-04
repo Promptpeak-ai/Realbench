@@ -1,0 +1,16 @@
+name: Live local ontology build
+on:
+  workflow_dispatch:
+jobs:
+  ontology:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - run: docker compose up --build -d --wait
+      - name: Compile a fresh ontology with the selected local model
+        run: docker compose run --rm --no-deps -v "$PWD/tests:/tests:ro" web env PYTHONPATH=/app python /tests/ontology_smoke.py
+      - if: failure()
+        run: docker compose logs --no-color --tail=80
+      - if: always()
+        run: docker compose down -v

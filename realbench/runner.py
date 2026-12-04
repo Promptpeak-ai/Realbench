@@ -202,14 +202,13 @@ def build_ontology(run, credentials):
         return artifact
     save_build(run_id, {"state": "building", "detail": "Preparing the fixed embedding model and compiling this run's glossary"})
     try:
-        embed = os.environ["REALBENCH_ONTOLOGY_EMBED_MODEL"]
-        provision.ensure_model(embed)
         provider = run["provider"]
         secret_name = {"local": "LOCAL_API_KEY", "openai": "OPENAI_API_KEY", "anthropic": "ANTHROPIC_API_KEY",
                        "openrouter": "OPENROUTER_API_KEY"}[provider]
         key = credentials.get(secret_name)
         if provider != "local" and not key:
             raise Blocked(f"{secret_name} is missing")
+        provision.ensure_model(os.environ["REALBENCH_ONTOLOGY_EMBED_MODEL"])
         artifact = json.loads(request(url + "/build", {
             "id": run_id, "provider": provider, "model": run["model"],
             "credentials": {secret_name: key} if key else {},
