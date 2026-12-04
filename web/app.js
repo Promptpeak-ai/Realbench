@@ -175,7 +175,7 @@ async function report(token, id) {
   const p95 = times.length ? times[Math.ceil(times.length * 0.95) - 1] + " s" : "—";
   const costs = run.results.flatMap(row => row.usage).map(item => item.cost_usd).filter(value => typeof value === "number");
   const count = run.summary.reduce((sum, item) => sum + item.stable, 0);
-  main.innerHTML = heading("Result report", `${run.model} · ${run.provider} · ${run.id}`) +
+  main.innerHTML = heading("Result report", `${run.model} · ${run.provider} · ${run.id} · ${run.scoring}`) +
     (run.provider === "demo" ? '<p class="notice">Simulation. These model scores are illustrative.</p>' : "") +
     metrics([[count, "Stable cases"], [run.done + "/" + run.total, "Processed attempts"], [p95, "p95 scored attempt"], [costs.length ? "$" + costs.reduce((a, b) => a + b, 0).toFixed(4) : "—", "Reported API cost"]]) + `
     <section class="panel"><h2>Results by test area</h2>
@@ -188,16 +188,16 @@ async function report(token, id) {
       ${run.results.map(row => `<details class="case-detail"><summary>${e(row.id)} · attempt ${row.attempt} · ${e(row.status)}</summary>
       <p>${e(row.question)}</p><pre class="preview">${e(JSON.stringify({
         expected: row.expected, observed: row.actual, detail: row.detail, duration_seconds: row.seconds,
-        tool_calls: row.tool_calls, review: row.review, model_usage: row.usage,
+        tool_calls: row.tool_calls, checks: row.score_checks, historical_review: row.review, model_usage: row.usage,
       }, null, 2))}</pre></details>`).join("")}
     </section>`;
 }
 
 async function compare(token) {
-  const recent = (await api("runs")).filter(run => run.state === "completed" && run.plan === meta.version);
+  const recent = (await api("runs")).filter(run => run.state === "completed" && run.plan === meta.version && run.scoring === meta.scoring);
   const confirmed = await Promise.all(recent.slice(0, 6).map(run => api("runs/" + run.id)));
   if (token !== sequence) return;
-  main.innerHTML = heading("Compare models", "Compare up to six recent completed runs on the same dataset.") +
+  main.innerHTML = heading("Compare models", "Compare up to six recent completed runs using the current dataset and scoring rules.") +
     `<section class="panel"><h2>Stable cases by test area</h2>${confirmed.length
       ? table(["Test area", ...confirmed.map(run => `${run.model} · ${run.provider}`)], Object.keys(meta.tracks).map(key => [
         e(meta.tracks[key]), ...confirmed.map(run => score(run.summary.find(track => track.track === key))),
@@ -274,13 +274,6 @@ async function integrations(token) {
       ${Object.entries(settings.credentials).map(([name, configured]) => `<label>${e(name)}
       <input type="password" data-credential="${e(name)}" autocomplete="new-password" placeholder="${configured ? "Configured · enter to replace" : "Not configured"}"></label>
       ${configured ? `<label class="toggle"><input type="checkbox" data-clear="${e(name)}"> Remove saved value</label>` : ""}`).join("")}
-    </section><section class="panel"><h2>Review model</h2>
-      <label>Review provider<select name="review_provider">${[["", "Deterministic checks"], ["local", "Local model"], ["openai", "OpenAI"],
-        ["anthropic", "Anthropic"], ["openrouter", "OpenRouter"]].map(([value, name]) =>
-          `<option value="${value}" ${settings.review_provider === value ? "selected" : ""}>${name}</option>`).join("")}</select></label>
-      <label>Review model<select name="review_model" disabled aria-describedby="review-model-status"></select></label>
-      <p class="muted" id="review-model-status" role="status"></p>
-      <p class="muted">The selected model adds an evidence review to deterministic scoring on live runs.</p>
     </section></div><section class="panel"><h2>Bundled model runtime and ontology</h2>
       <label>Ollama model to install<select id="ollama-name">
       <option value="qwen3:4b">Qwen3 4B · qwen3:4b</option>
@@ -294,8 +287,6 @@ async function integrations(token) {
       <p id="infra-status" class="notice" role="status"></p></section><div class="settings-actions"><button class="btn" type="submit">Save integration settings</button></div>
     <p id="notice" class="notice" role="status">Disabling Business Central skips the Business Central and combined tracks on live runs.</p></form>`;
   const form = document.querySelector("#integrations");
-  modelDropdown(form.elements.review_provider, form.elements.review_model,
-    document.querySelector("#review-model-status"), settings.review_model);
   function infrastructureStatus(value) {
     document.querySelector("#infra-status").textContent = [
       value.ontology?.unreachable ? "NVIDIA service is starting or unreachable." : "The benchmark builds an isolated ontology during each live run.",
@@ -330,15 +321,6 @@ async function integrations(token) {
   form.onsubmit = async event => {
     event.preventDefault();
     const values = Object.fromEntries(new FormData(form));
-    values.review_model = form.elements.review_model.value;
-    const reviewerChanged = values.review_provider !== settings.review_provider;
-    if (values.review_provider && !values.review_model) {
-      if (reviewerChanged) {
-        error("Select a review model, or keep deterministic checks enabled.");
-        return;
-      }
-      values.review_model = settings.review_model;
-    }
     for (const key of ["bc", "ao"]) values[key + "_enabled"] = form.elements[key + "_enabled"].checked;
     values.credentials = Object.fromEntries([...form.querySelectorAll("[data-credential]")].filter(input => input.value)
       .map(input => [input.dataset.credential, input.value]));

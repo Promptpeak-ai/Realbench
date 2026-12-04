@@ -21,21 +21,21 @@ class RunnerTests(unittest.TestCase):
                 self.assertEqual(result["status"], "skipped")
                 model.assert_not_called()
 
-    def test_candidate_uses_sql_and_independent_reviewer(self):
+    def test_legacy_reviewer_setting_is_ignored_and_tool_sources_are_verified(self):
         case = self.by_track["sql"]
-        self.settings.update(review_provider="local", review_model="judge")
+        self.settings.update(review_provider="local", review_model="legacy-judge")
         self.run["settings"] = json.dumps(self.settings)
         usage = {"input": 1, "output": 1}
-        candidate_tool = {"tool": "warehouse_sql", "arguments": {"sql": "SELECT 80"}}
-        candidate_answer = {"value": "80", "sources": [case.sources[0]]}
-        verdict = {"pass": False, "reason": "The constant is unsupported by the trace."}
-        replies = [(json.dumps(obj), usage) for obj in (candidate_tool, candidate_answer, verdict)]
-        with patch("realbench.runner.model_completion", side_effect=replies) as model,              patch("realbench.runner.query_warehouse", return_value={"rows": [[80]]}) as sql:
-            result = execute(case, self.run, 1, {})
-        sql.assert_called_once_with("SELECT 80")
-        self.assertEqual(result["status"], "fail")
-        self.assertEqual(result["review"]["model"], "judge")
-        self.assertEqual([call.args[1] for call in model.call_args_list], ["candidate", "candidate", "judge"])
+        candidate_tool = {"tool": "warehouse_sql", "arguments": {"sql": "SELECT quantity, shipment_id"}}
+        candidate_answer = {"value": "80 units", "sources": [case.sources[0].lower()]}
+        replies = [(json.dumps(obj), usage) for obj in (candidate_tool, candidate_answer)]
+        for returned_source, expected_status in ((case.sources[0], "pass"), (case.sources[0] + "0", "fail")):
+            with patch("realbench.runner.model_completion", side_effect=replies) as model, \
+                 patch("realbench.runner.query_warehouse", return_value={"rows": [[80, returned_source]]}):
+                result = execute(case, self.run, 1, {})
+            self.assertEqual(result["status"], expected_status)
+            self.assertEqual([call.args[1] for call in model.call_args_list], ["candidate", "candidate"])
+            self.assertEqual(result["score_checks"]["sources_in_tool_results"], expected_status == "pass")
 
     def test_reference_search_returns_matching_order(self):
         matches = find_documents("What credit applies to CR-1042?")

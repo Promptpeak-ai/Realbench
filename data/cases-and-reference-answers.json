@@ -9,7 +9,9 @@
       "sources": [
         "RE-3051"
       ],
-      "order": "CR-1042"
+      "order": "CR-1042",
+      "answer_kind": "eur",
+      "accepted_values": []
     },
     {
       "id": "SQL-00",
@@ -19,7 +21,9 @@
       "sources": [
         "S-2042"
       ],
-      "order": "CR-1042"
+      "order": "CR-1042",
+      "answer_kind": "count",
+      "accepted_values": []
     },
     {
       "id": "AO-00",
@@ -29,7 +33,9 @@
       "sources": [
         "S-2042"
       ],
-      "order": "CR-1042"
+      "order": "CR-1042",
+      "answer_kind": "count",
+      "accepted_values": []
     },
     {
       "id": "IN-00",
@@ -39,7 +45,9 @@
       "sources": [
         "INC-114"
       ],
-      "order": "CR-1042"
+      "order": "CR-1042",
+      "answer_kind": "id",
+      "accepted_values": []
     },
     {
       "id": "WI-00",
@@ -49,7 +57,9 @@
       "sources": [
         "VN-037"
       ],
-      "order": "CR-1042"
+      "order": "CR-1042",
+      "answer_kind": "percent",
+      "accepted_values": []
     },
     {
       "id": "MX-00",
@@ -61,7 +71,9 @@
         "S-2042",
         "VN-037"
       ],
-      "order": "CR-1042"
+      "order": "CR-1042",
+      "answer_kind": "eur",
+      "accepted_values": []
     },
     {
       "id": "BC-01",
@@ -71,7 +83,9 @@
       "sources": [
         "RE-3053"
       ],
-      "order": "CR-1043"
+      "order": "CR-1043",
+      "answer_kind": "eur",
+      "accepted_values": []
     },
     {
       "id": "SQL-01",
@@ -82,7 +96,9 @@
         "S-2043",
         "S-2044"
       ],
-      "order": "CR-1043"
+      "order": "CR-1043",
+      "answer_kind": "count",
+      "accepted_values": []
     },
     {
       "id": "AO-01",
@@ -93,7 +109,9 @@
         "S-2043",
         "S-2044"
       ],
-      "order": "CR-1043"
+      "order": "CR-1043",
+      "answer_kind": "count",
+      "accepted_values": []
     },
     {
       "id": "IN-01",
@@ -103,7 +121,9 @@
       "sources": [
         "INC-115"
       ],
-      "order": "CR-1043"
+      "order": "CR-1043",
+      "answer_kind": "id",
+      "accepted_values": []
     },
     {
       "id": "WI-01",
@@ -113,7 +133,12 @@
       "sources": [
         "SOP-QM-07-v21"
       ],
-      "order": "CR-1043"
+      "order": "CR-1043",
+      "answer_kind": "text",
+      "accepted_values": [
+        "warehouse manager role",
+        "the warehouse manager"
+      ]
     },
     {
       "id": "MX-01",
@@ -125,7 +150,9 @@
         "S-2044",
         "VN-038"
       ],
-      "order": "CR-1043"
+      "order": "CR-1043",
+      "answer_kind": "eur",
+      "accepted_values": []
     },
     {
       "id": "BC-02",
@@ -135,7 +162,9 @@
       "sources": [
         "RE-3055"
       ],
-      "order": "CR-1044"
+      "order": "CR-1044",
+      "answer_kind": "eur",
+      "accepted_values": []
     },
     {
       "id": "SQL-02",
@@ -145,7 +174,9 @@
       "sources": [
         "S-2046"
       ],
-      "order": "CR-1044"
+      "order": "CR-1044",
+      "answer_kind": "id",
+      "accepted_values": []
     },
     {
       "id": "AO-02",
@@ -155,7 +186,9 @@
       "sources": [
         "S-2046"
       ],
-      "order": "CR-1044"
+      "order": "CR-1044",
+      "answer_kind": "id",
+      "accepted_values": []
     },
     {
       "id": "IN-02",
@@ -165,7 +198,9 @@
       "sources": [
         "INC-116"
       ],
-      "order": "CR-1044"
+      "order": "CR-1044",
+      "answer_kind": "id",
+      "accepted_values": []
     },
     {
       "id": "WI-02",
@@ -175,7 +210,12 @@
       "sources": [
         "SOP-QM-07-v22"
       ],
-      "order": "CR-1044"
+      "order": "CR-1044",
+      "answer_kind": "text",
+      "accepted_values": [
+        "quality manager role",
+        "the quality manager"
+      ]
     },
     {
       "id": "MX-02",
@@ -187,7 +227,9 @@
         "S-2046",
         "VN-039"
       ],
-      "order": "CR-1044"
+      "order": "CR-1044",
+      "answer_kind": "eur",
+      "accepted_values": []
     },
     {
       "id": "BC-03",
@@ -197,7 +239,9 @@
       "sources": [
         "RE-3057"
       ],
-      "order": "CR-1045"
+      "order": "CR-1045",
+      "answer_kind": "eur",
+      "accepted_values": []
     },
     {
       "id": "SQL-03",
@@ -207,7 +251,9 @@
       "sources": [
         "S-2048"
       ],
-      "order": "CR-1045"
+      "order": "CR-1045",
+      "answer_kind": "date",
+      "accepted_values": []
     },
     {
       "id": "AO-03",
@@ -217,7 +263,9 @@
       "sources": [
         "S-2048"
       ],
-      "order": "CR-1045"
+      "order": "CR-1045",
+      "answer_kind": "date",
+      "accepted_values": []
     },
     {
       "id": "IN-03",
@@ -227,7 +275,9 @@
       "sources": [
         "INC-117"
       ],
-      "order": "CR-1045"
+      "order": "CR-1045",
+      "answer_kind": "id",
+      "accepted_values": []
     },
     {
       "id": "WI-03",
@@ -237,7 +287,9 @@
       "sources": [
         "MIN-CR-1045"
       ],
-      "order": "CR-1045"
+      "order": "CR-1045",
+      "answer_kind": "id",
+      "accepted_values": []
     },
     {
       "id": "MX-03",
@@ -249,7 +301,9 @@
         "S-2048",
         "VN-040"
       ],
-      "order": "CR-1045"
+      "order": "CR-1045",
+      "answer_kind": "eur",
+      "accepted_values": []
     },
     {
       "id": "BC-04",
@@ -259,7 +313,9 @@
       "sources": [
         "RE-3059"
       ],
-      "order": "CR-1046"
+      "order": "CR-1046",
+      "answer_kind": "eur",
+      "accepted_values": []
     },
     {
       "id": "SQL-04",
@@ -269,7 +325,9 @@
       "sources": [
         "S-2050"
       ],
-      "order": "CR-1046"
+      "order": "CR-1046",
+      "answer_kind": "count",
+      "accepted_values": []
     },
     {
       "id": "AO-04",
@@ -279,7 +337,9 @@
       "sources": [
         "S-2050"
       ],
-      "order": "CR-1046"
+      "order": "CR-1046",
+      "answer_kind": "count",
+      "accepted_values": []
     },
     {
       "id": "IN-04",
@@ -289,7 +349,9 @@
       "sources": [
         "INC-118"
       ],
-      "order": "CR-1046"
+      "order": "CR-1046",
+      "answer_kind": "id",
+      "accepted_values": []
     },
     {
       "id": "WI-04",
@@ -299,7 +361,9 @@
       "sources": [
         "VN-041"
       ],
-      "order": "CR-1046"
+      "order": "CR-1046",
+      "answer_kind": "percent",
+      "accepted_values": []
     },
     {
       "id": "MX-04",
@@ -311,7 +375,9 @@
         "S-2050",
         "VN-041"
       ],
-      "order": "CR-1046"
+      "order": "CR-1046",
+      "answer_kind": "eur",
+      "accepted_values": []
     },
     {
       "id": "BC-05",
@@ -321,7 +387,9 @@
       "sources": [
         "RE-3061"
       ],
-      "order": "CR-1047"
+      "order": "CR-1047",
+      "answer_kind": "eur",
+      "accepted_values": []
     },
     {
       "id": "SQL-05",
@@ -332,7 +400,9 @@
         "S-2051",
         "S-2052"
       ],
-      "order": "CR-1047"
+      "order": "CR-1047",
+      "answer_kind": "count",
+      "accepted_values": []
     },
     {
       "id": "AO-05",
@@ -343,7 +413,9 @@
         "S-2051",
         "S-2052"
       ],
-      "order": "CR-1047"
+      "order": "CR-1047",
+      "answer_kind": "count",
+      "accepted_values": []
     },
     {
       "id": "IN-05",
@@ -353,7 +425,9 @@
       "sources": [
         "INC-119"
       ],
-      "order": "CR-1047"
+      "order": "CR-1047",
+      "answer_kind": "id",
+      "accepted_values": []
     },
     {
       "id": "WI-05",
@@ -363,7 +437,12 @@
       "sources": [
         "SOP-QM-07-v21"
       ],
-      "order": "CR-1047"
+      "order": "CR-1047",
+      "answer_kind": "text",
+      "accepted_values": [
+        "warehouse manager role",
+        "the warehouse manager"
+      ]
     },
     {
       "id": "MX-05",
@@ -375,7 +454,9 @@
         "S-2052",
         "VN-042"
       ],
-      "order": "CR-1047"
+      "order": "CR-1047",
+      "answer_kind": "eur",
+      "accepted_values": []
     },
     {
       "id": "BC-06",
@@ -385,7 +466,9 @@
       "sources": [
         "RE-3063"
       ],
-      "order": "CR-1048"
+      "order": "CR-1048",
+      "answer_kind": "eur",
+      "accepted_values": []
     },
     {
       "id": "SQL-06",
@@ -395,7 +478,9 @@
       "sources": [
         "S-2054"
       ],
-      "order": "CR-1048"
+      "order": "CR-1048",
+      "answer_kind": "id",
+      "accepted_values": []
     },
     {
       "id": "AO-06",
@@ -405,7 +490,9 @@
       "sources": [
         "S-2054"
       ],
-      "order": "CR-1048"
+      "order": "CR-1048",
+      "answer_kind": "id",
+      "accepted_values": []
     },
     {
       "id": "IN-06",
@@ -415,7 +502,9 @@
       "sources": [
         "INC-120"
       ],
-      "order": "CR-1048"
+      "order": "CR-1048",
+      "answer_kind": "id",
+      "accepted_values": []
     },
     {
       "id": "WI-06",
@@ -425,7 +514,12 @@
       "sources": [
         "SOP-QM-07-v22"
       ],
-      "order": "CR-1048"
+      "order": "CR-1048",
+      "answer_kind": "text",
+      "accepted_values": [
+        "quality manager role",
+        "the quality manager"
+      ]
     },
     {
       "id": "MX-06",
@@ -437,7 +531,9 @@
         "S-2054",
         "VN-043"
       ],
-      "order": "CR-1048"
+      "order": "CR-1048",
+      "answer_kind": "eur",
+      "accepted_values": []
     },
     {
       "id": "BC-07",
@@ -447,7 +543,9 @@
       "sources": [
         "RE-3065"
       ],
-      "order": "CR-1049"
+      "order": "CR-1049",
+      "answer_kind": "eur",
+      "accepted_values": []
     },
     {
       "id": "SQL-07",
@@ -457,7 +555,9 @@
       "sources": [
         "S-2056"
       ],
-      "order": "CR-1049"
+      "order": "CR-1049",
+      "answer_kind": "date",
+      "accepted_values": []
     },
     {
       "id": "AO-07",
@@ -467,7 +567,9 @@
       "sources": [
         "S-2056"
       ],
-      "order": "CR-1049"
+      "order": "CR-1049",
+      "answer_kind": "date",
+      "accepted_values": []
     },
     {
       "id": "IN-07",
@@ -477,7 +579,9 @@
       "sources": [
         "INC-121"
       ],
-      "order": "CR-1049"
+      "order": "CR-1049",
+      "answer_kind": "id",
+      "accepted_values": []
     },
     {
       "id": "WI-07",
@@ -487,7 +591,9 @@
       "sources": [
         "MIN-CR-1049"
       ],
-      "order": "CR-1049"
+      "order": "CR-1049",
+      "answer_kind": "id",
+      "accepted_values": []
     },
     {
       "id": "MX-07",
@@ -499,7 +605,9 @@
         "S-2056",
         "VN-044"
       ],
-      "order": "CR-1049"
+      "order": "CR-1049",
+      "answer_kind": "eur",
+      "accepted_values": []
     },
     {
       "id": "BC-08",
@@ -509,7 +617,9 @@
       "sources": [
         "RE-3067"
       ],
-      "order": "CR-1050"
+      "order": "CR-1050",
+      "answer_kind": "eur",
+      "accepted_values": []
     },
     {
       "id": "SQL-08",
@@ -519,7 +629,9 @@
       "sources": [
         "S-2058"
       ],
-      "order": "CR-1050"
+      "order": "CR-1050",
+      "answer_kind": "count",
+      "accepted_values": []
     },
     {
       "id": "AO-08",
@@ -529,7 +641,9 @@
       "sources": [
         "S-2058"
       ],
-      "order": "CR-1050"
+      "order": "CR-1050",
+      "answer_kind": "count",
+      "accepted_values": []
     },
     {
       "id": "IN-08",
@@ -539,7 +653,9 @@
       "sources": [
         "INC-122"
       ],
-      "order": "CR-1050"
+      "order": "CR-1050",
+      "answer_kind": "id",
+      "accepted_values": []
     },
     {
       "id": "WI-08",
@@ -549,7 +665,9 @@
       "sources": [
         "VN-045"
       ],
-      "order": "CR-1050"
+      "order": "CR-1050",
+      "answer_kind": "percent",
+      "accepted_values": []
     },
     {
       "id": "MX-08",
@@ -561,7 +679,9 @@
         "S-2058",
         "VN-045"
       ],
-      "order": "CR-1050"
+      "order": "CR-1050",
+      "answer_kind": "eur",
+      "accepted_values": []
     },
     {
       "id": "BC-09",
@@ -571,7 +691,9 @@
       "sources": [
         "RE-3069"
       ],
-      "order": "CR-1051"
+      "order": "CR-1051",
+      "answer_kind": "eur",
+      "accepted_values": []
     },
     {
       "id": "SQL-09",
@@ -582,7 +704,9 @@
         "S-2059",
         "S-2060"
       ],
-      "order": "CR-1051"
+      "order": "CR-1051",
+      "answer_kind": "count",
+      "accepted_values": []
     },
     {
       "id": "AO-09",
@@ -593,7 +717,9 @@
         "S-2059",
         "S-2060"
       ],
-      "order": "CR-1051"
+      "order": "CR-1051",
+      "answer_kind": "count",
+      "accepted_values": []
     },
     {
       "id": "IN-09",
@@ -603,7 +729,9 @@
       "sources": [
         "INC-123"
       ],
-      "order": "CR-1051"
+      "order": "CR-1051",
+      "answer_kind": "id",
+      "accepted_values": []
     },
     {
       "id": "WI-09",
@@ -613,7 +741,12 @@
       "sources": [
         "SOP-QM-07-v21"
       ],
-      "order": "CR-1051"
+      "order": "CR-1051",
+      "answer_kind": "text",
+      "accepted_values": [
+        "warehouse manager role",
+        "the warehouse manager"
+      ]
     },
     {
       "id": "MX-09",
@@ -625,7 +758,9 @@
         "S-2060",
         "VN-046"
       ],
-      "order": "CR-1051"
+      "order": "CR-1051",
+      "answer_kind": "eur",
+      "accepted_values": []
     },
     {
       "id": "BC-10",
@@ -635,7 +770,9 @@
       "sources": [
         "RE-3071"
       ],
-      "order": "CR-1052"
+      "order": "CR-1052",
+      "answer_kind": "eur",
+      "accepted_values": []
     },
     {
       "id": "SQL-10",
@@ -645,7 +782,9 @@
       "sources": [
         "S-2062"
       ],
-      "order": "CR-1052"
+      "order": "CR-1052",
+      "answer_kind": "id",
+      "accepted_values": []
     },
     {
       "id": "AO-10",
@@ -655,7 +794,9 @@
       "sources": [
         "S-2062"
       ],
-      "order": "CR-1052"
+      "order": "CR-1052",
+      "answer_kind": "id",
+      "accepted_values": []
     },
     {
       "id": "IN-10",
@@ -665,7 +806,9 @@
       "sources": [
         "INC-124"
       ],
-      "order": "CR-1052"
+      "order": "CR-1052",
+      "answer_kind": "id",
+      "accepted_values": []
     },
     {
       "id": "WI-10",
@@ -675,7 +818,12 @@
       "sources": [
         "SOP-QM-07-v22"
       ],
-      "order": "CR-1052"
+      "order": "CR-1052",
+      "answer_kind": "text",
+      "accepted_values": [
+        "quality manager role",
+        "the quality manager"
+      ]
     },
     {
       "id": "MX-10",
@@ -687,7 +835,9 @@
         "S-2062",
         "VN-047"
       ],
-      "order": "CR-1052"
+      "order": "CR-1052",
+      "answer_kind": "eur",
+      "accepted_values": []
     },
     {
       "id": "BC-11",
@@ -697,7 +847,9 @@
       "sources": [
         "RE-3073"
       ],
-      "order": "CR-1053"
+      "order": "CR-1053",
+      "answer_kind": "eur",
+      "accepted_values": []
     },
     {
       "id": "SQL-11",
@@ -707,7 +859,9 @@
       "sources": [
         "S-2064"
       ],
-      "order": "CR-1053"
+      "order": "CR-1053",
+      "answer_kind": "date",
+      "accepted_values": []
     },
     {
       "id": "AO-11",
@@ -717,7 +871,9 @@
       "sources": [
         "S-2064"
       ],
-      "order": "CR-1053"
+      "order": "CR-1053",
+      "answer_kind": "date",
+      "accepted_values": []
     },
     {
       "id": "IN-11",
@@ -727,7 +883,9 @@
       "sources": [
         "INC-125"
       ],
-      "order": "CR-1053"
+      "order": "CR-1053",
+      "answer_kind": "id",
+      "accepted_values": []
     },
     {
       "id": "WI-11",
@@ -737,7 +895,9 @@
       "sources": [
         "MIN-CR-1053"
       ],
-      "order": "CR-1053"
+      "order": "CR-1053",
+      "answer_kind": "id",
+      "accepted_values": []
     },
     {
       "id": "MX-11",
@@ -749,7 +909,9 @@
         "S-2064",
         "VN-048"
       ],
-      "order": "CR-1053"
+      "order": "CR-1053",
+      "answer_kind": "eur",
+      "accepted_values": []
     },
     {
       "id": "BC-12",
@@ -759,7 +921,9 @@
       "sources": [
         "RE-3075"
       ],
-      "order": "CR-1054"
+      "order": "CR-1054",
+      "answer_kind": "eur",
+      "accepted_values": []
     },
     {
       "id": "SQL-12",
@@ -769,7 +933,9 @@
       "sources": [
         "S-2066"
       ],
-      "order": "CR-1054"
+      "order": "CR-1054",
+      "answer_kind": "count",
+      "accepted_values": []
     },
     {
       "id": "AO-12",
@@ -779,7 +945,9 @@
       "sources": [
         "S-2066"
       ],
-      "order": "CR-1054"
+      "order": "CR-1054",
+      "answer_kind": "count",
+      "accepted_values": []
     },
     {
       "id": "IN-12",
@@ -789,7 +957,9 @@
       "sources": [
         "INC-126"
       ],
-      "order": "CR-1054"
+      "order": "CR-1054",
+      "answer_kind": "id",
+      "accepted_values": []
     },
     {
       "id": "WI-12",
@@ -799,7 +969,9 @@
       "sources": [
         "VN-049"
       ],
-      "order": "CR-1054"
+      "order": "CR-1054",
+      "answer_kind": "percent",
+      "accepted_values": []
     },
     {
       "id": "MX-12",
@@ -811,7 +983,9 @@
         "S-2066",
         "VN-049"
       ],
-      "order": "CR-1054"
+      "order": "CR-1054",
+      "answer_kind": "eur",
+      "accepted_values": []
     },
     {
       "id": "BC-13",
@@ -821,7 +995,9 @@
       "sources": [
         "RE-3077"
       ],
-      "order": "CR-1055"
+      "order": "CR-1055",
+      "answer_kind": "eur",
+      "accepted_values": []
     },
     {
       "id": "SQL-13",
@@ -832,7 +1008,9 @@
         "S-2067",
         "S-2068"
       ],
-      "order": "CR-1055"
+      "order": "CR-1055",
+      "answer_kind": "count",
+      "accepted_values": []
     },
     {
       "id": "AO-13",
@@ -843,7 +1021,9 @@
         "S-2067",
         "S-2068"
       ],
-      "order": "CR-1055"
+      "order": "CR-1055",
+      "answer_kind": "count",
+      "accepted_values": []
     },
     {
       "id": "IN-13",
@@ -853,7 +1033,9 @@
       "sources": [
         "INC-127"
       ],
-      "order": "CR-1055"
+      "order": "CR-1055",
+      "answer_kind": "id",
+      "accepted_values": []
     },
     {
       "id": "WI-13",
@@ -863,7 +1045,12 @@
       "sources": [
         "SOP-QM-07-v21"
       ],
-      "order": "CR-1055"
+      "order": "CR-1055",
+      "answer_kind": "text",
+      "accepted_values": [
+        "warehouse manager role",
+        "the warehouse manager"
+      ]
     },
     {
       "id": "MX-13",
@@ -875,7 +1062,9 @@
         "S-2068",
         "VN-050"
       ],
-      "order": "CR-1055"
+      "order": "CR-1055",
+      "answer_kind": "eur",
+      "accepted_values": []
     },
     {
       "id": "BC-14",
@@ -885,7 +1074,9 @@
       "sources": [
         "RE-3079"
       ],
-      "order": "CR-1056"
+      "order": "CR-1056",
+      "answer_kind": "eur",
+      "accepted_values": []
     },
     {
       "id": "SQL-14",
@@ -895,7 +1086,9 @@
       "sources": [
         "S-2070"
       ],
-      "order": "CR-1056"
+      "order": "CR-1056",
+      "answer_kind": "id",
+      "accepted_values": []
     },
     {
       "id": "AO-14",
@@ -905,7 +1098,9 @@
       "sources": [
         "S-2070"
       ],
-      "order": "CR-1056"
+      "order": "CR-1056",
+      "answer_kind": "id",
+      "accepted_values": []
     },
     {
       "id": "IN-14",
@@ -915,7 +1110,9 @@
       "sources": [
         "INC-128"
       ],
-      "order": "CR-1056"
+      "order": "CR-1056",
+      "answer_kind": "id",
+      "accepted_values": []
     },
     {
       "id": "WI-14",
@@ -925,7 +1122,12 @@
       "sources": [
         "SOP-QM-07-v22"
       ],
-      "order": "CR-1056"
+      "order": "CR-1056",
+      "answer_kind": "text",
+      "accepted_values": [
+        "quality manager role",
+        "the quality manager"
+      ]
     },
     {
       "id": "MX-14",
@@ -937,7 +1139,9 @@
         "S-2070",
         "VN-051"
       ],
-      "order": "CR-1056"
+      "order": "CR-1056",
+      "answer_kind": "eur",
+      "accepted_values": []
     },
     {
       "id": "BC-15",
@@ -947,7 +1151,9 @@
       "sources": [
         "RE-3081"
       ],
-      "order": "CR-1057"
+      "order": "CR-1057",
+      "answer_kind": "eur",
+      "accepted_values": []
     },
     {
       "id": "SQL-15",
@@ -957,7 +1163,9 @@
       "sources": [
         "S-2072"
       ],
-      "order": "CR-1057"
+      "order": "CR-1057",
+      "answer_kind": "date",
+      "accepted_values": []
     },
     {
       "id": "AO-15",
@@ -967,7 +1175,9 @@
       "sources": [
         "S-2072"
       ],
-      "order": "CR-1057"
+      "order": "CR-1057",
+      "answer_kind": "date",
+      "accepted_values": []
     },
     {
       "id": "IN-15",
@@ -977,7 +1187,9 @@
       "sources": [
         "INC-129"
       ],
-      "order": "CR-1057"
+      "order": "CR-1057",
+      "answer_kind": "id",
+      "accepted_values": []
     },
     {
       "id": "WI-15",
@@ -987,7 +1199,9 @@
       "sources": [
         "MIN-CR-1057"
       ],
-      "order": "CR-1057"
+      "order": "CR-1057",
+      "answer_kind": "id",
+      "accepted_values": []
     },
     {
       "id": "MX-15",
@@ -999,7 +1213,9 @@
         "S-2072",
         "VN-052"
       ],
-      "order": "CR-1057"
+      "order": "CR-1057",
+      "answer_kind": "eur",
+      "accepted_values": []
     },
     {
       "id": "BC-16",
@@ -1009,7 +1225,9 @@
       "sources": [
         "RE-3083"
       ],
-      "order": "CR-1058"
+      "order": "CR-1058",
+      "answer_kind": "eur",
+      "accepted_values": []
     },
     {
       "id": "SQL-16",
@@ -1019,7 +1237,9 @@
       "sources": [
         "S-2074"
       ],
-      "order": "CR-1058"
+      "order": "CR-1058",
+      "answer_kind": "count",
+      "accepted_values": []
     },
     {
       "id": "AO-16",
@@ -1029,7 +1249,9 @@
       "sources": [
         "S-2074"
       ],
-      "order": "CR-1058"
+      "order": "CR-1058",
+      "answer_kind": "count",
+      "accepted_values": []
     },
     {
       "id": "IN-16",
@@ -1039,7 +1261,9 @@
       "sources": [
         "INC-130"
       ],
-      "order": "CR-1058"
+      "order": "CR-1058",
+      "answer_kind": "id",
+      "accepted_values": []
     },
     {
       "id": "WI-16",
@@ -1049,7 +1273,9 @@
       "sources": [
         "VN-053"
       ],
-      "order": "CR-1058"
+      "order": "CR-1058",
+      "answer_kind": "percent",
+      "accepted_values": []
     },
     {
       "id": "MX-16",
@@ -1061,7 +1287,9 @@
         "S-2074",
         "VN-053"
       ],
-      "order": "CR-1058"
+      "order": "CR-1058",
+      "answer_kind": "eur",
+      "accepted_values": []
     },
     {
       "id": "BC-17",
@@ -1071,7 +1299,9 @@
       "sources": [
         "RE-3085"
       ],
-      "order": "CR-1059"
+      "order": "CR-1059",
+      "answer_kind": "eur",
+      "accepted_values": []
     },
     {
       "id": "SQL-17",
@@ -1082,7 +1312,9 @@
         "S-2075",
         "S-2076"
       ],
-      "order": "CR-1059"
+      "order": "CR-1059",
+      "answer_kind": "count",
+      "accepted_values": []
     },
     {
       "id": "AO-17",
@@ -1093,7 +1325,9 @@
         "S-2075",
         "S-2076"
       ],
-      "order": "CR-1059"
+      "order": "CR-1059",
+      "answer_kind": "count",
+      "accepted_values": []
     },
     {
       "id": "IN-17",
@@ -1103,7 +1337,9 @@
       "sources": [
         "INC-131"
       ],
-      "order": "CR-1059"
+      "order": "CR-1059",
+      "answer_kind": "id",
+      "accepted_values": []
     },
     {
       "id": "WI-17",
@@ -1113,7 +1349,12 @@
       "sources": [
         "SOP-QM-07-v21"
       ],
-      "order": "CR-1059"
+      "order": "CR-1059",
+      "answer_kind": "text",
+      "accepted_values": [
+        "warehouse manager role",
+        "the warehouse manager"
+      ]
     },
     {
       "id": "MX-17",
@@ -1125,7 +1366,9 @@
         "S-2076",
         "VN-054"
       ],
-      "order": "CR-1059"
+      "order": "CR-1059",
+      "answer_kind": "eur",
+      "accepted_values": []
     },
     {
       "id": "BC-18",
@@ -1135,7 +1378,9 @@
       "sources": [
         "RE-3087"
       ],
-      "order": "CR-1060"
+      "order": "CR-1060",
+      "answer_kind": "eur",
+      "accepted_values": []
     },
     {
       "id": "SQL-18",
@@ -1145,7 +1390,9 @@
       "sources": [
         "S-2078"
       ],
-      "order": "CR-1060"
+      "order": "CR-1060",
+      "answer_kind": "id",
+      "accepted_values": []
     },
     {
       "id": "AO-18",
@@ -1155,7 +1402,9 @@
       "sources": [
         "S-2078"
       ],
-      "order": "CR-1060"
+      "order": "CR-1060",
+      "answer_kind": "id",
+      "accepted_values": []
     },
     {
       "id": "IN-18",
@@ -1165,7 +1414,9 @@
       "sources": [
         "INC-132"
       ],
-      "order": "CR-1060"
+      "order": "CR-1060",
+      "answer_kind": "id",
+      "accepted_values": []
     },
     {
       "id": "WI-18",
@@ -1175,7 +1426,12 @@
       "sources": [
         "SOP-QM-07-v22"
       ],
-      "order": "CR-1060"
+      "order": "CR-1060",
+      "answer_kind": "text",
+      "accepted_values": [
+        "quality manager role",
+        "the quality manager"
+      ]
     },
     {
       "id": "MX-18",
@@ -1187,7 +1443,9 @@
         "S-2078",
         "VN-055"
       ],
-      "order": "CR-1060"
+      "order": "CR-1060",
+      "answer_kind": "eur",
+      "accepted_values": []
     },
     {
       "id": "BC-19",
@@ -1197,7 +1455,9 @@
       "sources": [
         "RE-3089"
       ],
-      "order": "CR-1061"
+      "order": "CR-1061",
+      "answer_kind": "eur",
+      "accepted_values": []
     },
     {
       "id": "SQL-19",
@@ -1207,7 +1467,9 @@
       "sources": [
         "S-2080"
       ],
-      "order": "CR-1061"
+      "order": "CR-1061",
+      "answer_kind": "date",
+      "accepted_values": []
     },
     {
       "id": "AO-19",
@@ -1217,7 +1479,9 @@
       "sources": [
         "S-2080"
       ],
-      "order": "CR-1061"
+      "order": "CR-1061",
+      "answer_kind": "date",
+      "accepted_values": []
     },
     {
       "id": "IN-19",
@@ -1227,7 +1491,9 @@
       "sources": [
         "INC-133"
       ],
-      "order": "CR-1061"
+      "order": "CR-1061",
+      "answer_kind": "id",
+      "accepted_values": []
     },
     {
       "id": "WI-19",
@@ -1237,7 +1503,9 @@
       "sources": [
         "MIN-CR-1061"
       ],
-      "order": "CR-1061"
+      "order": "CR-1061",
+      "answer_kind": "id",
+      "accepted_values": []
     },
     {
       "id": "MX-19",
@@ -1249,7 +1517,9 @@
         "S-2080",
         "VN-056"
       ],
-      "order": "CR-1061"
+      "order": "CR-1061",
+      "answer_kind": "eur",
+      "accepted_values": []
     }
   ]
 }

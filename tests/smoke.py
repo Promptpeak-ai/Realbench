@@ -18,14 +18,16 @@ def api(path, body=None):
 
 meta = api("meta")
 assert meta["cases"] == 120
+assert meta["scoring"] == "deterministic-v2"
 assert api("models?provider=demo")["models"] == [{"id": "realbench-demo", "label": "RealBench demo"}]
 configured_before = api("settings")["credentials"]["OPENAI_API_KEY"]
-settings = api("settings", {"bc_enabled": False, "review_provider": "local", "review_model": "judge-fixture",
+settings = api("settings", {"bc_enabled": False,
                             "credentials": {"OPENAI_API_KEY": "fixture-local-test-value"}})
 assert settings["credentials"]["OPENAI_API_KEY"] is True
 assert "fixture-local-test-value" not in json.dumps(settings)
-settings = api("settings", {"credentials": {"OPENAI_API_KEY": None}, "review_provider": ""})
+settings = api("settings", {"credentials": {"OPENAI_API_KEY": None}})
 assert settings["credentials"]["OPENAI_API_KEY"] is configured_before
+assert "review_provider" not in settings and "review_model" not in settings
 catalog = api("data")
 assert len(catalog["erp"]) == 1000
 assert len(catalog["documents"]) >= 250
@@ -37,6 +39,8 @@ for _ in range(90):
         break
     time.sleep(0.5)
 assert run["state"] == "completed", run["state"]
+assert run["scoring"] == meta["scoring"]
+assert run["results"][0]["score_checks"]["expected_value"]
 assert run["done"] == run["total"] == meta["cases"] * meta["attempts"]
 assert all(area["eligible"] == 20 for area in run["summary"])
 assert sum(area["stable"] for area in run["summary"]) == 108

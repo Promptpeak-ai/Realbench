@@ -10,6 +10,7 @@ from uuid import uuid4
 
 from .corpus import CASES, DOCS, ERP, LABELS, TABLES, VERSION
 from .runner import ATTEMPTS, connect, summarize, work
+from .scoring import LEGACY_SCORING, SCORING_VERSION
 from .connectors import Blocked, list_models
 from . import provision
 from .storage import initialize, journal, read_settings, table_preview, secret_values, SECRET_NAMES
@@ -22,12 +23,12 @@ ASSETS = {"/": ("index.html", "text/html"), "/style.css": ("style.css", "text/cs
 def report(run):
     safe = lambda value: str(value).replace("\n", " ").replace("\r", " ").replace("|", "\\|")
     lines = ["# RealBench result", "", f"Run: {safe(run['id'])}", f"Model: {safe(run['model'])}",
-             f"Provider: {safe(run['provider'])}", f"Dataset: {safe(run['plan'])}", f"Status: {safe(run['state'])}",
+             f"Provider: {safe(run['provider'])}", f"Dataset: {safe(run['plan'])}", f"Status: {safe(run['state'])}", f"Scoring: {safe(run['scoring'])}",
              f"Processed attempts: {run['done']}/{run['total']}", "",
              "| Track | Stable cases | Scored cases | Planned cases | Failed attempts | Skipped | Blocked | Errors |",
              "|---|---:|---:|---:|---:|---:|---:|---:|"]
     if run["review_provider"]:
-        lines[2:2] = [f"Review model: {safe(run['review_provider'])} / {safe(run['review_model'])}", ""]
+        lines[2:2] = [f"Historical review model: {safe(run['review_provider'])} / {safe(run['review_model'])}", ""]
     if run["provider"] == "demo":
         lines[2:2] = ["**Simulation. These values are illustrative.**", ""]
     for track in run["summary"]:
@@ -51,9 +52,12 @@ def report(run):
         detail = row.get("detail", row.get("actual", {}))
         lines.append(f"- **{row['id']} / {row['attempt']}** {row['status']} · {row['seconds']} s · {tokens} tokens. "
                      f"Expected: {safe(row['expected'])}. Observed: {safe(detail)}")
+        checks = row.get("score_checks")
+        if checks:
+            lines.append("  - Checks: " + ", ".join(f"{key}={'pass' if value else 'fail'}" for key, value in checks.items()))
         review = row.get("review")
         if review:
-            lines.append(f"  - Review ({safe(review['provider'])}/{safe(review['model'])}): "
+            lines.append(f"  - Historical review ({safe(review['provider'])}/{safe(review['model'])}): "
                          f"{'pass' if review['pass'] else 'fail'}. {safe(review.get('reason', ''))}")
         for call in row["tool_calls"]:
             lines.append(f"  - Tool: {safe(call['tool'])}. Arguments: {safe(call['arguments'])}.")
@@ -70,6 +74,7 @@ def get_run(id):
     run = {key: row[key] for key in row.keys() if key != "settings"}
     settings = json.loads(row["settings"])
     run.update(results=results, done=len(results), summary=summarize(results),
+               scoring=settings.get("scoring", LEGACY_SCORING),
                ontology=json.loads(artifact[0]) if artifact else None,
                review_provider=settings.get("review_provider", ""), review_model=settings.get("review_model", ""))
     return run
@@ -101,7 +106,7 @@ class Handler(BaseHTTPRequestHandler):
             if path == "/api/health":
                 return self.send({"status": "ok"})
             if path == "/api/meta":
-                return self.send({"version": VERSION, "cases": len(CASES), "tracks": LABELS, "attempts": ATTEMPTS, "preview": PREVIEW})
+                return self.send({"version": VERSION, "cases": len(CASES), "tracks": LABELS, "attempts": ATTEMPTS, "preview": PREVIEW, "scoring": SCORING_VERSION})
             if path == "/api/models":
                 provider = query.get("provider", [""])[0]
                 if provider not in PROVIDERS:
@@ -121,7 +126,9 @@ class Handler(BaseHTTPRequestHandler):
             if path == "/api/runs":
                 with journal() as db:
                     return self.send([dict(row) for row in db.execute(
-                        "SELECT id, created, finished, state, provider, model, plan, total FROM runs ORDER BY created DESC, rowid DESC")])
+                        "SELECT id, created, finished, state, provider, model, plan, total, "
+                        "COALESCE(json_extract(settings, '$.scoring'), ?) AS scoring "
+                        "FROM runs ORDER BY created DESC, rowid DESC", (LEGACY_SCORING,))])
             if path.startswith("/api/runs/"):
                 ending = path.removeprefix("/api/runs/").split("/")
                 row = get_run(ending[0])
@@ -167,7 +174,7 @@ class Handler(BaseHTTPRequestHandler):
                 id = uuid4().hex[:12]
                 with journal() as db:
                     db.execute("INSERT INTO runs (id,state,provider,model,plan,total,settings) VALUES (?,?,?,?,?,?,?)",
-                               (id, "queued", provider, model.strip(), VERSION, len(CASES)*ATTEMPTS, json.dumps(read_settings(db))))
+                               (id, "queued", provider, model.strip(), VERSION, len(CASES)*ATTEMPTS, json.dumps({**read_settings(db), "scoring": SCORING_VERSION})))
                 return self.send({"id": id}, 201)
             if self.path == "/api/settings":
                 with journal() as db:
@@ -187,13 +194,6 @@ class Handler(BaseHTTPRequestHandler):
                                 if url.scheme not in {"http", "https"} or not url.hostname or url.username or url.password or url.fragment:
                                     raise ValueError(f"{key} requires a valid HTTP(S) URL without embedded credentials")
                             settings[key] = value
-                    provider = data.get("review_provider", settings["review_provider"])
-                    review_model = data.get("review_model", settings["review_model"])
-                    if not isinstance(provider, str) or provider not in (PROVIDERS - {"demo"}) | {""}:
-                        raise ValueError("Invalid review provider")
-                    if not isinstance(review_model, str) or len(review_model) > 160 or (provider and not review_model.strip()):
-                        raise ValueError("Enter the reviewer model identifier")
-                    settings.update(review_provider=provider, review_model=review_model.strip())
                     credentials = data.get("credentials", {})
                     if not isinstance(credentials, dict):
                         raise ValueError("Invalid credential request")
