@@ -162,13 +162,45 @@ td, th { padding: 11px 9px; border-bottom: 1px solid var(--line); white-space: n
 th { color: #425849; background: #edf2e8; font: 650 11px/1.4 var(--mono) }
 tr:last-child td { border-bottom: 0 }
 tbody tr:hover { background: #f4f7ef }
-.evidence-filters { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 11px; max-width: 460px }
-.case-detail { border-top: 1px solid var(--line) }
-.case-detail summary { display: flex; justify-content: space-between; align-items: center; min-height: 46px; padding: 5px 1px; gap: 10px; list-style: none }
-.case-detail summary::-webkit-details-marker { display: none }
-.case-detail summary > span:first-child::before { content: "+"; margin-right: 8px; color: var(--green); font-weight: 800 }
-.case-detail[open] summary > span:first-child::before { content: "−" }
-.case-detail .preview { margin: 8px 0 12px }
+.case-explorer { scroll-margin-top: 16px }
+.case-explorer:focus { outline: none }
+.case-filters { display: grid; grid-template-columns: minmax(0, 1.6fr) repeat(2, minmax(0, 1fr)); gap: 12px }
+.case-filters label { margin: 0 }
+.case-count { font-size: 13px; margin: 14px 0 7px }
+.case-rows, .source-list { list-style: none; padding: 0; margin: 0 }
+.case-rows > li { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 12px; padding: 11px 0; border-top: 1px solid var(--line) }
+.case-task { display: grid; gap: 4px; min-width: 0; font-size: 14px; overflow-wrap: anywhere }
+.case-task strong { font-size: 12px; color: var(--green) }
+.attempt-links { display: flex; flex-wrap: wrap; gap: 6px }
+.attempt-link { display: grid; justify-items: start; gap: 3px; align-content: center; min-height: 46px; padding: 5px 8px; border: 1px solid var(--line); border-radius: 7px; color: var(--ink); text-decoration: none }
+.attempt-link:hover { border-color: #8bad81; background: #edf4e9 }
+.attempt-link > .mono { font-size: 10px }
+.attempt-navigation { display: flex; flex-wrap: wrap; gap: 8px 18px; align-items: center; justify-content: space-between; margin-bottom: 12px }
+.attempt-switch { display: flex; flex-wrap: wrap; gap: 4px }
+.attempt-switch a { min-height: 44px; padding-inline: 8px; color: var(--green); border-color: var(--line) }
+.attempt-switch a:hover, .attempt-switch a[aria-current="page"] { color: #fff; background: var(--green); border-color: var(--green) }
+.attempt-task { background: var(--nav); color: #f7faef }
+.attempt-task .muted { color: #c5d3c4 }
+.attempt-task p { margin: 0; overflow-wrap: anywhere }
+.attempt-task p + p { margin-top: 8px }
+.answer-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-top: 12px }
+.answer-card { border-top: 3px solid #879e79 }
+.answer-card.observed { border-top-color: #306649 }
+.answer-card h2 { font-size: 17px }
+.answer-value { margin: 0 0 10px; white-space: pre-wrap; overflow-wrap: anywhere; font: 660 clamp(16px, 2.2vw, 23px)/1.35 var(--display) }
+.source-list { display: flex; flex-wrap: wrap; gap: 5px }
+.source-list li { padding: 3px 6px; border-radius: 4px; background: #e8efe2; color: var(--green); font: 11px/1.5 var(--mono); overflow-wrap: anywhere }
+.verdict-panel p { margin-bottom: 0; overflow-wrap: anywhere }
+.verdict-panel .source-list { margin-top: 8px }
+.attempt-evidence details + details { border-top: 1px solid var(--line) }
+.attempt-evidence details[open] { padding-bottom: 12px }
+.attempt-evidence h3 { font-size: 14px }
+@media (max-width: 990px) { .case-rows > li { grid-template-columns: minmax(0, 1fr) } }
+@media (max-width: 530px) {
+  .case-filters { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px }
+  .case-filters label:first-child { grid-column: 1 / -1 }
+  .answer-grid { grid-template-columns: minmax(0, 1fr); gap: 8px }
+}
 .preview { margin: 0; padding: 12px 14px; border-left: 3px solid #87a582; border-radius: 5px; background: #eff4eb; white-space: pre-wrap; overflow-wrap: anywhere; font: 13px/1.65 var(--mono) }
 
 .tabs button { min-height: 44px; padding: 8px 11px; border: 1px solid #b7c4b1; border-radius: 9px; background: var(--surface); color: var(--ink); font-size: 13px; font-weight: 700 }

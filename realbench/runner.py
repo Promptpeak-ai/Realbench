@@ -51,14 +51,21 @@ def connect(kind, settings, credentials):
         raise Blocked(f"{kind.upper()} integration is disabled")
     return MCP(settings[f"{kind}_url"], credentials.get(f"{kind.upper()}_MCP_TOKEN"), tool_allowlist(settings, kind))
 
-def execute(case, run, attempt, credentials, ontology=None):
-    start = time.monotonic()
-    trail, usage_records = [], []
+def attempt_record(case, attempt):
     expected = {"value": case.value, "answer_kind": case.answer_kind,
                 "accepted_values": list(case.accepted_values), "sources": list(case.sources)}
-    result = {"track": case.track, "attempt": attempt, "id": case.id, "question": case.question, "expected": expected}
+    return {"track": case.track, "attempt": attempt, "id": case.id, "question": case.question, "expected": expected}
+
+def execute(case, run, attempt, credentials, ontology=None, observe=None):
+    start = time.monotonic()
+    trail, usage_records = [], []
+    result = attempt_record(case, attempt)
     provider = run["provider"]
     settings = json.loads(run["settings"])
+
+    def progress(phase, **fields):
+        if observe:
+            observe({**result, **fields, "phase": phase})
 
     def ask(prompt):
         raw, usage = model_completion(provider, run["model"], prompt, credentials)
@@ -69,7 +76,7 @@ def execute(case, run, attempt, credentials, ontology=None):
             return {"raw_answer": raw}
 
     try:
-        result["phase"] = "configuration"
+        progress("preparing")
         judge_provider, judge_model = settings.get("judge_provider"), settings.get("judge_model")
         if not judge_provider or not judge_model:
             raise Blocked("Configure a judge provider and model for this live run")
@@ -115,10 +122,12 @@ def execute(case, run, attempt, credentials, ontology=None):
         if case.track == "ingest":
             instructions += "In your final output also include wiki_page, the complete updated page as Markdown."
         actual = None
-        result["phase"] = "model"
         for _ in range(7):
-            response = ask(instructions + "\nQuestion: " + case.question + "\n" + json.dumps(
-                {"context": context, "tools": menus, "previous_tool_results": trail}, default=str, ensure_ascii=False))
+            prompt = instructions + "\nQuestion: " + case.question + "\n" + json.dumps(
+                {"context": context, "tools": menus, "previous_tool_results": trail}, default=str, ensure_ascii=False)
+            result.setdefault("input", prompt)
+            progress("candidate", tool_calls=trail)
+            response = ask(prompt)
             if "tool" not in response:
                 actual = response
                 break
@@ -126,6 +135,7 @@ def execute(case, run, attempt, credentials, ontology=None):
             args = response.get("arguments", {})
             if not isinstance(tool_name, str) or not isinstance(args, dict):
                 raise InvalidAnswer("Invalid tool request")
+            progress("tool", tool_calls=trail, current_tool=tool_name)
             if tool_name in available:
                 tool, client = available[tool_name]
                 data = client.call(tool["name"], args)
@@ -145,9 +155,9 @@ def execute(case, run, attempt, credentials, ontology=None):
             actual = {"protocol_note": "Tool budget exceeded before a final answer arrived"}
 
         result["actual"] = actual
-        result["phase"] = "judging"
+        progress("judge", tool_calls=trail)
         raw, use = model_completion(judge_provider, judge_model,
-                                     judge_prompt(case, expected, actual, trail, judge_documents), credentials)
+                                     judge_prompt(case, result["expected"], actual, trail, judge_documents), credentials)
         usage_records.append({**use, "role": "judge"})
         try:
             verdict = judge_verdict(raw)
@@ -167,7 +177,6 @@ def execute(case, run, attempt, credentials, ontology=None):
     return finish(result, start, trail, usage_records)
 
 def finish(result, start, trail, usage):
-    result.pop("phase", None)
     result.update(seconds=round(time.monotonic() - start, 3), tool_calls=trail, usage=usage)
     return result
 
@@ -219,9 +228,18 @@ def build_ontology(run, credentials):
     return artifact
 
 def record_attempt(case, run, attempt, credentials, ontology=None):
-    result = execute(case, run, attempt, credentials, ontology)
+    key = (run["id"], case.id, attempt)
+
+    def observe(payload):
+        with journal() as db:
+            db.execute("INSERT INTO attempt_activity VALUES (?,?,?,?) "
+                       "ON CONFLICT(run_id,case_id,attempt) DO UPDATE SET payload=excluded.payload",
+                       (*key, json.dumps(payload)))
+
+    result = execute(case, run, attempt, credentials, ontology, observe=observe)
     with journal() as db:
-        db.execute("INSERT INTO results VALUES (?,?,?,?)", (run["id"], case.id, attempt, json.dumps(result)))
+        db.execute("INSERT INTO results VALUES (?,?,?,?)", (*key, json.dumps(result)))
+        db.execute("DELETE FROM attempt_activity WHERE run_id=? AND case_id=? AND attempt=?", key)
 
 def run_plan(run, settings, credentials):
     cases = planned_cases(settings.get("track_plan", TRACKS))

@@ -55,6 +55,10 @@ def initialize():
               run_id TEXT NOT NULL REFERENCES runs(id), case_id TEXT NOT NULL, attempt INTEGER NOT NULL,
               payload TEXT NOT NULL, PRIMARY KEY (run_id, case_id, attempt)
             );
+            CREATE TABLE IF NOT EXISTS attempt_activity (
+              run_id TEXT NOT NULL REFERENCES runs(id), case_id TEXT NOT NULL, attempt INTEGER NOT NULL,
+              payload TEXT NOT NULL, PRIMARY KEY (run_id, case_id, attempt)
+            );
             CREATE TABLE IF NOT EXISTS ontology_builds (
               run_id TEXT PRIMARY KEY REFERENCES runs(id), payload TEXT NOT NULL
             );

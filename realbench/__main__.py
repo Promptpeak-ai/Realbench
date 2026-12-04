@@ -9,7 +9,7 @@ from urllib.parse import parse_qs, urlsplit
 from uuid import uuid4
 
 from .corpus import DOCS, ERP, LABELS, TABLES, TRACKS, VERSION
-from .runner import ATTEMPTS, connect, enabled_tracks, parallelism, planned_cases, summarize, work
+from .runner import ATTEMPTS, attempt_record, connect, enabled_tracks, parallelism, planned_cases, summarize, work
 from .scoring import LEGACY_SCORING, SCORING_VERSION
 from .connectors import Blocked, list_models
 from . import provision
@@ -88,16 +88,21 @@ def report(run):
             lines.append(f"  - Tool: {safe(call['tool'])}. Arguments: {safe(call['arguments'])}.")
     return "\n".join(lines) + "\n"
 
-def get_run(id, summary_only=False):
+def get_run(id, summary_only=False, include_attempts=False):
     with journal() as db:
+        db.execute("BEGIN")
         row = db.execute("SELECT * FROM runs WHERE id=?", (id,)).fetchone()
         if row is None:
             raise KeyError(id)
-        fields = ("json_object('id', case_id, 'track', json_extract(payload, '$.track'), "
-                  "'status', json_extract(payload, '$.status'))") if summary_only else "payload"
+        fields = ("json_object('id', case_id, 'attempt', attempt, 'track', json_extract(payload, '$.track'), "
+                  "'question', json_extract(payload, '$.question'), 'status', json_extract(payload, '$.status'))") if summary_only else "payload"
         results = [json.loads(item[0]) for item in db.execute(
             f"SELECT {fields} FROM results WHERE run_id=? ORDER BY case_id, attempt", (id,))]
         artifact = db.execute("SELECT payload FROM ontology_builds WHERE run_id=?", (id,)).fetchone()
+        activity = {}
+        if include_attempts:
+            activity = {(item[0], item[1]): item[2] for item in db.execute(
+                "SELECT case_id, attempt, json_extract(payload, '$.phase') FROM attempt_activity WHERE run_id=?", (id,))}
     run = {key: row[key] for key in row.keys() if key != "settings"}
     settings = json.loads(row["settings"])
     ontology = json.loads(artifact[0]) if artifact else None
@@ -111,7 +116,44 @@ def get_run(id, summary_only=False):
                review_provider=settings.get("review_provider", ""), review_model=settings.get("review_model", ""))
     if not summary_only:
         run["results"] = results
+    if include_attempts:
+        states = {}
+        if row["plan"] == VERSION:
+            for case in planned_cases(settings.get("track_plan", TRACKS)):
+                for number in range(1, ATTEMPTS + 1):
+                    phase = activity.get((case.id, number))
+                    state = ("running" if phase else "pending") if row["state"] in {"running", "queued"} else "unavailable"
+                    states[case.id, number] = dict(id=case.id, track=case.track, question=case.question,
+                                                   attempt=number, status=state, phase=phase)
+        for result in results:
+            states[result["id"], result["attempt"]] = {key: result.get(key) for key in
+                                                       ("id", "track", "question", "attempt", "status")}
+        run["attempts"] = list(states.values())
     return run
+
+def get_attempt(id, case_id, number):
+    with journal() as db:
+        db.execute("BEGIN")
+        run = db.execute("SELECT state,plan,settings,provider,model FROM runs WHERE id=?", (id,)).fetchone()
+        if not run:
+            raise KeyError(id)
+        key = (id, case_id, number)
+        result = db.execute("SELECT payload FROM results WHERE run_id=? AND case_id=? AND attempt=?", key).fetchone()
+        draft = db.execute("SELECT payload FROM attempt_activity WHERE run_id=? AND case_id=? AND attempt=?", key).fetchone() if not result else None
+    live = run["state"] in {"running", "queued"}
+    if result:
+        attempt = json.loads(result[0])
+    elif draft:
+        attempt = {**json.loads(draft[0]), "status": "running" if live else "unavailable"}
+    else:
+        settings = json.loads(run["settings"])
+        cases = planned_cases(settings.get("track_plan", TRACKS)) if run["plan"] == VERSION else ()
+        case = next((case for case in cases if case.id == case_id), None)
+        if not case or not 1 <= number <= ATTEMPTS:
+            raise KeyError(case_id)
+        attempt = {**attempt_record(case, number), "status": "pending" if live else "unavailable"}
+    return {**attempt, "run_state": run["state"], "provider": run["provider"], "model": run["model"],
+            "track_label": LABELS.get(attempt["track"], attempt["track"])}
 
 def public_settings(settings):
     credentials = secret_values()
@@ -174,7 +216,10 @@ class Handler(BaseHTTPRequestHandler):
                         "FROM runs ORDER BY created DESC, rowid DESC", (LEGACY_SCORING,))])
             if path.startswith("/api/runs/"):
                 ending = path.removeprefix("/api/runs/").split("/")
-                row = get_run(ending[0], summary_only=len(ending) == 1 and query.get("detail") == ["summary"])
+                if len(ending) == 4 and ending[1] == "attempts":
+                    return self.send(get_attempt(ending[0], ending[2], int(ending[3])))
+                row = get_run(ending[0], summary_only=len(ending) == 1 and query.get("detail") == ["summary"],
+                              include_attempts=len(ending) == 1 and query.get("attempts") == ["1"])
                 if ending[1:] == ["ontology.json"] and row["ontology"]:
                     return self.send(json.dumps(row["ontology"], indent=2).encode(), mime="application/octet-stream",
                                      headers={"Content-Disposition": f'attachment; filename="ontology-{row["id"]}.json"'})
