@@ -35,8 +35,8 @@ main:focus, .document-reader:focus { outline: none }
 p { line-height: 1.55 }
 .muted { color: var(--muted) }
 .mono { font-family: var(--mono) }
-.skip-link { position: fixed; top: 10px; left: 10px; z-index: 3; padding: 10px 15px; background: var(--accent); color: var(--ink); transform: translateY(-160%) }
-.skip-link:focus { transform: none }
+.skip-link { position: fixed; top: 10px; left: 10px; z-index: 3; padding: 10px 15px; background: var(--accent); color: var(--ink) }
+.skip-link:not(:focus) { width: 1px; height: 1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap }
 
 .shell { min-height: 100vh; display: grid; grid-template-columns: 220px minmax(0, 1fr) }
 aside { position: sticky; top: 0; height: 100dvh; min-height: 440px; display: flex; flex-direction: column; padding: 27px 15px 20px; background: var(--nav); color: #e8eee5 }
@@ -69,7 +69,7 @@ h2 { margin: 0 0 15px; font-size: clamp(20px, 2.4vw, 28px); font-weight: 720; le
   repeating-linear-gradient(0deg, transparent 0 31px, #bce29b38 31px 32px) }
 .eyebrow { margin: 0; font: 650 11px/1.45 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: #d2e0cd }
 .eyebrow span { color: var(--accent); margin: 0 4px }
-.launch-copy h1 { margin: 12px 0 11px; font-size: clamp(44px, 6vw, 89px); line-height: .96; letter-spacing: -.065em; text-wrap: balance }
+.launch-copy h1 { margin: 12px 0 11px; font-size: clamp(44px, 6vw, 89px); line-height: .96; letter-spacing: -.052em; text-wrap: balance }
 .launch-copy h1 span { color: var(--accent) }
 .launch-copy > p:last-child { max-width: 39ch; margin: 0; color: #dce8d9; font-size: clamp(14px, 1.6vw, 17px) }
 .launch-facts { margin: 0; border-top: 1px solid #bdd5ad68; border-bottom: 1px solid #bdd5ad68; background: #17291dbb }
