@@ -90,3 +90,16 @@ main { margin: 0 auto }
 input[type=checkbox] { width: auto }
 .toggle { display: flex; align-items: center }
 .settings-actions { display: flex; gap: 8px; flex-wrap: wrap }
+.run-roles { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 290px), 1fr)); gap: 18px }
+.run-roles fieldset { min-width: 0; margin: 0; padding: 8px 18px 18px; border: 1px solid var(--line); border-radius: 6px }
+.run-roles legend { padding: 0 6px; font-size: 15px; font-weight: 750 }
+.run-roles label { margin: 12px 0 5px }
+.model-status { min-height: 1em; margin: 7px 0 0; font-size: 13px }
+.model-status:empty { display: none }
+.run-plan { margin-top: 20px; padding: 12px 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line) }
+.run-plan summary, .fold > summary { cursor: pointer; font-weight: 700 }
+.fold[open] > summary { margin-bottom: 16px }
+.run-action { margin-top: 17px; display: flex; flex-wrap: wrap; align-items: center; gap: 14px }
+.judge-line { color: var(--muted); font-size: 14px }
+#comparison-results { margin-top: 18px }
+.btn:disabled { opacity: .6; cursor: default }

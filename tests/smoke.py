@@ -3,6 +3,7 @@
 import json
 import os
 import time
+from urllib.error import HTTPError
 from urllib.request import Request, urlopen
 
 BASE = os.getenv("REALBENCH_TEST_URL", "http://127.0.0.1:8080")
@@ -18,8 +19,17 @@ def api(path, body=None):
 
 meta = api("meta")
 assert meta["cases"] == 120
-assert meta["scoring"] == "deterministic-v2"
+assert meta["scoring"] == "llm-judge-v1"
 assert api("models?provider=demo")["models"] == [{"id": "realbench-demo", "label": "RealBench demo"}]
+if "local" in meta["configured_providers"]:
+    try:
+        api("runs", {"provider": "local", "model": "candidate-without-judge"})
+    except HTTPError as exc:
+        assert exc.code == 400
+        assert "judge" in json.load(exc)["error"]
+    else:
+        raise AssertionError("A live run without a judge was accepted")
+
 configured_before = api("settings")["credentials"]["OPENAI_API_KEY"]
 settings = api("settings", {"bc_enabled": False,
                             "credentials": {"OPENAI_API_KEY": "fixture-local-test-value"}})
@@ -40,7 +50,7 @@ for _ in range(90):
     time.sleep(0.5)
 assert run["state"] == "completed", run["state"]
 assert run["scoring"] == meta["scoring"]
-assert run["results"][0]["score_checks"]["expected_value"]
+assert "judge" not in run["results"][0]
 assert run["done"] == run["total"] == meta["cases"] * meta["attempts"]
 assert all(area["eligible"] == 20 for area in run["summary"])
 assert sum(area["stable"] for area in run["summary"]) == 108

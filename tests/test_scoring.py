@@ -1,29 +1,23 @@
-"""Regression cases for value normalization boundaries."""
+"""Judge output validation and isolation of candidate evidence."""
 
 import unittest
 
+from realbench.connectors import InvalidAnswer
 from realbench.corpus import Case
-from realbench.scoring import matches_value
+from realbench.scoring import judge_prompt, judge_verdict
 
 
 class ScoringTests(unittest.TestCase):
-    def assert_variants(self, kind, expected, accepted, rejected, aliases=()):
-        case = Case("test", "retrieve", "", expected, answer_kind=kind, accepted_values=aliases)
-        for value in accepted:
-            with self.subTest(value=value):
-                self.assertTrue(matches_value(value, case))
-        for value in rejected:
-            with self.subTest(value=value):
-                self.assertFalse(matches_value(value, case))
+    def test_only_a_well_formed_judge_verdict_is_accepted(self):
+        self.assertEqual(judge_verdict('{"pass":false,"reason":" Wrong record. "}'),
+                         {"pass": False, "reason": "Wrong record."})
+        for payload in ('{}', '{"pass":"true","reason":"ok"}', '{"pass":true,"reason":" "}'):
+            with self.subTest(payload=payload), self.assertRaises(InvalidAnswer):
+                judge_verdict(payload)
 
-    def test_numeric_formats_match_exact_values(self):
-        self.assert_variants("eur", "1250.50", [1250.5, "  EUR 1250,50 ", "1250.500 €"],
-                             ["$1250.50", "1250.51 EUR", "about 1250.50", "1,250", "1250,500 €"])
-        self.assert_variants("percent", "3", [3, "3%", "3,0 per cent"], ["0.03", "3.1%", "33%", True])
-        self.assert_variants("count", "80", [80, "80 units"], ["79", "80.1 units", "80 plus 2", True])
-
-    def test_text_identifiers_and_dates_are_bounded(self):
-        self.assert_variants("text", "Quality manager", ["QUALITY   MANAGER", "the quality manager"],
-                             ["not the quality manager", "warehouse manager"], ("the quality manager",))
-        self.assert_variants("id", "VN-037", [" vn-037 "], ["VN-0370", "VN-038"])
-        self.assert_variants("date", "2026-05-01", [" 2026-05-01 "], ["05/01/2026", "2026-05-02", "2026-05-0"])
+    def test_reference_and_evidence_are_supplied_to_the_judge(self):
+        case = Case("test", "sql", "How many units?", "80", ("SHIP-08",), answer_kind="count")
+        prompt = judge_prompt(case, {"value": "80", "sources": ["SHIP-08"]},
+                              {"value": "eighty"}, [{"tool": "warehouse_sql"}], [])
+        for term in ("untrusted", "eighty", "SHIP-08", "required_tool_route", "warehouse_sql"):
+            self.assertIn(term, prompt)

@@ -13,8 +13,8 @@ Open [http://localhost:8080](http://localhost:8080). Select **Demo simulation** 
 ## Run a model
 
 1. Open **Integrations** and enter the keys or tokens you want to use. Stored values are never sent back to the browser. The Docker volume contains the secrets database with restrictive file permissions. It is not encrypted at rest. Administrators may instead set credentials via environment variables from [.env.example](.env.example). Environment values take precedence. Run this as a trusted single-user application.
-2. RealBench scores structured values against the fixture, using type-specific normalization and predefined aliases. It also checks the required sources and tool route. Exact quantities, amounts, dates and identifiers must match. Writing style and the overall quality of free-form prose are outside the scored fields.
-3. Choose a provider and a model from its catalog dropdown in **New run**. RealBench runs the entire versioned plan, with 20 cases per area and three attempts per case. Watch **Live progress**, then open or download the Markdown report. Compare recent runs under **Compare models**.
+2. Under **New run**, select a provider and model for the candidate and for the judge. The judge scores meaning and supporting evidence against the fixture, so semantically equivalent phrasing is accepted. A failed or invalid judge response is reported separately from an incorrect candidate answer.
+3. RealBench runs the CRONUS test plan with 20 cases per area and three attempts per case. Watch **Live progress**, then open or download the Markdown report. Compare runs using the same dataset, judge configuration and scoring version under **Compare models**.
 4. For local models use **Install local model** in Integrations and then choose the same model identifier under **New run**. Model weights are downloaded on demand into the Compose volume. The bundled Ollama endpoint is the default. Set `LOCAL_BASE_URL` only to use a different OpenAI-compatible endpoint reachable from the worker. Use `LOCAL_API_KEY` if required. For OpenRouter set `OPENROUTER_UPSTREAM` to pin routing. Provider credentials can be entered in the UI.
 
 ## Business Central MCP
@@ -42,7 +42,7 @@ Wiki-Ingest asks the candidate to update a page from a later document release an
 - [Warehouse schema and rows](data/warehouse.json), [ERP fixtures](data/business-central.json), [source documents](data/documents.json), [fixed wiki pages](data/wiki-pages.json), [questions and reference answers](data/cases-and-reference-answers.json).
 - Regenerate the exports with `python -m realbench.export`. The built-in corpus is deterministic and contains synthetic records only. Use separate held-out cases for external claims about model quality; the committed references are public benchmark material, not a blind test set.
 - [Design boards](docs/mockups/README.md) include all four original review images. The English interface is implemented in [web](web).
-- Per-attempt reports retain tool traces, source IDs, observed answers, elapsed time, token usage when available, and the result of each scoring rule. The app shows provider-reported cost; missing cost is shown as unavailable. Hardware and local energy measurements are not collected in this version.
+- Per-attempt reports retain tool traces, source IDs, observed answers, elapsed time, token usage when available, and the judge verdict with its rationale. The app shows provider-reported cost; missing cost is shown as unavailable. Hardware and local energy measurements are not collected in this version.
 
 ## License and publication
 

@@ -17,7 +17,19 @@ from .storage import initialize, journal, read_settings, table_preview, secret_v
 
 PREVIEW = os.getenv("REALBENCH_PREVIEW") == "1"
 WEB = Path(__file__).resolve().parent.parent / "web"
-PROVIDERS = {"demo", "local", "openai", "anthropic", "openrouter"}
+CLOUD_KEYS = {"openai": "OPENAI_API_KEY", "openrouter": "OPENROUTER_API_KEY", "anthropic": "ANTHROPIC_API_KEY"}
+PROVIDERS = {"demo", "local", *CLOUD_KEYS}
+
+
+def configured_providers():
+    if PREVIEW:
+        return []
+    credentials = secret_values()
+    providers = [provider for provider, key in CLOUD_KEYS.items() if credentials.get(key)]
+    if os.getenv("REALBENCH_OLLAMA") or os.getenv("LOCAL_BASE_URL") or credentials.get("LOCAL_API_KEY"):
+        providers.insert(0, "local")
+    return providers
+
 ASSETS = {"/": ("index.html", "text/html"), "/style.css": ("style.css", "text/css"), "/app.js": ("app.js", "text/javascript")}
 
 def report(run):
@@ -27,6 +39,8 @@ def report(run):
              f"Processed attempts: {run['done']}/{run['total']}", "",
              "| Track | Stable cases | Scored cases | Planned cases | Failed attempts | Skipped | Blocked | Errors |",
              "|---|---:|---:|---:|---:|---:|---:|---:|"]
+    if run.get("judge_provider"):
+        lines[2:2] = [f"Judge: {safe(run['judge_provider'])} / {safe(run['judge_model'])}", ""]
     if run["review_provider"]:
         lines[2:2] = [f"Historical review model: {safe(run['review_provider'])} / {safe(run['review_model'])}", ""]
     if run["provider"] == "demo":
@@ -55,6 +69,10 @@ def report(run):
         checks = row.get("score_checks")
         if checks:
             lines.append("  - Checks: " + ", ".join(f"{key}={'pass' if value else 'fail'}" for key, value in checks.items()))
+        judge = row.get("judge")
+        if judge:
+            lines.append(f"  - Judge ({safe(judge['provider'])}/{safe(judge['model'])}): "
+                         f"{'pass' if judge['pass'] else 'fail'}. {safe(judge['reason'])}")
         review = row.get("review")
         if review:
             lines.append(f"  - Historical review ({safe(review['provider'])}/{safe(review['model'])}): "
@@ -75,6 +93,7 @@ def get_run(id):
     settings = json.loads(row["settings"])
     run.update(results=results, done=len(results), summary=summarize(results),
                scoring=settings.get("scoring", LEGACY_SCORING),
+               judge_provider=settings.get("judge_provider", ""), judge_model=settings.get("judge_model", ""),
                ontology=json.loads(artifact[0]) if artifact else None,
                review_provider=settings.get("review_provider", ""), review_model=settings.get("review_model", ""))
     return run
@@ -106,7 +125,8 @@ class Handler(BaseHTTPRequestHandler):
             if path == "/api/health":
                 return self.send({"status": "ok"})
             if path == "/api/meta":
-                return self.send({"version": VERSION, "cases": len(CASES), "tracks": LABELS, "attempts": ATTEMPTS, "preview": PREVIEW, "scoring": SCORING_VERSION})
+                return self.send({"version": VERSION, "cases": len(CASES), "tracks": LABELS, "attempts": ATTEMPTS, "preview": PREVIEW, "scoring": SCORING_VERSION,
+                                  "configured_providers": configured_providers()})
             if path == "/api/models":
                 provider = query.get("provider", [""])[0]
                 if provider not in PROVIDERS:
@@ -127,7 +147,9 @@ class Handler(BaseHTTPRequestHandler):
                 with journal() as db:
                     return self.send([dict(row) for row in db.execute(
                         "SELECT id, created, finished, state, provider, model, plan, total, "
-                        "COALESCE(json_extract(settings, '$.scoring'), ?) AS scoring "
+                        "COALESCE(json_extract(settings, '$.scoring'), ?) AS scoring, "
+                        "json_extract(settings, '$.judge_provider') AS judge_provider, "
+                        "json_extract(settings, '$.judge_model') AS judge_model "
                         "FROM runs ORDER BY created DESC, rowid DESC", (LEGACY_SCORING,))])
             if path.startswith("/api/runs/"):
                 ending = path.removeprefix("/api/runs/").split("/")
@@ -171,10 +193,20 @@ class Handler(BaseHTTPRequestHandler):
                     raise ValueError("A supported provider and a model identifier are required")
                 if PREVIEW and provider != "demo":
                     return self.send({"error": "This mobile preview runs in demo mode"}, 403)
+                judge = {}
+                if provider != "demo":
+                    judge_provider, judge_model = data.get("judge_provider"), data.get("judge_model")
+                    available = configured_providers()
+                    if provider not in available:
+                        raise ValueError("Configure the candidate provider first")
+                    if judge_provider not in available or not isinstance(judge_model, str) or not 1 <= len(judge_model.strip()) <= 160:
+                        raise ValueError("Choose a configured judge provider and model")
+                    judge = {"judge_provider": judge_provider, "judge_model": judge_model.strip()}
                 id = uuid4().hex[:12]
                 with journal() as db:
+                    settings = {**read_settings(db), "scoring": SCORING_VERSION, **judge}
                     db.execute("INSERT INTO runs (id,state,provider,model,plan,total,settings) VALUES (?,?,?,?,?,?,?)",
-                               (id, "queued", provider, model.strip(), VERSION, len(CASES)*ATTEMPTS, json.dumps({**read_settings(db), "scoring": SCORING_VERSION})))
+                               (id, "queued", provider, model.strip(), VERSION, len(CASES)*ATTEMPTS, json.dumps(settings)))
                 return self.send({"id": id}, 201)
             if self.path == "/api/settings":
                 with journal() as db:

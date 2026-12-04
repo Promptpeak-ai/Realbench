@@ -11,7 +11,7 @@ class RunnerTests(unittest.TestCase):
     def setUp(self):
         self.by_track = {name: next(case for case in CASES if case.track == name)
                          for name in {case.track for case in CASES}}
-        self.settings = {"bc_enabled": False, "ao_enabled": False, "review_provider": "", "review_model": ""}
+        self.settings = {"bc_enabled": False, "ao_enabled": False, "judge_provider": "local", "judge_model": "judge"}
         self.run = {"provider": "local", "model": "candidate", "settings": json.dumps(self.settings)}
 
     def test_business_central_disabled(self):
@@ -21,21 +21,29 @@ class RunnerTests(unittest.TestCase):
                 self.assertEqual(result["status"], "skipped")
                 model.assert_not_called()
 
-    def test_legacy_reviewer_setting_is_ignored_and_tool_sources_are_verified(self):
+    def test_judge_alone_scores_the_candidate(self):
         case = self.by_track["sql"]
-        self.settings.update(review_provider="local", review_model="legacy-judge")
-        self.run["settings"] = json.dumps(self.settings)
         usage = {"input": 1, "output": 1}
         candidate_tool = {"tool": "warehouse_sql", "arguments": {"sql": "SELECT quantity, shipment_id"}}
-        candidate_answer = {"value": "80 units", "sources": [case.sources[0].lower()]}
-        replies = [(json.dumps(obj), usage) for obj in (candidate_tool, candidate_answer)]
-        for returned_source, expected_status in ((case.sources[0], "pass"), (case.sources[0] + "0", "fail")):
+        candidate_answer = {"value": "eighty units", "sources": [case.sources[0]]}
+        for verdict in (True, False):
+            replies = [(json.dumps(obj), usage) for obj in
+                       (candidate_tool, candidate_answer, {"pass": verdict, "reason": "Judged the trace"})]
             with patch("realbench.runner.model_completion", side_effect=replies) as model, \
-                 patch("realbench.runner.query_warehouse", return_value={"rows": [[80, returned_source]]}):
+                 patch("realbench.runner.query_warehouse", return_value={"rows": [[80, case.sources[0]]]}):
                 result = execute(case, self.run, 1, {})
-            self.assertEqual(result["status"], expected_status)
-            self.assertEqual([call.args[1] for call in model.call_args_list], ["candidate", "candidate"])
-            self.assertEqual(result["score_checks"]["sources_in_tool_results"], expected_status == "pass")
+            self.assertEqual(result["status"], "pass" if verdict else "fail")
+            self.assertEqual([call.args[1] for call in model.call_args_list], ["candidate", "candidate", "judge"])
+            self.assertIn("eighty units", model.call_args.args[2])
+            self.assertNotIn("score_checks", result)
+
+    def test_malformed_judge_is_an_error_not_an_incorrect_candidate(self):
+        usage = {"input": 1, "output": 1}
+        replies = [("The shipment contained eighty units.", usage), ('{"pass":"true"}', usage)]
+        with patch("realbench.runner.model_completion", side_effect=replies):
+            result = execute(self.by_track["sql"], self.run, 1, {})
+        self.assertEqual(result["status"], "error")
+        self.assertIn("eighty units", result["actual"]["raw_answer"])
 
     def test_reference_search_returns_matching_order(self):
         matches = find_documents("What credit applies to CR-1042?")

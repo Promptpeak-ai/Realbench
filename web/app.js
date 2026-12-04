@@ -43,12 +43,12 @@ function setRun(id) {
   sessionStorage.setItem("realbench-run", id);
 }
 
-function modelDropdown(provider, select, status, savedModel = "") {
+function modelDropdown(provider, select, status) {
   let loadId = 0;
-  async function load(preferred = "") {
+  async function load() {
     const currentLoad = ++loadId;
     const providerId = provider.value;
-    select.replaceChildren(new Option(providerId ? "Loading models…" : "Deterministic checks only", ""));
+    select.replaceChildren(new Option(providerId ? "Loading models…" : "Select a provider first", ""));
     select.disabled = true;
     select.required = Boolean(providerId);
     select.dispatchEvent(new Event("change"));
@@ -62,47 +62,74 @@ function modelDropdown(provider, select, status, savedModel = "") {
       message = failure.message;
     }
     if (currentLoad !== loadId || !select.isConnected) return;
-    if (preferred && !models.some(model => model.id === preferred)) {
-      models = [{ id: preferred, label: preferred + " · saved selection" }, ...models];
-    }
     select.replaceChildren(new Option(models.length ? "Select a model" : "No models available", ""),
       ...models.map(model => new Option(model.label, model.id)));
     select.disabled = models.length === 0;
-    select.value = preferred || (providerId === "demo" ? "realbench-demo" : "");
+    select.value = providerId === "demo" ? "realbench-demo" : "";
     select.dispatchEvent(new Event("change"));
     status.textContent = message || (models.length ? "" : "This provider returned no compatible models.");
   }
   provider.addEventListener("change", () => { load(); });
-  return load(savedModel);
+  return load();
 }
 
 function start() {
-  main.innerHTML = heading("New model run", "Choose a provider and model, then run the full CRONUS test plan.") + `
-    <div class="grid"><form class="panel" id="start-form"><h2>Model configuration</h2>
-      <label>Provider<select name="provider"><option value="demo">Demo simulation</option><option value="local">Local model</option>
-      <option value="openrouter">OpenRouter</option><option value="anthropic">Anthropic</option><option value="openai">OpenAI</option></select></label>
-      <label>Model<select name="model" required disabled aria-describedby="model-status"></select></label>
-      <p class="muted" id="model-status" role="status"></p>
-      <button class="btn" type="submit" disabled>Start benchmark →</button><p id="notice" role="alert"></p>
-    </form><section class="panel dark"><h2>CRONUS standard plan</h2>
-      <p class="muted">${meta.cases} cases · ${meta.attempts} attempts per case</p>
-      <ul class="lines">${Object.values(meta.tracks).map(track => `<li>${e(track)}</li>`).join("")}</ul>
-    </section></div>`;
+  const available = meta.configured_providers || [];
+  const labels = { local: "Local model", openrouter: "OpenRouter", anthropic: "Anthropic", openai: "OpenAI" };
+  const providers = available.map(provider => `<option value="${e(provider)}">${e(labels[provider])}</option>`).join("");
+  main.innerHTML = heading("New run", "Choose a candidate and the model that will judge its answers.") + `
+    <form class="panel run-setup" id="start-form">
+      <div class="run-roles">
+        <fieldset><legend>Candidate</legend>
+          <label for="candidate-provider">Provider</label>
+          <select id="candidate-provider" name="provider" required>
+            <option value="">Select a provider</option>${providers}
+            <option value="demo" ${available.length ? "" : "selected"}>Demo simulation</option>
+          </select>
+          <label for="candidate-model">Model</label>
+          <select id="candidate-model" name="model" required disabled aria-describedby="model-status"></select>
+          <div class="muted model-status" id="model-status" role="status"></div>
+        </fieldset>
+        <fieldset id="judge-setup"><legend>Judge</legend>
+          <label for="judge-provider">Judge provider</label>
+          <select id="judge-provider" name="judge_provider" required><option value="">Select a provider</option>${providers}</select>
+          <label for="judge-model">Judge model</label>
+          <select id="judge-model" name="judge_model" required disabled aria-describedby="judge-status"></select>
+          <div class="muted model-status" id="judge-status" role="status"></div>
+        </fieldset>
+      </div>
+      <details class="run-plan">
+        <summary>CRONUS test plan · ${meta.cases} cases × ${meta.attempts} attempts</summary>
+        <ul class="lines">${Object.values(meta.tracks).map(track => `<li>${e(track)}</li>`).join("")}</ul>
+      </details>
+      <div class="run-action"><button class="btn" type="submit" disabled>Start benchmark →</button>
+        ${available.length ? "" : '<a href="#settings">Configure a provider</a>'}
+      </div>
+      <p class="muted model-status" id="notice" role="alert"></p>
+    </form>`;
   const form = document.querySelector("#start-form");
-  if (meta.preview) {
-    document.querySelector("#notice").textContent = "Private preview · demo runs only";
-    [...form.elements.provider.options].forEach(option => { option.disabled = option.value !== "demo"; });
-  }
-  const model = form.elements.model;
-  const provider = form.elements.provider;
+  const { model, provider, judge_model: judge, judge_provider: judgeProvider } = form.elements;
+  const judgeSetup = document.querySelector("#judge-setup");
   const button = form.querySelector("button");
   let submitting = false;
-  function updateButton() { button.disabled = submitting || !model.value; }
+  function updateButton() {
+    button.disabled = submitting || !model.value || (provider.value !== "demo" && !judge.value);
+  }
+  function updateMode() {
+    const isDemo = provider.value === "demo";
+    judgeSetup.hidden = isDemo;
+    judgeSetup.disabled = isDemo;
+    updateButton();
+  }
   model.addEventListener("change", updateButton);
+  judge.addEventListener("change", updateButton);
+  provider.addEventListener("change", updateMode);
   modelDropdown(provider, model, document.querySelector("#model-status"));
+  modelDropdown(judgeProvider, judge, document.querySelector("#judge-status"));
+  updateMode();
   form.onsubmit = async event => {
     event.preventDefault();
-    if (submitting || !model.value) return;
+    if (button.disabled) return;
     submitting = true;
     updateButton();
     try {
@@ -177,6 +204,7 @@ async function report(token, id) {
   const count = run.summary.reduce((sum, item) => sum + item.stable, 0);
   main.innerHTML = heading("Result report", `${run.model} · ${run.provider} · ${run.id} · ${run.scoring}`) +
     (run.provider === "demo" ? '<p class="notice">Simulation. These model scores are illustrative.</p>' : "") +
+    (run.judge_model ? `<p class="judge-line"><strong>Judge</strong> ${e(run.judge_model)} · ${e(run.judge_provider)}</p>` : "") +
     metrics([[count, "Stable cases"], [run.done + "/" + run.total, "Processed attempts"], [p95, "p95 scored attempt"], [costs.length ? "$" + costs.reduce((a, b) => a + b, 0).toFixed(4) : "—", "Reported API cost"]]) + `
     <section class="panel"><h2>Results by test area</h2>
       ${table(["Test area", "Stable rate", "Planned cases", "Failed attempts", "Skipped", "Blocked", "Errors"], run.summary.map(track => [
@@ -188,20 +216,45 @@ async function report(token, id) {
       ${run.results.map(row => `<details class="case-detail"><summary>${e(row.id)} · attempt ${row.attempt} · ${e(row.status)}</summary>
       <p>${e(row.question)}</p><pre class="preview">${e(JSON.stringify({
         expected: row.expected, observed: row.actual, detail: row.detail, duration_seconds: row.seconds,
-        tool_calls: row.tool_calls, checks: row.score_checks, historical_review: row.review, model_usage: row.usage,
+        tool_calls: row.tool_calls, judge: row.judge, historical_checks: row.score_checks, historical_review: row.review, model_usage: row.usage,
       }, null, 2))}</pre></details>`).join("")}
     </section>`;
 }
 
 async function compare(token) {
-  const recent = (await api("runs")).filter(run => run.state === "completed" && run.plan === meta.version && run.scoring === meta.scoring);
-  const confirmed = await Promise.all(recent.slice(0, 6).map(run => api("runs/" + run.id)));
+  const recent = (await api("runs")).filter(run => run.state === "completed" &&
+    run.plan === meta.version && run.scoring === meta.scoring);
   if (token !== sequence) return;
-  main.innerHTML = heading("Compare models", "Compare up to six recent completed runs using the current dataset and scoring rules.") +
-    `<section class="panel"><h2>Stable cases by test area</h2>${confirmed.length
-      ? table(["Test area", ...confirmed.map(run => `${run.model} · ${run.provider}`)], Object.keys(meta.tracks).map(key => [
+  const groups = new Map();
+  for (const run of recent) {
+    const judge = run.provider === "demo" ? "Demo simulation" : `${run.judge_model} · ${run.judge_provider}`;
+    if (!groups.has(judge)) groups.set(judge, []);
+    groups.get(judge).push(run);
+  }
+  main.innerHTML = heading("Compare models", "Compare recent runs scored by the same judge on the same dataset.") +
+    `<section class="panel"><h2>Stable cases by test area</h2>${groups.size
+      ? '<label for="compare-judge">Judge</label><select id="compare-judge"></select><div id="comparison-results"></div>'
+      : "<p>Complete a benchmark run to compare results here.</p>"}</section>`;
+  if (!groups.size) return;
+  const picker = document.querySelector("#compare-judge");
+  picker.replaceChildren(...[...groups.keys()].map(judge => new Option(judge, judge)));
+  let requestId = 0;
+  async function display() {
+    const currentRequest = ++requestId;
+    const target = document.querySelector("#comparison-results");
+    target.textContent = "Loading results…";
+    try {
+      const confirmed = await Promise.all(groups.get(picker.value).slice(0, 6).map(run => api("runs/" + run.id)));
+      if (token !== sequence || currentRequest !== requestId) return;
+      target.innerHTML = table(["Test area", ...confirmed.map(run => `${run.model} · ${run.provider}`)], Object.keys(meta.tracks).map(key => [
         e(meta.tracks[key]), ...confirmed.map(run => score(run.summary.find(track => track.track === key))),
-      ])) : "<p>Complete a benchmark run to compare results here.</p>"}</section>`;
+      ]));
+    } catch (failure) {
+      if (token === sequence && currentRequest === requestId) target.textContent = failure.message;
+    }
+  }
+  picker.onchange = display;
+  await display();
 }
 
 async function testData(token) {
@@ -261,20 +314,20 @@ async function testData(token) {
 async function integrations(token) {
   const [settings, infra] = await Promise.all([api("settings"), api("infrastructure")]);
   if (token !== sequence) return;
-  main.innerHTML = heading("Integrations", "Configure optional read-only MCP connections for benchmark runs.") +
-    `<form id="integrations" class="stack"><div class="grid">${[["bc", "Business Central", "BC_MCP_TOKEN"], ["ao", "NVIDIA Auto Ontology", "AO_MCP_TOKEN"]].map(([key, title, env]) => `
-    <section class="panel"><h2>${title}</h2><label class="toggle"><input type="checkbox" name="${key}_enabled"
+  main.innerHTML = heading("Settings", "Manage provider keys, integrations and local models.") +
+    `<form id="integrations" class="stack"><details class="panel fold"><summary>Data integrations</summary><div class="run-roles">${[["bc", "Business Central", "BC_MCP_TOKEN"], ["ao", "NVIDIA Auto Ontology", "AO_MCP_TOKEN"]].map(([key, title, env]) => `
+    <section><h2>${title}</h2><label class="toggle"><input type="checkbox" name="${key}_enabled"
     ${settings[key + "_enabled"] ? "checked" : ""}> Enable integration</label>
     ${key === "ao" ? "<p>The selected candidate builds a fresh ontology during each benchmark run.</p>" : `<label>MCP endpoint<input type="url" name="${key}_url" value="${e(settings[key + "_url"])}" placeholder="https://example.com/mcp"></label>
     <label>Read tool names, comma-separated<input name="${key}_tools" value="${e(settings[key + "_tools"])}"></label>
     <p class="muted">The optional bearer token uses <code>${env}</code> below.</p>
     <button type="button" class="btn secondary" data-check="${key}">Check saved connection</button>`}
-    </section>`).join("")}</div>
-    <div class="grid"><section class="panel"><h2>API keys and tokens</h2>
+    </section>`).join("")}</div></details>
+    <details class="panel fold" open><summary>API keys and tokens</summary>
       ${Object.entries(settings.credentials).map(([name, configured]) => `<label>${e(name)}
       <input type="password" data-credential="${e(name)}" autocomplete="new-password" placeholder="${configured ? "Configured · enter to replace" : "Not configured"}"></label>
       ${configured ? `<label class="toggle"><input type="checkbox" data-clear="${e(name)}"> Remove saved value</label>` : ""}`).join("")}
-    </section></div><section class="panel"><h2>Bundled model runtime and ontology</h2>
+    </details><details class="panel fold"><summary>Local model runtime</summary>
       <label>Ollama model to install<select id="ollama-name">
       <option value="qwen3:4b">Qwen3 4B · qwen3:4b</option>
       <option value="qwen2.5:1.5b">Qwen2.5 1.5B · qwen2.5:1.5b</option>
@@ -284,7 +337,7 @@ async function integrations(token) {
       <button type="button" class="btn secondary" id="prepare-ontology">Prepare embedding model</button>
       <button type="button" class="btn secondary" id="refresh-infra">Refresh status</button></div>
       <p class="muted">All ontology builds use the same local embedding model. The selected candidate model creates the glossary.</p>
-      <p id="infra-status" class="notice" role="status"></p></section><div class="settings-actions"><button class="btn" type="submit">Save integration settings</button></div>
+      <p id="infra-status" class="notice" role="status"></p></details><div class="settings-actions"><button class="btn" type="submit">Save settings</button></div>
     <p id="notice" class="notice" role="status">Disabling Business Central skips the Business Central and combined tracks on live runs.</p></form>`;
   const form = document.querySelector("#integrations");
   function infrastructureStatus(value) {
@@ -325,7 +378,7 @@ async function integrations(token) {
     values.credentials = Object.fromEntries([...form.querySelectorAll("[data-credential]")].filter(input => input.value)
       .map(input => [input.dataset.credential, input.value]));
     form.querySelectorAll("[data-clear]:checked").forEach(input => { values.credentials[input.dataset.clear] = null; });
-    try { await api("settings", values); await integrations(token); error("Settings saved."); }
+    try { await api("settings", values); meta = await api("meta"); await integrations(token); error("Settings saved."); }
     catch (failure) { error(failure.message); }
   };
   form.querySelectorAll("[data-check]").forEach(button => button.onclick = async () => {
