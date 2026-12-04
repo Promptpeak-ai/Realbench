@@ -5,10 +5,14 @@ let meta, data, selectedRun = sessionStorage.getItem("realbench-run");
 let activeView, tick, sequence = 0;
 let source = "sql";
 let docId = "";
+let documentQuery = "";
 let sqlName = "shipments";
 let sqlOffset = 0;
 const e = value => String(value ?? "—").replace(/[&<>"']/g, char => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[char]));
 const badge = (value, css = "") => `<span class="tag ${css}">${e(value)}</span>`;
+const states = { completed: "ok", running: "active", queued: "warn", interrupted: "bad",
+  pass: "ok", fail: "bad", blocked: "warn", skipped: "", error: "bad" };
+const stateBadge = value => badge(value, states[value] || "");
 
 async function api(path, body) {
   const options = body === undefined ? {} : { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) };
@@ -19,8 +23,8 @@ async function api(path, body) {
 }
 
 function heading(title, description) {
-  return `<div class="mast"><span>REALBENCH / CRONUS</span><span class="mono">${e(meta.version)}</span></div>
-    <h1>${e(title)}</h1><p class="lead">${e(description)}</p>`;
+  return `<header class="page-heading"><div class="mast"><span>CRONUS</span><span class="mono">${e(meta.version)}</span></div>
+    <h1>${e(title)}</h1><p class="lead">${e(description)}</p></header>`;
 }
 
 function table(columns, rows) {
@@ -29,12 +33,15 @@ function table(columns, rows) {
 }
 
 function metrics(items) {
-  return `<div class="metrics">${items.map(([value, name]) => `<div class="metric"><strong>${e(value)}</strong><span>${e(name)}</span></div>`).join("")}</div>`;
+  return `<dl class="metrics">${items.map(([value, name]) => `<div class="metric"><dt>${e(name)}</dt><dd>${e(value)}</dd></div>`).join("")}</dl>`;
 }
 
 function error(text) {
   const target = document.querySelector("#notice");
-  if (target) target.textContent = text;
+  if (target) {
+    target.hidden = false;
+    target.textContent = text;
+  }
   else main.insertAdjacentHTML("beforeend", `<p class="notice" role="alert">${e(text)}</p>`);
 }
 
@@ -81,10 +88,24 @@ function providerOptions() {
 function start() {
   const available = meta.configured_providers || [];
   const providers = providerOptions();
-  main.innerHTML = heading("New run", "Choose a candidate and the model that will judge its answers.") + `
+  const tracks = Object.values(meta.tracks);
+  main.innerHTML = `
+    <header class="launch-hero">
+      <div class="launch-copy">
+        <p class="eyebrow">CRONUS <span aria-hidden="true">/</span> ${e(meta.version)}</p>
+        <h1>New benchmark<span>.</span></h1>
+        <p>Measure how models handle real business workflows, from warehouse queries to wiki updates.</p>
+      </div>
+      <dl class="launch-facts">
+        <div><dt>Test areas</dt><dd>${tracks.length}</dd></div>
+        <div><dt>Cases</dt><dd>${meta.cases}</dd></div>
+        <div><dt>Attempts per case</dt><dd>${meta.attempts}</dd></div>
+      </dl>
+    </header>
     <form class="panel run-setup" id="start-form">
+      <div class="section-head"><h2>Run configuration</h2><a href="#settings" class="quiet-link">Provider settings <span aria-hidden="true">↗</span></a></div>
       <div class="run-roles">
-        <fieldset><legend>Candidate</legend>
+        <fieldset><legend><span class="role-symbol" aria-hidden="true">↗</span> Candidate</legend>
           <label for="candidate-provider">Provider</label>
           <select id="candidate-provider" name="provider" required>
             <option value="">Select a provider</option>${providers}
@@ -93,7 +114,7 @@ function start() {
           <select id="candidate-model" name="model" required disabled aria-describedby="model-status"></select>
           <div class="muted model-status" id="model-status" role="status"></div>
         </fieldset>
-        <fieldset id="judge-setup"><legend>Judge</legend>
+        <fieldset id="judge-setup"><legend><span class="role-symbol judge-symbol" aria-hidden="true">✓</span> Judge</legend>
           <label for="judge-provider">Judge provider</label>
           <select id="judge-provider" name="judge_provider" required><option value="">Select a provider</option>${providers}</select>
           <label for="judge-model">Judge model</label>
@@ -102,21 +123,29 @@ function start() {
         </fieldset>
       </div>
       <details class="run-plan">
-        <summary>CRONUS test plan · ${meta.cases} cases × ${meta.attempts} attempts</summary>
-        <ul class="lines">${Object.values(meta.tracks).map(track => `<li>${e(track)}</li>`).join("")}</ul>
+        <summary>CRONUS test plan <span class="muted">· ${meta.parallelism} parallel workers</span></summary>
+        <ul class="plan-list">${tracks.map(track => `<li>${e(track)}</li>`).join("")}</ul>
       </details>
-      <div class="run-action"><button class="btn" type="submit" disabled>Start benchmark →</button>
-        ${available.length ? "" : '<a href="#settings">Configure a provider</a>'}
+      <div class="run-action"><p id="run-readiness" class="muted" aria-live="polite"></p>
+        <button class="btn" type="submit" disabled>Start benchmark <span aria-hidden="true">→</span></button>
       </div>
       <p class="muted model-status" id="notice" role="alert"></p>
     </form>`;
   const form = document.querySelector("#start-form");
   const { model, provider, judge_model: judge, judge_provider: judgeProvider } = form.elements;
   const button = form.querySelector("button");
+  const readiness = form.querySelector("#run-readiness");
   let submitting = false;
-  function updateButton() { button.disabled = submitting || !model.value || !judge.value; }
+  function updateButton() {
+    button.disabled = submitting || !model.value || !judge.value;
+    const message = submitting ? "Queuing benchmark…" : !available.length ? "Configure a provider to get started."
+      : model.value && judge.value ? "Ready to run" : !model.value && !judge.value ? "Choose a candidate and a judge."
+      : model.value ? "Choose a judge." : "Choose a candidate.";
+    if (readiness.textContent !== message) readiness.textContent = message;
+  }
   model.addEventListener("change", updateButton);
   judge.addEventListener("change", updateButton);
+  if (available.length === 1) provider.value = available[0];
   modelDropdown(provider, model, document.querySelector("#model-status"));
   judgeProvider.value = available.includes(meta.default_judge_provider) ? meta.default_judge_provider : "";
   modelDropdown(judgeProvider, judge, document.querySelector("#judge-status"), meta.default_judge_model);
@@ -138,43 +167,89 @@ async function live(token, id) {
   id ||= selectedRun;
   if (!id) {
     main.innerHTML = heading("Live progress", "Start a run or open one from run history.")
-      + '<a href="#start" class="btn">New run →</a>';
+      + '<section class="panel empty"><h2>No run selected</h2><a href="#start" class="btn">New run →</a> <a class="btn secondary" href="#history">Run history</a></section>';
     return;
   }
-  const run = await api("runs/" + id);
+  const run = await api("runs/" + encodeURIComponent(id) + "?detail=summary");
   if (token !== sequence) return;
   setRun(run.id);
   const percent = Math.floor(run.done / run.total * 100);
   const finished = !["queued", "running"].includes(run.state);
-  main.innerHTML = heading("Live progress", `${run.model} · ${run.provider} · ${run.id}`) + `
-    <div class="grid"><section class="panel dark"><div class="hero-progress">
-      <div><p class="muted">ATTEMPTS PROCESSED</p><div class="big">${percent}%</div></div>${badge(run.state, "ok")}</div>
-      <progress value="${run.done}" max="${run.total}" aria-label="Processed attempts"></progress>
-      <p class="muted">${run.done} of ${run.total} attempts</p>
-      ${run.ontology ? `<p class="muted">Ontology build: ${e(run.ontology.state)} · ${e(run.ontology.detail || "Candidate snapshot recorded")}</p>` : ""}
-      ${finished ? `<a class="btn" href="#report/${e(run.id)}">Open report →</a>` : ""}
-    </section><section class="panel"><h2>Progress by test area</h2><ul class="lines">${run.summary.map(track => {
-      const processed = track.pass + track.fail + track.blocked + track.skipped + track.error;
-      return `<li>${e(track.label)} ${badge(`${processed} / ${track.planned * meta.attempts}`)}</li>`;
-    }).join("")}</ul></section></div>`;
-  if (!finished) tick = setTimeout(() => live(token, id).catch(failure => error(failure.message)), 750);
+  let board = main.querySelector("#live-board");
+  if (board?.dataset.run !== run.id) {
+    main.innerHTML = heading("Live progress", `${run.model} · ${run.provider} · ${run.id}`) + `
+      <div class="grid live-grid" id="live-board" data-run="${e(run.id)}">
+        <section class="panel dark live-overview"><div class="hero-progress">
+          <div><p class="eyebrow">Attempts processed</p><div class="big" id="live-percent"></div></div>
+          <span id="live-status" role="status"></span></div>
+          <progress id="live-total" max="${run.total}" aria-label="Processed attempts"></progress>
+          <p class="muted" id="live-count"></p>
+          <p class="muted" id="live-ontology" hidden></p>
+          <a class="btn" id="live-report" href="#report/${e(run.id)}" hidden>Open report →</a>
+        </section>
+        <section class="panel"><h2>Progress by test area</h2><ul class="track-list">${run.summary.map(track => `
+          <li data-track="${e(track.track)}"><div><strong>${e(track.label)}</strong><span class="mono"></span></div>
+          <progress max="${track.planned * meta.attempts}" aria-label="${e(track.label)} attempts"></progress></li>`).join("")}</ul></section>
+      </div><p id="notice" class="notice" role="status" hidden></p>`;
+    board = main.querySelector("#live-board");
+  }
+  board.querySelector("#live-percent").textContent = percent + "%";
+  const status = board.querySelector("#live-status");
+  if (status.textContent !== run.state) status.innerHTML = stateBadge(run.state);
+  board.querySelector("#live-total").value = run.done;
+  board.querySelector("#live-count").textContent = `${run.done} of ${run.total} attempts${run.parallelism ? ` · ${run.parallelism} parallel workers` : ""}`;
+  const ontology = board.querySelector("#live-ontology");
+  ontology.hidden = !run.ontology;
+  if (run.ontology) ontology.textContent = `Ontology ${run.ontology.state} · ${run.ontology.detail || "Candidate snapshot recorded"}`;
+  board.querySelector("#live-report").hidden = !finished;
+  for (const track of run.summary) {
+    const row = board.querySelector(`[data-track="${CSS.escape(track.track)}"]`);
+    const processed = track.pass + track.fail + track.blocked + track.skipped + track.error;
+    row.querySelector("span").textContent = `${processed} / ${track.planned * meta.attempts}`;
+    row.querySelector("progress").value = processed;
+  }
+  const notice = main.querySelector("#notice");
+  notice.hidden = true;
+  if (!finished) tick = setTimeout(refresh, 750);
+  async function refresh() {
+    try { await live(token, id); }
+    catch (failure) {
+      if (token !== sequence) return;
+      error(failure.message);
+      tick = setTimeout(refresh, 2000);
+    }
+  }
 }
 
 async function history(token) {
   const rows = await api("runs");
   if (token !== sequence) return;
-  main.innerHTML = heading("Run history", "Open past runs and retrieve their individual result reports.") + `
-    <section class="panel"><div class="toolbar"><a class="btn" href="#start">＋ New run</a></div>
-    ${rows.length ? table(["Run", "Model", "Provider", "Created (UTC)", "Status", "Details"], rows.map(run => [
-      e(run.id), e(run.model), e(run.provider), e(run.created), badge(run.state),
-      `<a href="#${["running", "queued"].includes(run.state) ? "live" : "report"}/${e(run.id)}">Open →</a>`,
-    ])) : "<p>There are no runs yet.</p>"}</section>`;
+  main.innerHTML = heading("Run history", "Find past benchmarks and open their reports.") + `
+    <section class="panel"><div class="section-head"><h2>Runs <span class="count">${rows.length}</span></h2><a class="btn" href="#start">＋ New run</a></div>
+    ${rows.length ? '<label for="run-search">Find a run</label><input id="run-search" type="search" placeholder="Model, provider, status, or run ID"><ul class="history-list"></ul><p class="muted" id="no-runs" hidden>No matching runs.</p>' : "<p>There are no runs yet.</p>"}</section>`;
+  if (!rows.length) return;
+  const search = main.querySelector("#run-search");
+  function display() {
+    const query = search.value.trim().toLowerCase();
+    const matches = rows.filter(run => [run.model, run.provider, run.state, run.id, run.judge_model].join(" ").toLowerCase().includes(query));
+    main.querySelector("#no-runs").hidden = Boolean(matches.length);
+    main.querySelector(".history-list").innerHTML = matches.map(run => `
+      <li><a href="#${["running", "queued"].includes(run.state) ? "live" : "report"}/${e(run.id)}">
+        <div class="history-model"><strong>${e(run.model)}</strong><span>${e(providerLabels[run.provider] || run.provider)} · ${e(run.id)}</span></div>
+        <span class="history-date mono">${e(run.created)} UTC</span>
+        ${stateBadge(run.state)}<span class="history-arrow" aria-hidden="true">→</span>
+      </a></li>`).join("");
+  }
+  search.addEventListener("input", display);
+  display();
 }
 
 function score(track) {
-  if (!track.eligible) return badge(track.skipped ? "Skipped" : track.blocked ? "Blocked" : "Pending");
+  if (!track) return "—";
+  if (!track.eligible) return badge(track.skipped ? "Skipped" : track.blocked ? "Blocked" : track.error ? "Error" : "Pending");
   const percentage = Math.round(track.stable / track.eligible * 100);
-  return badge(`${percentage}% · ${track.stable}/${track.eligible}`, percentage >= 90 ? "ok" : "warn");
+  return `<div class="score"><strong>${percentage}%</strong> <span class="muted">${track.stable}/${track.eligible}</span>
+    <meter min="0" max="100" value="${percentage}" aria-label="${e(track.label)} stable rate"></meter></div>`;
 }
 
 function ontologyReport(run) {
@@ -197,21 +272,43 @@ async function report(token, id) {
   const count = run.summary.reduce((sum, item) => sum + item.stable, 0);
   main.innerHTML = heading("Result report", `${run.model} · ${run.provider} · ${run.id} · ${run.scoring}`) +
     (run.provider === "demo" ? '<p class="notice">Archived simulation · illustrative results.</p>' : "") +
-    (run.judge_model ? `<p class="judge-line"><strong>Judge</strong> ${e(run.judge_model)} · ${e(run.judge_provider)}</p>` : "") +
+    `<div class="report-meta">${stateBadge(run.state)}
+      ${run.judge_model ? `<span><strong>Judge</strong> ${e(run.judge_model)} · ${e(run.judge_provider)}</span>` : ""}
+      ${run.parallelism ? `<span>${run.parallelism} parallel workers</span>` : ""}
+    </div>` +
     metrics([[count, "Stable cases"], [run.done + "/" + run.total, "Processed attempts"], [p95, "p95 scored attempt"], [costs.length ? "$" + costs.reduce((a, b) => a + b, 0).toFixed(4) : "—", "Reported API cost"]]) + `
-    <section class="panel"><h2>Results by test area</h2>
+    <section class="panel"><div class="section-head"><h2>Results by test area</h2><a href="/api/runs/${e(id)}/report.md" class="btn secondary">Download Markdown ↓</a></div>
       ${table(["Test area", "Stable rate", "Planned cases", "Failed attempts", "Skipped", "Blocked", "Errors"], run.summary.map(track => [
         e(track.label), score(track), track.planned, track.fail, track.skipped, track.blocked, track.error,
       ]))}
-      <div class="toolbar top-gap"><a href="/api/runs/${e(id)}/report.md" class="btn">Download report ↓</a>
-      <a href="#history" class="btn secondary">Run history</a></div>
-    </section>${ontologyReport(run)}<section class="panel top-gap"><h2>Case evidence</h2>
-      ${run.results.map(row => `<details class="case-detail"><summary>${e(row.id)} · attempt ${row.attempt} · ${e(row.status)}</summary>
-      <p>${e(row.question)}</p><pre class="preview">${e(JSON.stringify({
+    </section>${ontologyReport(run)}<section class="panel top-gap">
+      <div class="section-head"><h2>Case evidence</h2><a href="#history" class="quiet-link">Run history <span aria-hidden="true">↗</span></a></div>
+      <div class="evidence-filters">
+        <label>Test area<select id="evidence-track"><option value="">All test areas</option>
+          ${run.summary.map(track => `<option value="${e(track.track)}">${e(track.label)}</option>`).join("")}</select></label>
+        <label>Outcome<select id="evidence-status"><option value="">All outcomes</option>
+          ${[...new Set(run.results.map(row => row.status))].sort().map(state => `<option>${e(state)}</option>`).join("")}</select></label>
+      </div>
+      <p class="muted" id="evidence-count" role="status"></p><div id="evidence-results"></div>
+    </section>`;
+  const track = main.querySelector("#evidence-track");
+  const outcome = main.querySelector("#evidence-status");
+  const results = main.querySelector("#evidence-results");
+  function displayEvidence() {
+    const matches = run.results.filter(row => (!track.value || row.track === track.value) &&
+      (!outcome.value || row.status === outcome.value));
+    main.querySelector("#evidence-count").textContent = `${matches.length} of ${run.results.length} attempts`;
+    results.innerHTML = matches.map(row => `<details class="case-detail"><summary>
+      <span><strong>${e(row.id)}</strong> <span class="muted">· Attempt ${row.attempt}</span></span>${stateBadge(row.status)}</summary>
+      <p>${e(row.question)}</p>${row.judge ? `<p class="notice">${e(row.judge.reason)}</p>` : ""}
+      <pre class="preview">${e(JSON.stringify({
         expected: row.expected, observed: row.actual, detail: row.detail, duration_seconds: row.seconds,
         tool_calls: row.tool_calls, judge: row.judge, historical_checks: row.score_checks, historical_review: row.review, model_usage: row.usage,
-      }, null, 2))}</pre></details>`).join("")}
-    </section>`;
+      }, null, 2))}</pre></details>`).join("");
+  }
+  track.addEventListener("change", displayEvidence);
+  outcome.addEventListener("change", displayEvidence);
+  displayEvidence();
 }
 
 async function compare(token) {
@@ -228,7 +325,7 @@ async function compare(token) {
   main.innerHTML = heading("Compare models", "Compare recent runs scored by the same judge on the same dataset.") +
     `<section class="panel"><h2>Stable cases by test area</h2>${groups.size
       ? '<label for="compare-judge">Judge</label><select id="compare-judge"></select><div id="comparison-results"></div>'
-      : "<p>Complete a benchmark run to compare results here.</p>"}</section>`;
+      : '<div class="empty"><p>Complete a benchmark run to compare results here.</p><a href="#start" class="btn">New run →</a></div>'}</section>`;
   if (!groups.size) return;
   const picker = document.querySelector("#compare-judge");
   picker.replaceChildren(...[...groups.keys()].map(judge => new Option(judge, judge)));
@@ -238,10 +335,11 @@ async function compare(token) {
     const target = document.querySelector("#comparison-results");
     target.textContent = "Loading results…";
     try {
-      const confirmed = await Promise.all(groups.get(picker.value).slice(0, 6).map(run => api("runs/" + run.id)));
+      const confirmed = await Promise.all(groups.get(picker.value).slice(0, 6).map(run => api("runs/" + encodeURIComponent(run.id) + "?detail=summary")));
       if (token !== sequence || currentRequest !== requestId) return;
-      target.innerHTML = table(["Test area", ...confirmed.map(run => `${run.model} · ${run.provider}`)], Object.keys(meta.tracks).map(key => [
-        e(meta.tracks[key]), ...confirmed.map(run => score(run.summary.find(track => track.track === key))),
+      const areas = new Map(confirmed.flatMap(run => run.summary.map(track => [track.track, track.label])));
+      target.innerHTML = table(["Test area", ...confirmed.map(run => `${run.model} · ${run.provider}`)], Array.from(areas, ([key, label]) => [
+        e(label), ...confirmed.map(run => score(run.summary.find(track => track.track === key))),
       ]));
     } catch (failure) {
       if (token === sequence && currentRequest === requestId) target.textContent = failure.message;
@@ -276,9 +374,10 @@ async function testData(token) {
       ["From", doc.sender], ["To", doc.recipients.join(", ")], ["Cc", doc.cc.join(", ")],
       ["Sent", doc.sent_at], ["In reply to", doc.in_reply_to],
     ].filter(([, value]) => value).map(([label, value]) => `${label}: ${value}`).join("\n") + "\n\n" : "";
-    main.innerHTML += `<div class="grid"><section class="panel"><h2>Original documents</h2><label>Search documents
-    <input id="doc-search" type="search" placeholder="Email, SOP, or order reference"></label>
-    <div id="catalog" class="catalog"></div></section><section class="panel"><h2>${e(doc.title)}</h2>
+    main.innerHTML += `<div class="grid document-grid"><section class="panel"><h2>Original documents</h2><label>Search documents
+    <input id="doc-search" type="search" value="${e(documentQuery)}" placeholder="Email, SOP, or order reference"></label>
+    <div id="catalog" class="catalog"></div></section><section class="panel document-reader" id="document-reader" tabindex="-1">
+    <span class="document-type">${e(doc.type)}</span><h2>${e(doc.title)}</h2>
     <p class="mono muted">${e(doc.id)} · v${e(doc.version)} · effective ${e(doc.effective)}</p><pre class="preview">${e(header + doc.body)}</pre>
     </section></div>`;
     function catalog(query) {
@@ -286,13 +385,24 @@ async function testData(token) {
         item.id, item.type, item.title, item.order, item.sender, ...(item.recipients || []), ...(item.cc || []),
       ].join(" ").toLowerCase().includes(query.toLowerCase()));
       const container = document.querySelector("#catalog");
-      container.innerHTML = matches.map(item => `<button class="btn secondary" data-doc="${e(item.id)}">${e(item.type)} · ${e(item.id)}</button>`).join("");
-      container.querySelectorAll("button").forEach(button => button.onclick = () => {
-        docId = button.dataset.doc; testData(token).catch(failure => error(failure.message));
+      container.innerHTML = matches.map(item => `<button class="document-link" data-doc="${e(item.id)}" ${item.id === doc.id ? 'aria-current="true"' : ""}>
+        <strong>${e(item.title)}</strong><span>${e(item.type)} · ${e(item.id)}</span></button>`).join("") || '<p class="muted">No matching documents.</p>';
+      container.querySelectorAll("button").forEach(button => button.onclick = async () => {
+        docId = button.dataset.doc;
+        const scroll = container.scrollTop;
+        try {
+          await testData(token);
+          if (token !== sequence) return;
+          main.querySelector("#catalog").scrollTop = scroll;
+          main.querySelector("#document-reader").focus();
+        } catch (failure) { error(failure.message); }
       });
     }
-    catalog("");
-    document.querySelector("#doc-search").oninput = event => catalog(event.target.value);
+    catalog(documentQuery);
+    document.querySelector("#doc-search").oninput = event => {
+      documentQuery = event.target.value;
+      catalog(documentQuery.trim());
+    };
   } else {
     main.innerHTML += `<section class="panel"><h2>ERP fixture records</h2><label>Search records
     <input id="erp-search" type="search" placeholder="Order, customer, or invoice number"></label><div id="erp-list"></div></section>`;
@@ -345,7 +455,7 @@ async function integrations(token) {
       <button type="button" class="btn secondary" id="refresh-infra">Refresh status</button></div>
       <p class="muted">All ontology builds use the same local embedding model. The selected candidate model creates the glossary.</p>
       <p id="infra-status" class="notice" role="status"></p></details><div class="settings-actions"><button class="btn" type="submit">Save settings</button></div>
-    <p id="notice" class="notice" role="status">Disabling Business Central skips the Business Central and combined tracks on live runs.</p></form>`;
+    <p id="notice" class="notice" role="status" hidden></p></form>`;
   const form = document.querySelector("#integrations");
   const { default_judge_provider: defaultProvider, default_judge_model: defaultModel } = form.elements;
   const savedProvider = settings.default_judge_provider;
@@ -399,7 +509,7 @@ async function integrations(token) {
     values.credentials = Object.fromEntries([...form.querySelectorAll("[data-credential]")].filter(input => input.value)
       .map(input => [input.dataset.credential, input.value]));
     form.querySelectorAll("[data-clear]:checked").forEach(input => { values.credentials[input.dataset.clear] = null; });
-    try { await api("settings", values); meta = await api("meta"); await integrations(token); error("Settings saved."); }
+    try { await api("settings", values); meta = await api("meta"); await integrations(token); if (token === sequence) error("Settings saved."); }
     catch (failure) { error(failure.message); }
   };
   form.querySelectorAll("[data-check]").forEach(button => button.onclick = async () => {
@@ -411,7 +521,7 @@ async function integrations(token) {
 }
 
 const routes = { start, live, history, report, compare, data: testData, settings: integrations };
-async function navigate() {
+async function navigate(event) {
   clearTimeout(tick);
   const token = ++sequence;
   const [route, id] = location.hash.slice(1).split("/");
@@ -422,8 +532,17 @@ async function navigate() {
   });
   try {
     meta ||= await api("meta");
-    if (token === sequence) await routes[activeView](token, id);
+    if (token !== sequence) return;
+    await routes[activeView](token, id);
+    if (token === sequence && event) {
+      main.focus({ preventScroll: true });
+      window.scrollTo(0, 0);
+    }
   } catch (failure) { if (token === sequence) error(failure.message); }
 }
+document.querySelector(".skip-link").addEventListener("click", event => {
+  event.preventDefault();
+  main.focus();
+});
 window.addEventListener("hashchange", navigate);
 navigate();

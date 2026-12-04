@@ -1,6 +1,7 @@
 """Run the same cases across providers and keep a durable per-attempt journal."""
 
 from collections import defaultdict
+from concurrent.futures import ThreadPoolExecutor, as_completed
 import json
 import os
 import re
@@ -13,9 +14,25 @@ from .storage import journal, query_warehouse, secret_values
 from . import provision
 
 ATTEMPTS = 3
+DEPENDENCIES = {"bc": ("bc",), "combined": ("bc",), "ontology": ("ao",)}
 DOSSIER = defaultdict(list)
 for document in DOCS:
     DOSSIER[document["order"]].append(document)
+
+def enabled_tracks(settings):
+    enabled = {"bc": settings["bc_enabled"] and settings["bc_url"].strip(),
+               "ao": settings["ao_enabled"] and os.getenv("REALBENCH_COMPILER_URL")}
+    return [track for track in TRACKS if all(enabled[kind] for kind in DEPENDENCIES.get(track, ()))]
+
+def parallelism():
+    try:
+        workers = int(os.getenv("REALBENCH_PARALLELISM", "4"))
+    except ValueError:
+        workers = 4
+    return min(32, max(1, workers))
+
+def planned_cases(tracks):
+    return [case for case in CASES if case.track in tracks]
 
 def find_documents(query, limit=8):
     words = {word.lower() for word in re.findall(r"[A-Za-z0-9][A-Za-z0-9-]+", query) if len(word) > 2}
@@ -54,7 +71,7 @@ def execute(case, run, attempt, credentials, ontology=None):
         judge_provider, judge_model = settings.get("judge_provider"), settings.get("judge_model")
         if not judge_provider or not judge_model:
             raise Blocked("Configure a judge provider and model for this live run")
-        dependencies = {"bc": ["bc"], "combined": ["bc"], "ontology": ["ao"]}.get(case.track, [])
+        dependencies = DEPENDENCIES.get(case.track, ())
         if any(not settings[f"{kind}_enabled"] for kind in dependencies):
             result.update(status="skipped", detail="Required external integration is disabled")
             return finish(result, start, trail, usage_records)
@@ -199,6 +216,35 @@ def build_ontology(run, credentials):
     save_build(run_id, artifact)
     return artifact
 
+def record_attempt(case, run, attempt, credentials, ontology=None):
+    result = execute(case, run, attempt, credentials, ontology)
+    with journal() as db:
+        db.execute("INSERT INTO results VALUES (?,?,?,?)", (run["id"], case.id, attempt, json.dumps(result)))
+
+def run_plan(run, settings, credentials):
+    cases = planned_cases(settings.get("track_plan", TRACKS))
+    with ThreadPoolExecutor(max_workers=settings.get("parallelism", parallelism())) as pool:
+        ontology_cases = [case for case in cases if case.track == "ontology"]
+        build = pool.submit(build_ontology, run, credentials) if ontology_cases and settings["ao_enabled"] else None
+        pending = []
+        try:
+            for case in cases:
+                if build and case.track == "ontology":
+                    continue
+                for attempt in range(1, ATTEMPTS + 1):
+                    pending.append(pool.submit(record_attempt, case, run, attempt, credentials))
+            if build:
+                ontology = build.result()
+                for case in ontology_cases:
+                    for attempt in range(1, ATTEMPTS + 1):
+                        pending.append(pool.submit(record_attempt, case, run, attempt, credentials, ontology))
+            for task in as_completed(pending):
+                task.result()
+        except Exception:
+            for task in pending:
+                task.cancel()
+            raise
+
 def work():
     with journal() as db:
         db.execute("UPDATE runs SET state='interrupted', finished=CURRENT_TIMESTAMP WHERE state='running'")
@@ -219,21 +265,7 @@ def work():
                 with journal() as db:
                     db.execute("UPDATE runs SET state='interrupted', finished=CURRENT_TIMESTAMP WHERE id=?", (run["id"],))
                 continue
-            ontology = None
-            for case in CASES:
-                if case.track == "ontology" and ontology is None and settings["ao_enabled"]:
-                    ontology = build_ontology(run, credentials)
-                for attempt in range(1, ATTEMPTS + 1):
-                    result = execute(case, run, attempt, credentials, ontology)
-                    with journal() as db:
-                        db.execute("INSERT INTO results VALUES (?,?,?,?)", (run["id"], case.id, attempt, json.dumps(result)))
-                    if result["status"] in {"blocked", "skipped"}:
-                        with journal() as db:
-                            db.executemany("INSERT INTO results VALUES (?,?,?,?)", [
-                                (run["id"], case.id, number, json.dumps(dict(result, attempt=number, seconds=0)))
-                                for number in range(attempt + 1, ATTEMPTS + 1)
-                            ])
-                        break
+            run_plan(run, settings, credentials)
             state = "completed"
         except Exception:
             state = "interrupted"
@@ -242,9 +274,9 @@ def work():
         with journal() as db:
             db.execute("UPDATE runs SET state=?, finished=CURRENT_TIMESTAMP WHERE id=?", (state, run["id"]))
 
-def summarize(results):
+def summarize(results, tracks=TRACKS):
     totals = []
-    for track in TRACKS:
+    for track in tracks:
         cases = defaultdict(list)
         for result in results:
             if result["track"] == track:

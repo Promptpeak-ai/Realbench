@@ -8,8 +8,8 @@ import sys
 from urllib.parse import parse_qs, urlsplit
 from uuid import uuid4
 
-from .corpus import CASES, DOCS, ERP, LABELS, TABLES, VERSION
-from .runner import ATTEMPTS, connect, summarize, work
+from .corpus import DOCS, ERP, LABELS, TABLES, TRACKS, VERSION
+from .runner import ATTEMPTS, connect, enabled_tracks, parallelism, planned_cases, summarize, work
 from .scoring import LEGACY_SCORING, SCORING_VERSION
 from .connectors import Blocked, list_models
 from . import provision
@@ -30,7 +30,12 @@ def configured_providers():
         providers.insert(0, "local")
     return providers
 
-ASSETS = {"/": ("index.html", "text/html"), "/style.css": ("style.css", "text/css"), "/app.js": ("app.js", "text/javascript")}
+ASSETS = {
+    "/": ("index.html", "text/html"),
+    "/style.css": ("style.css", "text/css"),
+    "/app.js": ("app.js", "text/javascript"),
+    "/fonts/bricolage-grotesque-latin.woff2": ("fonts/bricolage-grotesque-latin.woff2", "font/woff2"),
+}
 
 def report(run):
     safe = lambda value: str(value).replace("\n", " ").replace("\r", " ").replace("|", "\\|")
@@ -41,6 +46,8 @@ def report(run):
              "|---|---:|---:|---:|---:|---:|---:|---:|"]
     if run.get("judge_provider"):
         lines[2:2] = [f"Judge: {safe(run['judge_provider'])} / {safe(run['judge_model'])}", ""]
+    if run["parallelism"]:
+        lines[2:2] = [f"Parallel workers: {run['parallelism']}", ""]
     if run["review_provider"]:
         lines[2:2] = [f"Historical review model: {safe(run['review_provider'])} / {safe(run['review_model'])}", ""]
     if run["provider"] == "demo":
@@ -81,21 +88,29 @@ def report(run):
             lines.append(f"  - Tool: {safe(call['tool'])}. Arguments: {safe(call['arguments'])}.")
     return "\n".join(lines) + "\n"
 
-def get_run(id):
+def get_run(id, summary_only=False):
     with journal() as db:
         row = db.execute("SELECT * FROM runs WHERE id=?", (id,)).fetchone()
         if row is None:
             raise KeyError(id)
+        fields = ("json_object('id', case_id, 'track', json_extract(payload, '$.track'), "
+                  "'status', json_extract(payload, '$.status'))") if summary_only else "payload"
         results = [json.loads(item[0]) for item in db.execute(
-            "SELECT payload FROM results WHERE run_id=? ORDER BY rowid", (id,))]
+            f"SELECT {fields} FROM results WHERE run_id=? ORDER BY case_id, attempt", (id,))]
         artifact = db.execute("SELECT payload FROM ontology_builds WHERE run_id=?", (id,)).fetchone()
     run = {key: row[key] for key in row.keys() if key != "settings"}
     settings = json.loads(row["settings"])
-    run.update(results=results, done=len(results), summary=summarize(results),
+    ontology = json.loads(artifact[0]) if artifact else None
+    if summary_only and ontology:
+        ontology = {key: ontology.get(key) for key in ("state", "detail")}
+    run.update(done=len(results), summary=summarize(results, settings.get("track_plan", TRACKS)),
                scoring=settings.get("scoring", LEGACY_SCORING),
+               parallelism=settings.get("parallelism"),
                judge_provider=settings.get("judge_provider", ""), judge_model=settings.get("judge_model", ""),
-               ontology=json.loads(artifact[0]) if artifact else None,
+               ontology=ontology,
                review_provider=settings.get("review_provider", ""), review_model=settings.get("review_model", ""))
+    if not summary_only:
+        run["results"] = results
     return run
 
 def public_settings(settings):
@@ -106,7 +121,7 @@ class Handler(BaseHTTPRequestHandler):
     def send(self, data, status=200, mime="application/json", headers=None):
         body = json.dumps(data, default=str).encode() if mime == "application/json" else data
         self.send_response(status)
-        self.send_header("Content-Type", mime + "; charset=utf-8")
+        self.send_header("Content-Type", mime if mime.startswith("font/") else mime + "; charset=utf-8")
         self.send_header("Content-Length", str(len(body)))
         self.send_header("X-Content-Type-Options", "nosniff")
         self.send_header("Cache-Control", "no-store")
@@ -127,7 +142,9 @@ class Handler(BaseHTTPRequestHandler):
             if path == "/api/meta":
                 with journal() as db:
                     settings = read_settings(db)
-                return self.send({"version": VERSION, "cases": len(CASES), "tracks": LABELS, "attempts": ATTEMPTS, "preview": PREVIEW, "scoring": SCORING_VERSION,
+                tracks = enabled_tracks(settings)
+                return self.send({"version": VERSION, "cases": len(planned_cases(tracks)), "tracks": {track: LABELS[track] for track in tracks},
+                                  "attempts": ATTEMPTS, "parallelism": parallelism(), "preview": PREVIEW, "scoring": SCORING_VERSION,
                                   "configured_providers": configured_providers(),
                                   "default_judge_provider": settings["default_judge_provider"],
                                   "default_judge_model": settings["default_judge_model"]})
@@ -157,7 +174,7 @@ class Handler(BaseHTTPRequestHandler):
                         "FROM runs ORDER BY created DESC, rowid DESC", (LEGACY_SCORING,))])
             if path.startswith("/api/runs/"):
                 ending = path.removeprefix("/api/runs/").split("/")
-                row = get_run(ending[0])
+                row = get_run(ending[0], summary_only=len(ending) == 1 and query.get("detail") == ["summary"])
                 if ending[1:] == ["ontology.json"] and row["ontology"]:
                     return self.send(json.dumps(row["ontology"], indent=2).encode(), mime="application/octet-stream",
                                      headers={"Content-Disposition": f'attachment; filename="ontology-{row["id"]}.json"'})
@@ -207,8 +224,10 @@ class Handler(BaseHTTPRequestHandler):
                 id = uuid4().hex[:12]
                 with journal() as db:
                     settings = {**read_settings(db), "scoring": SCORING_VERSION, **judge}
+                    settings.update(track_plan=enabled_tracks(settings), parallelism=parallelism())
+                    total = len(planned_cases(settings["track_plan"])) * ATTEMPTS
                     db.execute("INSERT INTO runs (id,state,provider,model,plan,total,settings) VALUES (?,?,?,?,?,?,?)",
-                               (id, "queued", provider, model.strip(), VERSION, len(CASES)*ATTEMPTS, json.dumps(settings)))
+                               (id, "queued", provider, model.strip(), VERSION, total, json.dumps(settings)))
                 return self.send({"id": id}, 201)
             if self.path == "/api/settings":
                 with journal() as db:

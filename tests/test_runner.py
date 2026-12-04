@@ -1,11 +1,12 @@
 """Exercise live-track behavior with isolated, deterministic model responses."""
 
 import json
+from threading import Event
 import unittest
 from unittest.mock import patch
 
 from realbench.corpus import CASES, DOCS, WIKI
-from realbench.runner import execute, find_documents
+from realbench.runner import ATTEMPTS, execute, find_documents, run_plan
 
 class RunnerTests(unittest.TestCase):
     def setUp(self):
@@ -69,3 +70,27 @@ class RunnerTests(unittest.TestCase):
                 self.assertIn(reply["id"], WIKI[case.order]["sources"])
                 self.assertIn(reply["id"], [doc["id"] for doc in find_documents(case.question)])
         self.assertEqual(tracks, {"ingest", "retrieve"})
+
+    def test_independent_attempts_run_while_ontology_is_building(self):
+        ran_sql = Event()
+        completed_build = {"state": "ready"}
+
+        def build(run, credentials):
+            self.assertTrue(ran_sql.wait(3), "SQL did not start while the ontology was building")
+            return completed_build
+
+        def record(case, run, attempt, credentials, ontology=None):
+            if case.track == "sql":
+                ran_sql.set()
+                self.assertIsNone(ontology)
+            else:
+                self.assertIs(ontology, completed_build)
+
+        tracks = ("sql", "ontology")
+        cases = [self.by_track[track] for track in tracks]
+        with patch("realbench.runner.CASES", cases), patch("realbench.runner.build_ontology", side_effect=build) as builder, \
+             patch("realbench.runner.record_attempt", side_effect=record) as recorded:
+            run_plan(self.run, {"track_plan": tracks, "parallelism": 2, "ao_enabled": True}, {})
+        builder.assert_called_once()
+        self.assertCountEqual([(call.args[0].track, call.args[2]) for call in recorded.call_args_list],
+                              [(track, attempt) for track in tracks for attempt in range(1, ATTEMPTS + 1)])

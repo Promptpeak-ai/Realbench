@@ -18,7 +18,8 @@ def api(path, body=None):
     return json.loads(read("/api/" + path, body))
 
 meta = api("meta")
-assert meta["cases"] == 120
+assert set(meta["tracks"]) == {"sql", "ontology", "ingest", "retrieve"}
+assert meta["cases"] == 80
 assert meta["scoring"] == "llm-judge-v1"
 assert "local" in meta["configured_providers"]
 assert "demo" not in meta["configured_providers"]
@@ -33,7 +34,7 @@ for provider, error in (("local", "judge"), ("demo", "supported provider")):
         raise AssertionError(f"An invalid run for {provider} was accepted")
 
 configured_before = api("settings")["credentials"]["OPENAI_API_KEY"]
-settings = api("settings", {"bc_enabled": False, "ao_enabled": False,
+settings = api("settings", {"bc_enabled": True, "bc_url": "", "ao_enabled": False,
                             "credentials": {"OPENAI_API_KEY": "fixture-local-test-value"}})
 assert settings["credentials"]["OPENAI_API_KEY"] is True
 assert "fixture-local-test-value" not in json.dumps(settings)
@@ -41,7 +42,10 @@ settings = api("settings", {"credentials": {"OPENAI_API_KEY": None}})
 assert settings["credentials"]["OPENAI_API_KEY"] is configured_before
 assert "review_provider" not in settings and "review_model" not in settings
 api("settings", {"default_judge_provider": "local", "default_judge_model": "fixture-judge"})
-assert api("meta")["default_judge_model"] == "fixture-judge"
+meta = api("meta")
+assert meta["default_judge_model"] == "fixture-judge"
+assert set(meta["tracks"]) == {"sql", "ingest", "retrieve"}
+assert meta["cases"] == 60
 catalog = api("data")
 assert len(catalog["erp"]) == 1000
 assert len(catalog["documents"]) >= 250
@@ -49,20 +53,19 @@ assert api("data/sql/shipment_lines")["total"] == 500
 id = api("runs", {"provider": "local", "model": "fixture-candidate",
                   "judge_provider": "local", "judge_model": "fixture-judge"})["id"]
 for _ in range(120):
-    run = api("runs/" + id)
+    run = api("runs/" + id + "?detail=summary")
     if run["state"] == "completed":
         break
     time.sleep(0.5)
 assert run["state"] == "completed", run["state"]
+assert "results" not in run
+run = api("runs/" + id)
 assert run["scoring"] == meta["scoring"]
 assert (run["judge_provider"], run["judge_model"]) == ("local", "fixture-judge")
 assert run["done"] == run["total"] == meta["cases"] * meta["attempts"]
+assert {area["track"] for area in run["summary"]} == set(meta["tracks"])
 for area in run["summary"]:
-    if area["track"] in {"sql", "ingest", "retrieve"}:
-        assert area["stable"] == area["eligible"] == 20
-    else:
-        assert area["stable"] == area["eligible"] == 0
-        assert area["skipped"] == 20 * meta["attempts"]
+    assert area["stable"] == area["eligible"] == 20
 for result in run["results"]:
     if result["status"] == "pass":
         assert result["judge"]["reason"] == "Fixture verdict"

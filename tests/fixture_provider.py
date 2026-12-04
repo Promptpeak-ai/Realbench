@@ -2,9 +2,15 @@
 
 import json
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+from threading import Lock
+import time
 
 
 class FixtureProvider(BaseHTTPRequestHandler):
+    lock = Lock()
+    active = 0
+    peak = 0
+
     def reply(self, body):
         payload = json.dumps(body).encode()
         self.send_response(200)
@@ -14,6 +20,11 @@ class FixtureProvider(BaseHTTPRequestHandler):
         self.wfile.write(payload)
 
     def do_GET(self):
+        if self.path == "/activity":
+            with self.lock:
+                peak = self.peak
+            self.reply({"peak": peak})
+            return
         if self.path != "/v1/models":
             self.send_error(404)
             return
@@ -32,6 +43,15 @@ class FixtureProvider(BaseHTTPRequestHandler):
         else:
             self.send_error(400)
             return
+        cls = type(self)
+        with cls.lock:
+            cls.active += 1
+            cls.peak = max(cls.peak, cls.active)
+        try:
+            time.sleep(0.025)
+        finally:
+            with cls.lock:
+                cls.active -= 1
         self.reply({"model": model, "choices": [{"message": {"content": json.dumps(answer)}}]})
 
 
