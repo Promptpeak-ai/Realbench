@@ -125,8 +125,12 @@ class Handler(BaseHTTPRequestHandler):
             if path == "/api/health":
                 return self.send({"status": "ok"})
             if path == "/api/meta":
+                with journal() as db:
+                    settings = read_settings(db)
                 return self.send({"version": VERSION, "cases": len(CASES), "tracks": LABELS, "attempts": ATTEMPTS, "preview": PREVIEW, "scoring": SCORING_VERSION,
-                                  "configured_providers": configured_providers()})
+                                  "configured_providers": configured_providers(),
+                                  "default_judge_provider": settings["default_judge_provider"],
+                                  "default_judge_model": settings["default_judge_model"]})
             if path == "/api/models":
                 provider = query.get("provider", [""])[0]
                 if provider not in PROVIDERS:
@@ -209,6 +213,15 @@ class Handler(BaseHTTPRequestHandler):
             if self.path == "/api/settings":
                 with journal() as db:
                     settings = read_settings(db)
+                    if "default_judge_provider" in data or "default_judge_model" in data:
+                        provider = data.get("default_judge_provider", settings["default_judge_provider"])
+                        model = data.get("default_judge_model", settings["default_judge_model"])
+                        if not isinstance(model, str) or not (
+                            (provider == "" and model == "")
+                            or (provider in PROVIDERS and 1 <= len(model.strip()) <= 160)
+                        ):
+                            raise ValueError("Choose a provider and model for the default judge")
+                        settings.update(default_judge_provider=provider, default_judge_model=model.strip())
                     for kind in ("bc", "ao"):
                         for field in ("enabled", "url", "tools"):
                             key = f"{kind}_{field}"

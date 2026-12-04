@@ -43,14 +43,13 @@ function setRun(id) {
   sessionStorage.setItem("realbench-run", id);
 }
 
-function modelDropdown(provider, select, status) {
+function modelDropdown(provider, select, status, initialModel = "") {
   let loadId = 0;
-  async function load() {
+  async function load(preferredModel = "") {
     const currentLoad = ++loadId;
     const providerId = provider.value;
     select.replaceChildren(new Option(providerId ? "Loading models…" : "Select a provider first", ""));
     select.disabled = true;
-    select.required = Boolean(providerId);
     select.dispatchEvent(new Event("change"));
     status.textContent = "";
     if (!providerId) return;
@@ -65,18 +64,23 @@ function modelDropdown(provider, select, status) {
     select.replaceChildren(new Option(models.length ? "Select a model" : "No models available", ""),
       ...models.map(model => new Option(model.label, model.id)));
     select.disabled = models.length === 0;
-    select.value = "";
+    select.value = models.some(model => model.id === preferredModel) ? preferredModel : "";
     select.dispatchEvent(new Event("change"));
     status.textContent = message || (models.length ? "" : "This provider returned no compatible models.");
   }
   provider.addEventListener("change", () => { load(); });
-  return load();
+  return load(initialModel);
+}
+
+const providerLabels = { local: "Local model", openrouter: "OpenRouter", anthropic: "Anthropic", openai: "OpenAI" };
+function providerOptions() {
+  return (meta.configured_providers || []).map(provider =>
+    `<option value="${e(provider)}">${e(providerLabels[provider])}</option>`).join("");
 }
 
 function start() {
   const available = meta.configured_providers || [];
-  const labels = { local: "Local model", openrouter: "OpenRouter", anthropic: "Anthropic", openai: "OpenAI" };
-  const providers = available.map(provider => `<option value="${e(provider)}">${e(labels[provider])}</option>`).join("");
+  const providers = providerOptions();
   main.innerHTML = heading("New run", "Choose a candidate and the model that will judge its answers.") + `
     <form class="panel run-setup" id="start-form">
       <div class="run-roles">
@@ -114,7 +118,8 @@ function start() {
   model.addEventListener("change", updateButton);
   judge.addEventListener("change", updateButton);
   modelDropdown(provider, model, document.querySelector("#model-status"));
-  modelDropdown(judgeProvider, judge, document.querySelector("#judge-status"));
+  judgeProvider.value = available.includes(meta.default_judge_provider) ? meta.default_judge_provider : "";
+  modelDropdown(judgeProvider, judge, document.querySelector("#judge-status"), meta.default_judge_model);
   form.onsubmit = async event => {
     event.preventDefault();
     if (button.disabled) return;
@@ -303,7 +308,7 @@ async function testData(token) {
 async function integrations(token) {
   const [settings, infra] = await Promise.all([api("settings"), api("infrastructure")]);
   if (token !== sequence) return;
-  main.innerHTML = heading("Settings", "Manage provider keys, integrations and local models.") +
+  main.innerHTML = heading("Settings", "Manage the default judge, provider keys and integrations.") +
     `<form id="integrations" class="stack"><details class="panel fold"><summary>Data integrations</summary><div class="run-roles">${[["bc", "Business Central", "BC_MCP_TOKEN"], ["ao", "NVIDIA Auto Ontology", "AO_MCP_TOKEN"]].map(([key, title, env]) => `
     <section><h2>${title}</h2><label class="toggle"><input type="checkbox" name="${key}_enabled"
     ${settings[key + "_enabled"] ? "checked" : ""}> Enable integration</label>
@@ -312,6 +317,13 @@ async function integrations(token) {
     <p class="muted">The optional bearer token uses <code>${env}</code> below.</p>
     <button type="button" class="btn secondary" data-check="${key}">Check saved connection</button>`}
     </section>`).join("")}</div></details>
+    <details class="panel fold"><summary>Default judge</summary>
+      <label for="default-judge-provider">Provider</label>
+      <select id="default-judge-provider" name="default_judge_provider"><option value="">No default</option>${providerOptions()}</select>
+      <label for="default-judge-model">Model</label>
+      <select id="default-judge-model" name="default_judge_model" disabled aria-describedby="default-judge-status"></select>
+      <p class="muted model-status" id="default-judge-status" role="status"></p>
+    </details>
     <details class="panel fold" open><summary>API keys and tokens</summary>
       ${Object.entries(settings.credentials).map(([name, configured]) => `<label>${e(name)}
       <input type="password" data-credential="${e(name)}" autocomplete="new-password" placeholder="${configured ? "Configured · enter to replace" : "Not configured"}"></label>
@@ -329,6 +341,13 @@ async function integrations(token) {
       <p id="infra-status" class="notice" role="status"></p></details><div class="settings-actions"><button class="btn" type="submit">Save settings</button></div>
     <p id="notice" class="notice" role="status">Disabling Business Central skips the Business Central and combined tracks on live runs.</p></form>`;
   const form = document.querySelector("#integrations");
+  const { default_judge_provider: defaultProvider, default_judge_model: defaultModel } = form.elements;
+  const savedProvider = settings.default_judge_provider;
+  defaultProvider.value = (meta.configured_providers || []).includes(savedProvider) ? savedProvider : "";
+  let editedDefault = false;
+  defaultProvider.addEventListener("change", () => { editedDefault = true; });
+  defaultModel.addEventListener("input", () => { editedDefault = true; });
+  modelDropdown(defaultProvider, defaultModel, document.querySelector("#default-judge-status"), settings.default_judge_model);
   function infrastructureStatus(value) {
     document.querySelector("#infra-status").textContent = [
       value.ontology?.unreachable ? "NVIDIA service is starting or unreachable." : "The benchmark builds an isolated ontology during each live run.",
@@ -363,6 +382,13 @@ async function integrations(token) {
   form.onsubmit = async event => {
     event.preventDefault();
     const values = Object.fromEntries(new FormData(form));
+    if (editedDefault) {
+      if (defaultProvider.value && !defaultModel.value) return error("Choose a model for the default judge.");
+      values.default_judge_model = defaultModel.value;
+    } else {
+      delete values.default_judge_provider;
+      delete values.default_judge_model;
+    }
     for (const key of ["bc", "ao"]) values[key + "_enabled"] = form.elements[key + "_enabled"].checked;
     values.credentials = Object.fromEntries([...form.querySelectorAll("[data-credential]")].filter(input => input.value)
       .map(input => [input.dataset.credential, input.value]));

@@ -107,6 +107,7 @@ def read_settings(db):
     defaults = {"bc_enabled": bool(os.getenv("BC_MCP_URL")), "bc_url": os.getenv("BC_MCP_URL", ""),
                 "bc_tools": os.getenv("BC_MCP_TOOLS", ""), "ao_enabled": bool(os.getenv("REALBENCH_COMPILER_URL")),
                 "ao_url": os.getenv("AO_MCP_URL", ""),
-                "ao_tools": os.getenv("AO_MCP_TOOLS", "search_terms,describe_table,get_term_columns")}
+                "ao_tools": os.getenv("AO_MCP_TOOLS", "search_terms,describe_table,get_term_columns"),
+                "default_judge_provider": "", "default_judge_model": ""}
     saved = json.loads(value[0]) if value else {}
     return {key: saved.get(key, default) for key, default in defaults.items()}

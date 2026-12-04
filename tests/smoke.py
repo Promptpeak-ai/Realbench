@@ -40,6 +40,8 @@ assert "fixture-local-test-value" not in json.dumps(settings)
 settings = api("settings", {"credentials": {"OPENAI_API_KEY": None}})
 assert settings["credentials"]["OPENAI_API_KEY"] is configured_before
 assert "review_provider" not in settings and "review_model" not in settings
+api("settings", {"default_judge_provider": "local", "default_judge_model": "fixture-judge"})
+assert api("meta")["default_judge_model"] == "fixture-judge"
 catalog = api("data")
 assert len(catalog["erp"]) == 1000
 assert len(catalog["documents"]) >= 250
