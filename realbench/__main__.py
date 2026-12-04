@@ -31,6 +31,17 @@ def report(run):
     for track in run["summary"]:
         lines.append("| " + " | ".join(str(track[key]) for key in
                      ("label", "stable", "eligible", "planned", "fail", "skipped", "blocked", "error")) + " |")
+    build = run.get("ontology")
+    if build:
+        coverage = build.get("coverage", {})
+        lines.extend(["", "## Candidate-built NVIDIA ontology", "",
+                      f"- State: {safe(build['state'])}",
+                      f"- Terms: {len(build.get('terms', []))}",
+                      f"- Compilation seconds: {safe(build.get('compile_seconds', '—'))}",
+                      f"- Candidate model calls: {safe(build.get('model_calls', '—'))}",
+                      f"- Required mappings found: {len(coverage.get('found', []))}",
+                      f"- Missing mappings: {safe(coverage.get('missing', []))}",
+                      f"- Detail: {safe(build.get('detail', '—'))}"])
     lines.extend(["", "## Case results", ""])
     for row in run["results"]:
         usage = row["usage"]
@@ -53,9 +64,11 @@ def get_run(id):
             raise KeyError(id)
         results = [json.loads(item[0]) for item in db.execute(
             "SELECT payload FROM results WHERE run_id=? ORDER BY rowid", (id,))]
+        artifact = db.execute("SELECT payload FROM ontology_builds WHERE run_id=?", (id,)).fetchone()
     run = {key: row[key] for key in row.keys() if key != "settings"}
     settings = json.loads(row["settings"])
     run.update(results=results, done=len(results), summary=summarize(results),
+               ontology=json.loads(artifact[0]) if artifact else None,
                review_provider=settings.get("review_provider", ""), review_model=settings.get("review_model", ""))
     return run
 
@@ -99,6 +112,9 @@ class Handler(BaseHTTPRequestHandler):
             if path.startswith("/api/runs/"):
                 ending = path.removeprefix("/api/runs/").split("/")
                 row = get_run(ending[0])
+                if ending[1:] == ["ontology.json"] and row["ontology"]:
+                    return self.send(json.dumps(row["ontology"], indent=2).encode(), mime="application/octet-stream",
+                                     headers={"Content-Disposition": f'attachment; filename="ontology-{row["id"]}.json"'})
                 if ending[1:] == ["report.md"]:
                     return self.send(report(row).encode(), mime="text/markdown",
                                      headers={"Content-Disposition": f'attachment; filename="realbench-{row["id"]}.md"'})

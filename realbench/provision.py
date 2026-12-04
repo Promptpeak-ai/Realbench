@@ -5,8 +5,6 @@ import os
 import re
 from threading import Lock, Thread
 
-import psycopg
-
 from .connectors import Blocked, request
 
 _LOCK = Lock()
@@ -45,32 +43,20 @@ def start(action, model=""):
         _TASK.update(state="running", detail="Starting container setup")
     Thread(target=provision, args=(action, model), daemon=True).start()
 
+def ensure_model(name):
+    installed = {row["name"] for row in ollama("/api/tags").get("models", [])}
+    if name in installed or f"{name}:latest" in installed:
+        return
+    response = ollama("/api/pull", {"model": name, "stream": False}, timeout=1800)
+    if response.get("status") != "success":
+        raise Blocked("Ollama did not complete the download")
+
 def provision(action, model):
     try:
-        if action == "pull":
-            names = [model]
-        else:
-            names = list(dict.fromkeys([os.environ["REALBENCH_ONTOLOGY_CHAT_MODEL"],
-                                        os.environ["REALBENCH_ONTOLOGY_EMBED_MODEL"]]))
-        installed = {row["name"] for row in ollama("/api/tags").get("models", [])}
-        for name in names:
-            if name in installed:
-                continue
-            set_status("running", "Downloading " + name)
-            response = ollama("/api/pull", {"model": name, "stream": False}, timeout=1800)
-            if response.get("status") != "success":
-                raise Blocked("Ollama did not complete the download")
-        if action == "ontology":
-            with psycopg.connect(os.environ["REALBENCH_ONTOLOGY_CATALOG"]) as connection:
-                connection.execute("""CREATE SCHEMA IF NOT EXISTS frontend;
-                    CREATE TABLE IF NOT EXISTS frontend.configurations (
-                        key text PRIMARY KEY, value text NOT NULL, updated_at timestamptz NOT NULL DEFAULT now());
-                    INSERT INTO frontend.configurations(key,value) VALUES ('semantic_compilation_enabled','true')
-                        ON CONFLICT(key) DO UPDATE SET value='true', updated_at=now();
-                """)
-            request(os.environ["REALBENCH_ONTOLOGY_BASE"] + "/api/semantic-compilation/trigger", {}, timeout=8)
-            set_status("completed", "Compilation requested. Check semantic catalog status below.")
-        else:
-            set_status("completed", "Model is available in the bundled Ollama service")
-    except (Blocked, ValueError, psycopg.Error, KeyError) as exc:
+        name = os.environ["REALBENCH_ONTOLOGY_EMBED_MODEL"] if action == "ontology" else model
+        set_status("running", "Checking or downloading " + name)
+        ensure_model(name)
+        set_status("completed", "Embedding model ready; the candidate ontology is built during a benchmark run."
+                   if action == "ontology" else "Model is available in the bundled Ollama service")
+    except (Blocked, ValueError, KeyError) as exc:
         set_status("failed", str(exc) if isinstance(exc, Blocked) else f"Setup failed ({type(exc).__name__})")

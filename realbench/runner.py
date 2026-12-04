@@ -7,9 +7,10 @@ import os
 import re
 import time
 
-from .connectors import BuiltinOntology, Blocked, InvalidAnswer, MCP, model_completion, parse_object
+from .connectors import BuiltinOntology, Blocked, InvalidAnswer, MCP, RunOntology, model_completion, parse_object, request
 from .corpus import CASES, DOCS, ERP, LABELS, METADATA, TABLES, TRACKS, WIKI
 from .storage import journal, query_warehouse, secret_values
+from . import provision
 
 ATTEMPTS = 3
 DOSSIER = defaultdict(list)
@@ -33,7 +34,7 @@ def connect(kind, settings, credentials):
     allowlist = [name.strip() for name in settings[f"{kind}_tools"].split(",") if name.strip()]
     return MCP(settings[f"{kind}_url"], credentials.get(f"{kind.upper()}_MCP_TOKEN"), allowlist)
 
-def execute(case, run, attempt, credentials):
+def execute(case, run, attempt, credentials, ontology=None):
     start = time.monotonic()
     trail, usage_records = [], []
     expected = {"value": case.value, "sources": list(case.sources)}
@@ -63,12 +64,12 @@ def execute(case, run, attempt, credentials):
             available = {}
             context = {}
             for kind in dependencies:
-                client = connect(kind, settings, credentials)
+                client = RunOntology(ontology) if kind == "ao" else connect(kind, settings, credentials)
                 for tool in client.tools():
                     key = f"{kind}__{tool['name']}"
                     available[key] = (tool, client)
             if case.track in {"sql", "ontology", "combined"}:
-                context["warehouse"] = ("Use the read-only warehouse_sql tool and include the actual shipment ID. "
+                context["warehouse"] = ("Use the read-only warehouse_sql tool and include the relevant shipment IDs. "
                                         "For the ontology track consult its tools before issuing SQL.")
                 if case.track != "ontology":
                     context["schema"] = TABLES
@@ -171,6 +172,54 @@ def finish(result, start, trail, usage):
     result.update(seconds=round(time.monotonic() - start, 3), tool_calls=trail, usage=usage)
     return result
 
+# Physical mappings required by the independently defined warehouse questions.
+REQUIRED_MAPPINGS = {
+    ("shipments", "order_ref"), ("shipments", "shipped_on"), ("shipment_lines", "quantity"),
+    ("shipment_lines", "shipment_id"), ("shipment_lines", "lot_id"),
+    ("carrier_events", "event_type"), ("carrier_events", "event_date"),
+}
+
+def ontology_coverage(artifact):
+    mappings = set()
+    for term in artifact.get("terms", []):
+        for attribute in term.get("attributes", []):
+            for column in [attribute.get("primary_column"), *attribute.get("referenced_columns", [])]:
+                if column:
+                    mappings.add((column.get("table_name"), column.get("column_name")))
+    return {"found": sorted(REQUIRED_MAPPINGS & mappings), "missing": sorted(REQUIRED_MAPPINGS - mappings)}
+
+def save_build(run_id, artifact):
+    with journal() as db:
+        db.execute("INSERT INTO ontology_builds VALUES (?,?) ON CONFLICT(run_id) DO UPDATE SET payload=excluded.payload",
+                   (run_id, json.dumps(artifact, default=str)))
+
+def build_ontology(run, credentials):
+    run_id = run["id"]
+    url = os.getenv("REALBENCH_COMPILER_URL")
+    if not url:
+        artifact = {"state": "blocked", "detail": "Bundled ontology compiler unavailable"}
+        save_build(run_id, artifact)
+        return artifact
+    save_build(run_id, {"state": "building", "detail": "Preparing the fixed embedding model and compiling this run's glossary"})
+    try:
+        embed = os.environ["REALBENCH_ONTOLOGY_EMBED_MODEL"]
+        provision.ensure_model(embed)
+        provider = run["provider"]
+        secret_name = {"local": "LOCAL_API_KEY", "openai": "OPENAI_API_KEY", "anthropic": "ANTHROPIC_API_KEY",
+                       "openrouter": "OPENROUTER_API_KEY"}[provider]
+        key = credentials.get(secret_name)
+        if provider != "local" and not key:
+            raise Blocked(f"{secret_name} is missing")
+        artifact = json.loads(request(url + "/build", {
+            "id": run_id, "provider": provider, "model": run["model"],
+            "credentials": {secret_name: key} if key else {},
+        }, timeout=1130)[1])
+    except (Blocked, ValueError, KeyError) as exc:
+        artifact = {"state": "blocked", "detail": str(exc) if isinstance(exc, Blocked) else "Invalid compiler response"}
+    artifact["coverage"] = ontology_coverage(artifact)
+    save_build(run_id, artifact)
+    return artifact
+
 def work():
     with journal() as db:
         db.execute("UPDATE runs SET state='interrupted', finished=CURRENT_TIMESTAMP WHERE state='running'")
@@ -186,9 +235,13 @@ def work():
             continue
         try:
             credentials = secret_values()
+            settings = json.loads(run["settings"])
+            ontology = None
             for case in CASES:
+                if case.track == "ontology" and ontology is None and run["provider"] != "demo" and settings["ao_enabled"]:
+                    ontology = build_ontology(run, credentials)
                 for attempt in range(1, ATTEMPTS + 1):
-                    result = execute(case, run, attempt, credentials)
+                    result = execute(case, run, attempt, credentials, ontology)
                     with journal() as db:
                         db.execute("INSERT INTO results VALUES (?,?,?,?)", (run["id"], case.id, attempt, json.dumps(result)))
                     if result["status"] in {"blocked", "skipped"}:

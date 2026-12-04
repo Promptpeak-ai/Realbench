@@ -86,6 +86,7 @@ async function live(token, id) {
       <div><p class="muted">ATTEMPTS PROCESSED</p><div class="big">${percent}%</div></div>${badge(run.state, "ok")}</div>
       <progress value="${run.done}" max="${run.total}" aria-label="Processed attempts"></progress>
       <p class="muted">${run.done} of ${run.total} attempts</p>
+      ${run.ontology ? `<p class="muted">Ontology build: ${e(run.ontology.state)} · ${e(run.ontology.detail || "Candidate snapshot recorded")}</p>` : ""}
       ${finished ? `<a class="btn" href="#report/${e(run.id)}">Open report →</a>` : ""}
     </section><section class="panel"><h2>Progress by test area</h2><ul class="lines">${run.summary.map(track => {
       const processed = track.pass + track.fail + track.blocked + track.skipped + track.error;
@@ -111,6 +112,17 @@ function score(track) {
   return badge(`${percentage}% · ${track.stable}/${track.eligible}`, percentage >= 90 ? "ok" : "warn");
 }
 
+function ontologyReport(run) {
+  const build = run.ontology;
+  if (!build) return "";
+  const coverage = build.coverage || { found: [], missing: [] };
+  return `<section class="panel top-gap"><h2>Candidate-built NVIDIA ontology</h2>
+    ${metrics([[build.state, "Build status"], [build.terms?.length ?? "—", "Glossary terms"],
+      [build.compile_seconds ?? "—", "Compilation seconds"], [coverage.found.length, "Required mappings found"]])}
+    ${build.detail ? `<p>${e(build.detail)}</p>` : ""}${coverage.missing.length
+      ? `<p><strong>Missing mappings:</strong> ${e(coverage.missing.map(pair => pair.join(".")).join(", "))}</p>` : ""}
+    <a class="btn secondary" href="/api/runs/${e(run.id)}/ontology.json">Download ontology snapshot ↓</a></section>`;
+}
 async function report(token, id) {
   const run = await api("runs/" + id);
   if (token !== sequence) return;
@@ -127,7 +139,7 @@ async function report(token, id) {
       ]))}
       <div class="toolbar top-gap"><a href="/api/runs/${e(id)}/report.md" class="btn">Download report ↓</a>
       <a href="#history" class="btn secondary">Run history</a></div>
-    </section><section class="panel top-gap"><h2>Case evidence</h2>
+    </section>${ontologyReport(run)}<section class="panel top-gap"><h2>Case evidence</h2>
       ${run.results.map(row => `<details class="case-detail"><summary>${e(row.id)} · attempt ${row.attempt} · ${e(row.status)}</summary>
       <p>${e(row.question)}</p><pre class="preview">${e(JSON.stringify({
         expected: row.expected, observed: row.actual, detail: row.detail, duration_seconds: row.seconds,
@@ -208,10 +220,10 @@ async function integrations(token) {
     `<form id="integrations" class="stack"><div class="grid">${[["bc", "Business Central", "BC_MCP_TOKEN"], ["ao", "NVIDIA Auto Ontology", "AO_MCP_TOKEN"]].map(([key, title, env]) => `
     <section class="panel"><h2>${title}</h2><label class="toggle"><input type="checkbox" name="${key}_enabled"
     ${settings[key + "_enabled"] ? "checked" : ""}> Enable integration</label>
-    <label>MCP endpoint<input type="url" name="${key}_url" value="${e(settings[key + "_url"])}" placeholder="https://example.com/mcp"></label>
+    ${key === "ao" ? "<p>The selected candidate builds a fresh ontology during each benchmark run.</p>" : `<label>MCP endpoint<input type="url" name="${key}_url" value="${e(settings[key + "_url"])}" placeholder="https://example.com/mcp"></label>
     <label>Read tool names, comma-separated<input name="${key}_tools" value="${e(settings[key + "_tools"])}"></label>
     <p class="muted">The optional bearer token uses <code>${env}</code> below.</p>
-    <button type="button" class="btn secondary" data-check="${key}">Check saved connection</button>
+    <button type="button" class="btn secondary" data-check="${key}">Check saved connection</button>`}
     </section>`).join("")}</div>
     <div class="grid"><section class="panel"><h2>API keys and tokens</h2>
       ${Object.entries(settings.credentials).map(([name, configured]) => `<label>${e(name)}
@@ -226,17 +238,15 @@ async function integrations(token) {
     </section></div><section class="panel"><h2>Bundled model runtime and ontology</h2>
       <label>Ollama model to install<input id="ollama-name" placeholder="qwen3:4b"></label>
       <div class="settings-actions"><button type="button" class="btn secondary" id="pull-model">Install local model</button>
-      <button type="button" class="btn secondary" id="prepare-ontology">Prepare NVIDIA ontology</button>
+      <button type="button" class="btn secondary" id="prepare-ontology">Prepare embedding model</button>
       <button type="button" class="btn secondary" id="refresh-infra">Refresh status</button></div>
-      <p class="muted">A blank Auto Ontology MCP URL uses the bundled NVIDIA container. Preparing the ontology downloads the configured local chat and embedding models.</p>
+      <p class="muted">All ontology builds use the same local embedding model. The selected candidate model creates the glossary.</p>
       <p id="infra-status" class="notice" role="status"></p></section><div class="settings-actions"><button class="btn" type="submit">Save integration settings</button></div>
     <p id="notice" class="notice" role="status">Disabling Business Central skips the Business Central and combined tracks on live runs.</p></form>`;
   const form = document.querySelector("#integrations");
   function infrastructureStatus(value) {
     document.querySelector("#infra-status").textContent = [
-      value.ontology?.calculated ? "Ontology is ready." : value.ontology?.unreachable ? "Ontology service is starting or unreachable." : "Ontology has not been compiled.",
-      value.ontology?.running ? "Compilation is running." : "",
-      value.ontology?.last_failure_at ? "Last failed compilation: " + value.ontology.last_failure_at : "",
+      value.ontology?.unreachable ? "NVIDIA service is starting or unreachable." : "The benchmark builds an isolated ontology during each live run.",
       value.detail,
     ].filter(Boolean).join(" ");
   }

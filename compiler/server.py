@@ -1,0 +1,60 @@
+"""Internal API that launches one pinned NVIDIA compiler process per requested run."""
+
+from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+import json
+import re
+import subprocess
+import sys
+from threading import Lock
+
+BUILD = Lock()
+
+class Handler(BaseHTTPRequestHandler):
+    def send(self, code, payload):
+        data = json.dumps(payload).encode()
+        self.send_response(code)
+        self.send_header("Content-Type", "application/json")
+        self.send_header("Content-Length", str(len(data)))
+        self.end_headers()
+        self.wfile.write(data)
+
+    def do_GET(self):
+        if self.path == "/health":
+            self.send(200, {"ok": True})
+        else:
+            self.send(404, {"error": "Not found"})
+
+    def do_POST(self):
+        if self.path != "/build":
+            return self.send(404, {"error": "Not found"})
+        length = int(self.headers.get("Content-Length", "0"))
+        if length < 2 or length > 65536:
+            return self.send(400, {"error": "Invalid build payload"})
+        try:
+            payload = json.loads(self.rfile.read(length))
+            if not re.fullmatch(r"[a-f0-9]{12}", payload["id"]):
+                raise ValueError("Invalid run ID")
+        except (ValueError, KeyError, TypeError):
+            return self.send(400, {"error": "Invalid build configuration"})
+        if not BUILD.acquire(blocking=False):
+            return self.send(409, {"error": "Another ontology is compiling"})
+        try:
+            execution = subprocess.run(
+                [sys.executable, "-m", "compiler.task"],
+                input=json.dumps(payload), stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True, timeout=1100,
+            )
+            if execution.returncode:
+                error = execution.stdout.strip().splitlines()[-1] if execution.stdout.strip() else ""
+                detail = error.removeprefix("REALBENCH_ERROR: ") if error.startswith("REALBENCH_ERROR: ") else "NVIDIA compiler could not finish"
+                return self.send(200, {"state": "blocked", "detail": detail})
+            output = json.loads(execution.stdout.strip().splitlines()[-1])
+            self.send(200, output)
+        except subprocess.TimeoutExpired:
+            self.send(200, {"state": "blocked", "detail": "NVIDIA ontology build exceeded its time budget"})
+        except (ValueError, IndexError):
+            self.send(200, {"state": "blocked", "detail": "NVIDIA compiler returned an invalid catalog"})
+        finally:
+            BUILD.release()
+
+if __name__ == "__main__":
+    ThreadingHTTPServer(("0.0.0.0", 3010), Handler).serve_forever()
