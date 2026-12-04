@@ -50,9 +50,8 @@ class CatalogTests(unittest.TestCase):
         self.assertEqual(models[1]["release_date"], "2025-04-14")
         self.assertNotIn("release_date", models[2])
 
-    def test_demo_and_missing_key_do_not_call_providers(self):
+    def test_missing_key_does_not_call_provider(self):
         with patch("realbench.connectors.request") as call:
-            self.assertEqual(list_models("demo", {})[0]["id"], "realbench-demo")
             with self.assertRaisesRegex(Blocked, "OPENAI_API_KEY is missing"):
                 list_models("openai", {})
         call.assert_not_called()

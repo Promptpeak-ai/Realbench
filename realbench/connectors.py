@@ -79,8 +79,6 @@ def model_date(provider, row):
 
 def list_models(provider, credentials):
     """Return display labels and identifiers for the configured inference route."""
-    if provider == "demo":
-        return [{"id": "realbench-demo", "label": "Built-in example benchmark"}]
     if provider == "anthropic":
         cursor = ""
         rows = []

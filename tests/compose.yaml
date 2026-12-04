@@ -1,0 +1,20 @@
+services:
+  fixture-provider:
+    image: python:3.12-slim
+    command: ["python", "/tests/fixture_provider.py"]
+    volumes:
+      - ./tests:/tests:ro
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8089/v1/models', timeout=2)"]
+      interval: 2s
+      timeout: 3s
+      retries: 20
+  web:
+    environment:
+      LOCAL_BASE_URL: http://fixture-provider:8089/v1
+    depends_on:
+      fixture-provider:
+        condition: service_healthy
+  worker:
+    environment:
+      LOCAL_BASE_URL: http://fixture-provider:8089/v1

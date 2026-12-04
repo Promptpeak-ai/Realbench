@@ -18,7 +18,7 @@ from .storage import initialize, journal, read_settings, table_preview, secret_v
 PREVIEW = os.getenv("REALBENCH_PREVIEW") == "1"
 WEB = Path(__file__).resolve().parent.parent / "web"
 CLOUD_KEYS = {"openai": "OPENAI_API_KEY", "openrouter": "OPENROUTER_API_KEY", "anthropic": "ANTHROPIC_API_KEY"}
-PROVIDERS = {"demo", "local", *CLOUD_KEYS}
+PROVIDERS = {"local", *CLOUD_KEYS}
 
 
 def configured_providers():
@@ -131,10 +131,10 @@ class Handler(BaseHTTPRequestHandler):
                 provider = query.get("provider", [""])[0]
                 if provider not in PROVIDERS:
                     raise ValueError("Invalid model provider")
-                if PREVIEW and provider != "demo":
-                    return self.send({"error": "Only demo models are available in this preview"}, 403)
+                if PREVIEW:
+                    return self.send({"error": "Model catalog access is disabled in this preview"}, 403)
                 try:
-                    models = list_models(provider, {} if provider == "demo" else secret_values())
+                    models = list_models(provider, secret_values())
                 except (KeyError, TypeError, ValueError, AttributeError):
                     raise Blocked("The provider returned an invalid model catalog") from None
                 return self.send({"models": models})
@@ -191,17 +191,15 @@ class Handler(BaseHTTPRequestHandler):
                 provider, model = data.get("provider"), data.get("model", "")
                 if provider not in PROVIDERS or not isinstance(model, str) or not 1 <= len(model.strip()) <= 160:
                     raise ValueError("A supported provider and a model identifier are required")
-                if PREVIEW and provider != "demo":
-                    return self.send({"error": "This mobile preview runs in demo mode"}, 403)
-                judge = {}
-                if provider != "demo":
-                    judge_provider, judge_model = data.get("judge_provider"), data.get("judge_model")
-                    available = configured_providers()
-                    if provider not in available:
-                        raise ValueError("Configure the candidate provider first")
-                    if judge_provider not in available or not isinstance(judge_model, str) or not 1 <= len(judge_model.strip()) <= 160:
-                        raise ValueError("Choose a configured judge provider and model")
-                    judge = {"judge_provider": judge_provider, "judge_model": judge_model.strip()}
+                if PREVIEW:
+                    return self.send({"error": "This preview is read-only"}, 403)
+                judge_provider, judge_model = data.get("judge_provider"), data.get("judge_model")
+                available = configured_providers()
+                if provider not in available:
+                    raise ValueError("Configure the candidate provider first")
+                if judge_provider not in available or not isinstance(judge_model, str) or not 1 <= len(judge_model.strip()) <= 160:
+                    raise ValueError("Choose a configured judge provider and model")
+                judge = {"judge_provider": judge_provider, "judge_model": judge_model.strip()}
                 id = uuid4().hex[:12]
                 with journal() as db:
                     settings = {**read_settings(db), "scoring": SCORING_VERSION, **judge}

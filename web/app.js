@@ -65,7 +65,7 @@ function modelDropdown(provider, select, status) {
     select.replaceChildren(new Option(models.length ? "Select a model" : "No models available", ""),
       ...models.map(model => new Option(model.label, model.id)));
     select.disabled = models.length === 0;
-    select.value = providerId === "demo" ? "realbench-demo" : "";
+    select.value = "";
     select.dispatchEvent(new Event("change"));
     status.textContent = message || (models.length ? "" : "This provider returned no compatible models.");
   }
@@ -84,7 +84,6 @@ function start() {
           <label for="candidate-provider">Provider</label>
           <select id="candidate-provider" name="provider" required>
             <option value="">Select a provider</option>${providers}
-            <option value="demo" ${available.length ? "" : "selected"}>Sample run (no AI)</option>
           </select>
           <label for="candidate-model">Model</label>
           <select id="candidate-model" name="model" required disabled aria-describedby="model-status"></select>
@@ -98,7 +97,6 @@ function start() {
           <div class="muted model-status" id="judge-status" role="status"></div>
         </fieldset>
       </div>
-      <p class="notice" id="sample-explanation" hidden>This sample shows the benchmark flow with built-in results. It makes no calls to candidate or judge models and incurs no model fees.</p>
       <details class="run-plan">
         <summary>CRONUS test plan · ${meta.cases} cases × ${meta.attempts} attempts</summary>
         <ul class="lines">${Object.values(meta.tracks).map(track => `<li>${e(track)}</li>`).join("")}</ul>
@@ -110,25 +108,13 @@ function start() {
     </form>`;
   const form = document.querySelector("#start-form");
   const { model, provider, judge_model: judge, judge_provider: judgeProvider } = form.elements;
-  const judgeSetup = document.querySelector("#judge-setup");
   const button = form.querySelector("button");
   let submitting = false;
-  function updateButton() {
-    button.disabled = submitting || !model.value || (provider.value !== "demo" && !judge.value);
-  }
-  function updateMode() {
-    const isDemo = provider.value === "demo";
-    judgeSetup.hidden = isDemo;
-    judgeSetup.disabled = isDemo;
-    document.querySelector("#sample-explanation").hidden = !isDemo;
-    updateButton();
-  }
+  function updateButton() { button.disabled = submitting || !model.value || !judge.value; }
   model.addEventListener("change", updateButton);
   judge.addEventListener("change", updateButton);
-  provider.addEventListener("change", updateMode);
   modelDropdown(provider, model, document.querySelector("#model-status"));
   modelDropdown(judgeProvider, judge, document.querySelector("#judge-status"));
-  updateMode();
   form.onsubmit = async event => {
     event.preventDefault();
     if (button.disabled) return;
@@ -205,7 +191,7 @@ async function report(token, id) {
   const costs = run.results.flatMap(row => row.usage).map(item => item.cost_usd).filter(value => typeof value === "number");
   const count = run.summary.reduce((sum, item) => sum + item.stable, 0);
   main.innerHTML = heading("Result report", `${run.model} · ${run.provider} · ${run.id} · ${run.scoring}`) +
-    (run.provider === "demo" ? '<p class="notice">Sample run. These are built-in examples, with no model or judge calls.</p>' : "") +
+    (run.provider === "demo" ? '<p class="notice">Archived simulation · illustrative results.</p>' : "") +
     (run.judge_model ? `<p class="judge-line"><strong>Judge</strong> ${e(run.judge_model)} · ${e(run.judge_provider)}</p>` : "") +
     metrics([[count, "Stable cases"], [run.done + "/" + run.total, "Processed attempts"], [p95, "p95 scored attempt"], [costs.length ? "$" + costs.reduce((a, b) => a + b, 0).toFixed(4) : "—", "Reported API cost"]]) + `
     <section class="panel"><h2>Results by test area</h2>
@@ -229,7 +215,8 @@ async function compare(token) {
   if (token !== sequence) return;
   const groups = new Map();
   for (const run of recent) {
-    const judge = run.provider === "demo" ? "Sample run (no AI)" : `${run.judge_model} · ${run.judge_provider}`;
+    if (!run.judge_model) continue;
+    const judge = `${run.judge_model} · ${run.judge_provider}`;
     if (!groups.has(judge)) groups.set(judge, []);
     groups.get(judge).push(run);
   }

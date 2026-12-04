@@ -3,6 +3,8 @@ on: [push, pull_request]
 jobs:
   compose:
     runs-on: ubuntu-latest
+    env:
+      COMPOSE_FILE: "compose.yaml:tests/compose.yaml"
     steps:
       - uses: actions/checkout@v4
       - run: docker compose up --build -d --wait

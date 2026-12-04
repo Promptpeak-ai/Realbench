@@ -20,18 +20,20 @@ def api(path, body=None):
 meta = api("meta")
 assert meta["cases"] == 120
 assert meta["scoring"] == "llm-judge-v1"
-assert api("models?provider=demo")["models"] == [{"id": "realbench-demo", "label": "Built-in example benchmark"}]
-if "local" in meta["configured_providers"]:
+assert "local" in meta["configured_providers"]
+assert "demo" not in meta["configured_providers"]
+assert {model["id"] for model in api("models?provider=local")["models"]} == {"fixture-candidate", "fixture-judge"}
+for provider, error in (("local", "judge"), ("demo", "supported provider")):
     try:
-        api("runs", {"provider": "local", "model": "candidate-without-judge"})
+        api("runs", {"provider": provider, "model": "fixture-candidate"})
     except HTTPError as exc:
         assert exc.code == 400
-        assert "judge" in json.load(exc)["error"]
+        assert error in json.load(exc)["error"]
     else:
-        raise AssertionError("A live run without a judge was accepted")
+        raise AssertionError(f"An invalid run for {provider} was accepted")
 
 configured_before = api("settings")["credentials"]["OPENAI_API_KEY"]
-settings = api("settings", {"bc_enabled": False,
+settings = api("settings", {"bc_enabled": False, "ao_enabled": False,
                             "credentials": {"OPENAI_API_KEY": "fixture-local-test-value"}})
 assert settings["credentials"]["OPENAI_API_KEY"] is True
 assert "fixture-local-test-value" not in json.dumps(settings)
@@ -42,19 +44,29 @@ catalog = api("data")
 assert len(catalog["erp"]) == 1000
 assert len(catalog["documents"]) >= 250
 assert api("data/sql/shipment_lines")["total"] == 500
-id = api("runs", {"provider": "demo", "model": "compose-smoke"})["id"]
-for _ in range(90):
+id = api("runs", {"provider": "local", "model": "fixture-candidate",
+                  "judge_provider": "local", "judge_model": "fixture-judge"})["id"]
+for _ in range(120):
     run = api("runs/" + id)
     if run["state"] == "completed":
         break
     time.sleep(0.5)
 assert run["state"] == "completed", run["state"]
 assert run["scoring"] == meta["scoring"]
-assert "judge" not in run["results"][0]
+assert (run["judge_provider"], run["judge_model"]) == ("local", "fixture-judge")
 assert run["done"] == run["total"] == meta["cases"] * meta["attempts"]
-assert all(area["eligible"] == 20 for area in run["summary"])
-assert sum(area["stable"] for area in run["summary"]) == 108
-assert b"Simulation" in read("/api/runs/" + id + "/report.md")
+for area in run["summary"]:
+    if area["track"] in {"sql", "ingest", "retrieve"}:
+        assert area["stable"] == area["eligible"] == 20
+    else:
+        assert area["stable"] == area["eligible"] == 0
+        assert area["skipped"] == 20 * meta["attempts"]
+for result in run["results"]:
+    if result["status"] == "pass":
+        assert result["judge"]["reason"] == "Fixture verdict"
+        assert result["usage"][-1]["role"] == "judge"
+        assert "score_checks" not in result
+assert b"Judge: local / fixture-judge" in read("/api/runs/" + id + "/report.md")
 assert any(row["id"] == id for row in api("runs"))
 if os.getenv("GITHUB_OUTPUT"):
     with open(os.environ["GITHUB_OUTPUT"], "a") as output:
