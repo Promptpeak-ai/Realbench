@@ -10,6 +10,7 @@ from uuid import uuid4
 from .corpus import CASES, DOCS, ERP, LABELS, TABLES, VERSION
 from .runner import ATTEMPTS, connect, summarize, work
 from .connectors import Blocked
+from . import provision
 from .storage import initialize, journal, read_settings, table_preview, secret_values, SECRET_NAMES
 
 WEB = Path(__file__).resolve().parent.parent / "web"
@@ -82,6 +83,8 @@ class Handler(BaseHTTPRequestHandler):
                 return self.send({"status": "ok"})
             if path == "/api/meta":
                 return self.send({"version": VERSION, "cases": len(CASES), "tracks": LABELS, "attempts": ATTEMPTS})
+            if path == "/api/infrastructure":
+                return self.send(provision.status())
             if path == "/api/settings":
                 with journal() as db:
                     return self.send(public_settings(read_settings(db)))
@@ -115,6 +118,9 @@ class Handler(BaseHTTPRequestHandler):
             data = json.loads(self.rfile.read(length))
             if not isinstance(data, dict):
                 raise ValueError("Expected an object")
+            if self.path == "/api/infrastructure":
+                provision.start(data.get("action"), data.get("model", ""))
+                return self.send({"status": "accepted"}, 202)
             if self.path == "/api/runs":
                 provider, model = data.get("provider"), data.get("model", "")
                 if provider not in PROVIDERS or not isinstance(model, str) or not 1 <= len(model.strip()) <= 160:

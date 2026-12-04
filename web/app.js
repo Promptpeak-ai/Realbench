@@ -202,7 +202,7 @@ async function testData(token) {
 }
 
 async function integrations(token) {
-  const settings = await api("settings");
+  const [settings, infra] = await Promise.all([api("settings"), api("infrastructure")]);
   if (token !== sequence) return;
   main.innerHTML = heading("Integrations", "Configure optional read-only MCP connections for benchmark runs.") +
     `<form id="integrations" class="stack"><div class="grid">${[["bc", "Business Central", "BC_MCP_TOKEN"], ["ao", "NVIDIA Auto Ontology", "AO_MCP_TOKEN"]].map(([key, title, env]) => `
@@ -223,9 +223,42 @@ async function integrations(token) {
           `<option value="${value}" ${settings.review_provider === value ? "selected" : ""}>${name}</option>`).join("")}</select></label>
       <label>Review model identifier<input name="review_model" maxlength="160" value="${e(settings.review_model)}"></label>
       <p class="muted">The selected model adds an evidence review to deterministic scoring on live runs.</p>
-    </section></div><div class="settings-actions"><button class="btn" type="submit">Save integration settings</button></div>
+    </section></div><section class="panel"><h2>Bundled model runtime and ontology</h2>
+      <label>Ollama model to install<input id="ollama-name" placeholder="qwen3:4b"></label>
+      <div class="settings-actions"><button type="button" class="btn secondary" id="pull-model">Install local model</button>
+      <button type="button" class="btn secondary" id="prepare-ontology">Prepare NVIDIA ontology</button>
+      <button type="button" class="btn secondary" id="refresh-infra">Refresh status</button></div>
+      <p class="muted">A blank Auto Ontology MCP URL uses the bundled NVIDIA container. Preparing the ontology downloads the configured local chat and embedding models.</p>
+      <p id="infra-status" class="notice" role="status"></p></section><div class="settings-actions"><button class="btn" type="submit">Save integration settings</button></div>
     <p id="notice" class="notice" role="status">Disabling Business Central skips the Business Central and combined tracks on live runs.</p></form>`;
   const form = document.querySelector("#integrations");
+  function infrastructureStatus(value) {
+    document.querySelector("#infra-status").textContent = [
+      value.ontology?.calculated ? "Ontology is ready." : value.ontology?.unreachable ? "Ontology service is starting or unreachable." : "Ontology has not been compiled.",
+      value.ontology?.running ? "Compilation is running." : "",
+      value.ontology?.last_failure_at ? "Last failed compilation: " + value.ontology.last_failure_at : "",
+      value.detail,
+    ].filter(Boolean).join(" ");
+  }
+  async function refreshInfrastructure() {
+    try {
+      const current = await api("infrastructure");
+      if (token !== sequence) return;
+      clearTimeout(tick);
+      infrastructureStatus(current);
+      if (current.state === "running" || current.ontology?.running) tick = setTimeout(refreshInfrastructure, 2500);
+    } catch (failure) { error(failure.message); }
+  }
+  async function setup(action, model) {
+    try { await api("infrastructure", { action, model }); await refreshInfrastructure(); }
+    catch (failure) { error(failure.message); }
+  }
+  infrastructureStatus(infra);
+  document.querySelector("#pull-model").onclick = () => setup("pull", document.querySelector("#ollama-name").value);
+  document.querySelector("#prepare-ontology").onclick = () => setup("ontology");
+  document.querySelector("#refresh-infra").onclick = refreshInfrastructure;
+  if (infra.state === "running" || infra.ontology?.running) tick = setTimeout(refreshInfrastructure, 2500);
+
   form.onsubmit = async event => {
     event.preventDefault();
     const values = Object.fromEntries(new FormData(form));

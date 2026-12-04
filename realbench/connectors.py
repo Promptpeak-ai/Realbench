@@ -3,6 +3,7 @@
 import json
 import os
 import re
+from urllib.parse import quote, urlencode
 from urllib.error import HTTPError, URLError
 from urllib.request import HTTPRedirectHandler, Request, build_opener
 
@@ -16,8 +17,8 @@ class NoRedirect(HTTPRedirectHandler):
     def redirect_request(self, *args, **kwargs):
         return None
 
-def request(url, payload, headers=None, timeout=55):
-    req = Request(url, data=json.dumps(payload).encode(),
+def request(url, payload=None, headers=None, timeout=55):
+    req = Request(url, data=json.dumps(payload).encode() if payload is not None else None,
                   headers={"Content-Type": "application/json", **(headers or {})})
     try:
         with build_opener(NoRedirect()).open(req, timeout=timeout) as response:
@@ -43,7 +44,7 @@ def model_completion(provider, model, prompt, credentials):
     endpoints = {
         "openai": ("https://api.openai.com/v1", "OPENAI_API_KEY"),
         "openrouter": ("https://openrouter.ai/api/v1", "OPENROUTER_API_KEY"),
-        "local": (os.getenv("LOCAL_BASE_URL", "http://host.docker.internal:11434/v1"), "LOCAL_API_KEY"),
+        "local": (os.getenv("LOCAL_BASE_URL", os.getenv("REALBENCH_OLLAMA", "http://host.docker.internal:11434") + "/v1"), "LOCAL_API_KEY"),
     }
     base, key_name = endpoints[provider]
     key = credentials.get(key_name)
@@ -136,3 +137,37 @@ class MCP:
         if result.get("isError"):
             raise Blocked(f"MCP tool {name} reported an error")
         return result
+
+class BuiltinOntology:
+    """The official private FastAPI service, reached only on the Compose network."""
+
+    def __init__(self):
+        self.base = os.environ["REALBENCH_ONTOLOGY_BASE"]
+        state = self.get("/api/semantic-compilation/status")
+        if not state.get("calculated"):
+            raise Blocked("Prepare the bundled ontology in Integrations before running this track")
+
+    def get(self, path):
+        return json.loads(request(self.base + path)[1])
+
+    def tools(self):
+        return [
+            {"name": "search_terms", "description": "Search the compiled Auto Ontology business glossary.",
+             "schema": {"query": "substring of a business term, e.g. Shipment"}},
+            {"name": "get_term_columns", "description": "Resolve a glossary term to actual warehouse columns.",
+             "schema": {"term_id": "an identifier returned from search_terms"}},
+            {"name": "describe_table", "description": "Read the compiled description and glossary mappings for a table.",
+             "schema": {"table_id": "table identifier from get_term_columns"}},
+        ]
+
+    def call(self, name, arguments):
+        if name == "search_terms":
+            encoded = urlencode({"query": str(arguments.get("query", "")), "limit": 12})
+            return self.get("/api/terms?" + encoded)
+        if name == "get_term_columns":
+            term = quote(str(arguments.get("term_id", "")), safe="")
+            return self.get(f"/api/terms/{term}/column-attributes?limit=28")
+        if name == "describe_table":
+            table = quote(str(arguments.get("table_id", "")), safe="")
+            return self.get(f"/api/exploration/tables/{table}/details")
+        raise InvalidAnswer("Unknown Auto Ontology tool")

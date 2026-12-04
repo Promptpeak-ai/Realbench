@@ -8,14 +8,14 @@ RealBench measures how language models handle everyday business work. The CRONUS
 docker compose up --build
 ```
 
-Open [http://localhost:8080](http://localhost:8080). Select **Demo simulation** to check the interface without accounts or API keys. Demo scores are synthetic. Compose hosts the web app, a background worker, and PostgreSQL. SQLite stores jobs, attempts, and reports across container restarts. Completed and interrupted runs remain visible in Run history. Compose binds the interface to loopback by default.
+Open [http://localhost:8080](http://localhost:8080). Select **Demo simulation** to check the interface without accounts or API keys. Demo scores are synthetic. Compose starts the web app, benchmark worker, PostgreSQL, the bundled wiki workflow, Ollama, and NVIDIA Auto Ontology with its catalog and ingestion service. SQLite stores jobs, attempts, and reports across container restarts. Completed and interrupted runs remain visible in Run history. Compose binds the interface to loopback by default.
 
 ## Run a model
 
 1. Open **Integrations** and enter the keys or tokens you want to use. Stored values are never sent back to the browser. The Docker volume contains the secrets database with restrictive file permissions. It is not encrypted at rest. Administrators may instead set credentials via environment variables from [.env.example](.env.example). Environment values take precedence. Run this as a trusted single-user application.
 2. Select a reviewer provider and model, or leave **Deterministic checks** selected. The optional reviewer adds a separate verdict and cannot overturn a deterministic failure. A configured reviewer may receive a synthetic case, reference answer and evidence which contributes additional time and API usage.
 3. Choose a provider and a model identifier in **New run**. RealBench runs the entire versioned plan, with 20 cases per area and three attempts per case. Watch **Live progress**, then open or download the Markdown report. Compare recent runs under **Compare models**.
-4. For local models set `LOCAL_BASE_URL` to an OpenAI-compatible chat-completions endpoint reachable from the worker. Use `LOCAL_API_KEY` if required. For OpenRouter set `OPENROUTER_UPSTREAM` to pin routing. Provider and reviewer credentials can be entered in the UI.
+4. For local models use **Install local model** in Integrations and then choose the same model identifier under **New run**. Model weights are downloaded on demand into the Compose volume. The bundled Ollama endpoint is the default. Set `LOCAL_BASE_URL` only to use a different OpenAI-compatible endpoint reachable from the worker. Use `LOCAL_API_KEY` if required. For OpenRouter set `OPENROUTER_UPSTREAM` to pin routing. Provider and reviewer credentials can be entered in the UI.
 
 ## Business Central MCP
 
@@ -31,7 +31,9 @@ Tool names depend on the MCP server. The UI accepts exact names from its `tools/
 
 ## SQL, NVIDIA Auto Ontology and LLM Wiki
 
-The direct SQL area uses a separate warehouse database and a read-only role with a query timeout. To enable the **Auto Ontology** path, configure an NVIDIA Auto Ontology deployment against the same warehouse dataset, ingest the warehouse schema there, then add its Streamable HTTP MCP endpoint on **Integrations**. Allowlist public read tools such as `search_terms`, `describe_table` and `get_term_columns`. This area tests the candidate's use of retrieved ontology context followed by warehouse SQL on the same connection used for the raw SQL baseline. The ontology service is optional and its attach/setup is external to this repository. An absent service produces skipped or blocked outcomes, never simulated live scores.
+The direct SQL area uses a separate warehouse database and a read-only role with a query timeout. NVIDIA Auto Ontology 1.3.0 runs in the Compose stack with a dedicated pgvector catalog, migration job and ingestion service. Its source is the same seeded warehouse used in the direct SQL area. From **Integrations**, choose **Prepare NVIDIA ontology** once to install the configured Ollama chat and embedding models and compile the glossary. This is an explicit step because model weights are large and compilation uses local compute. Check catalog readiness on the same page before starting a live comparison. The first compilation can take time on CPU-only Docker hosts.
+
+With an empty MCP URL the ontology area calls the bundled NVIDIA private API for the semantic glossary and mappings, followed by warehouse SQL. You may instead supply an existing NVIDIA Auto Ontology MCP endpoint and allowlist search tools such as `search_terms`, `describe_table` and `get_term_columns`. The app does not score a live ontology case while the catalog is unavailable. See the [upstream release and license](https://github.com/NVIDIA/auto-ontology/tree/v1.3.0).
 
 Wiki-Ingest asks the candidate to update a page from a later document release and retains its generated Markdown and source IDs. Wiki-Retrieve uses a fixed English corpus, a fixed wiki snapshot and a deterministic search tool. Ingest and Retrieve therefore give independent scores. The wiki is implemented inside RealBench as the workflow under test; the benchmark does not require third-party wiki software.
 

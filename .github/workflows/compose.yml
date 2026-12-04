@@ -6,6 +6,10 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: docker compose up --build -d --wait
+      - name: Check bundled services
+        run: |
+          docker compose exec -T web python -c "import json,urllib.request; assert 'calculated' in json.load(urllib.request.urlopen('http://ontology:3001/api/semantic-compilation/status')); assert 'models' in json.load(urllib.request.urlopen('http://ollama:11434/api/tags'))"
+          docker compose exec -T ontology-ingest python -c "import urllib.request; urllib.request.urlopen('http://localhost:3002/health/live')"
       - id: smoke
         run: python3 tests/smoke.py
       - name: Confirm SQLite persists across a restart
