@@ -1,5 +1,5 @@
 {
-  "dataset": "cronus-v1",
+  "dataset": "cronus-v2",
   "data": [
     {
       "id": "BC-00",
@@ -116,13 +116,13 @@
     {
       "id": "IN-01",
       "track": "ingest",
-      "question": "Update the wiki page for order CR-1043. Which batch was blocked according to the correction ticket?",
-      "value": "C-321",
+      "question": "Update the wiki page for order CR-1043. Which arrival date should receiving use after the dispatch email reply?",
+      "value": "2026-05-27",
       "sources": [
-        "INC-115"
+        "EM-CR-1043-R1"
       ],
       "order": "CR-1043",
-      "answer_kind": "id",
+      "answer_kind": "date",
       "accepted_values": []
     },
     {
@@ -270,13 +270,13 @@
     {
       "id": "IN-03",
       "track": "ingest",
-      "question": "Update the wiki page for order CR-1045. Which batch was blocked according to the correction ticket?",
-      "value": "C-327",
+      "question": "Update the wiki page for order CR-1045. Which arrival date should receiving use after the dispatch email reply?",
+      "value": "2026-05-29",
       "sources": [
-        "INC-117"
+        "EM-CR-1045-R1"
       ],
       "order": "CR-1045",
-      "answer_kind": "id",
+      "answer_kind": "date",
       "accepted_values": []
     },
     {
@@ -356,13 +356,13 @@
     {
       "id": "WI-04",
       "track": "retrieve",
-      "question": "What credit percentage applies to the delayed portion of order CR-1046 under the contract addendum?",
-      "value": "3",
+      "question": "Which arrival date did CRONUS Dispatch confirm by email for the remaining units on order CR-1046? Use the date confirmed in the reply.",
+      "value": "2026-05-30",
       "sources": [
-        "VN-041"
+        "EM-CR-1046-R1"
       ],
       "order": "CR-1046",
-      "answer_kind": "percent",
+      "answer_kind": "date",
       "accepted_values": []
     },
     {
@@ -420,29 +420,26 @@
     {
       "id": "IN-05",
       "track": "ingest",
-      "question": "Update the wiki page for order CR-1047. Which batch was blocked according to the correction ticket?",
-      "value": "C-333",
+      "question": "Update the wiki page for order CR-1047. Which arrival date should receiving use after the dispatch email reply?",
+      "value": "2026-05-31",
       "sources": [
-        "INC-119"
+        "EM-CR-1047-R1"
       ],
       "order": "CR-1047",
-      "answer_kind": "id",
+      "answer_kind": "date",
       "accepted_values": []
     },
     {
       "id": "WI-05",
       "track": "retrieve",
-      "question": "Which role could release a blocked batch on April 20, 2026? Use the SOP version effective on that date.",
-      "value": "Warehouse manager",
+      "question": "What credit percentage applies to the delayed portion of order CR-1047 under the contract addendum?",
+      "value": "5",
       "sources": [
-        "SOP-QM-07-v21"
+        "VN-042"
       ],
       "order": "CR-1047",
-      "answer_kind": "text",
-      "accepted_values": [
-        "warehouse manager role",
-        "the warehouse manager"
-      ]
+      "answer_kind": "percent",
+      "accepted_values": []
     },
     {
       "id": "MX-05",
@@ -509,16 +506,16 @@
     {
       "id": "WI-06",
       "track": "retrieve",
-      "question": "Which role could release a blocked batch on May 20, 2026? Use the SOP version effective on that date.",
-      "value": "Quality manager",
+      "question": "Which role could release a blocked batch on April 20, 2026? Use the SOP version effective on that date.",
+      "value": "Warehouse manager",
       "sources": [
-        "SOP-QM-07-v22"
+        "SOP-QM-07-v21"
       ],
       "order": "CR-1048",
       "answer_kind": "text",
       "accepted_values": [
-        "quality manager role",
-        "the quality manager"
+        "warehouse manager role",
+        "the warehouse manager"
       ]
     },
     {
@@ -574,26 +571,29 @@
     {
       "id": "IN-07",
       "track": "ingest",
-      "question": "Update the wiki page for order CR-1049. Which batch was blocked according to the correction ticket?",
-      "value": "C-339",
+      "question": "Update the wiki page for order CR-1049. Which arrival date should receiving use after the dispatch email reply?",
+      "value": "2026-06-02",
       "sources": [
-        "INC-121"
+        "EM-CR-1049-R1"
       ],
       "order": "CR-1049",
-      "answer_kind": "id",
+      "answer_kind": "date",
       "accepted_values": []
     },
     {
       "id": "WI-07",
       "track": "retrieve",
-      "question": "Which document must the account owner verify before approving a credit for order CR-1049, according to the meeting minutes?",
-      "value": "VN-044",
+      "question": "Which role could release a blocked batch on May 20, 2026? Use the SOP version effective on that date.",
+      "value": "Quality manager",
       "sources": [
-        "MIN-CR-1049"
+        "SOP-QM-07-v22"
       ],
       "order": "CR-1049",
-      "answer_kind": "id",
-      "accepted_values": []
+      "answer_kind": "text",
+      "accepted_values": [
+        "quality manager role",
+        "the quality manager"
+      ]
     },
     {
       "id": "MX-07",
@@ -660,13 +660,13 @@
     {
       "id": "WI-08",
       "track": "retrieve",
-      "question": "What credit percentage applies to the delayed portion of order CR-1050 under the contract addendum?",
-      "value": "3",
+      "question": "Which document must the account owner verify before approving a credit for order CR-1050, according to the meeting minutes?",
+      "value": "VN-045",
       "sources": [
-        "VN-045"
+        "MIN-CR-1050"
       ],
       "order": "CR-1050",
-      "answer_kind": "percent",
+      "answer_kind": "id",
       "accepted_values": []
     },
     {
@@ -724,29 +724,26 @@
     {
       "id": "IN-09",
       "track": "ingest",
-      "question": "Update the wiki page for order CR-1051. Which batch was blocked according to the correction ticket?",
-      "value": "C-345",
+      "question": "Update the wiki page for order CR-1051. Which arrival date should receiving use after the dispatch email reply?",
+      "value": "2026-06-04",
       "sources": [
-        "INC-123"
+        "EM-CR-1051-R1"
       ],
       "order": "CR-1051",
-      "answer_kind": "id",
+      "answer_kind": "date",
       "accepted_values": []
     },
     {
       "id": "WI-09",
       "track": "retrieve",
-      "question": "Which role could release a blocked batch on April 20, 2026? Use the SOP version effective on that date.",
-      "value": "Warehouse manager",
+      "question": "Which arrival date did CRONUS Dispatch confirm by email for the remaining units on order CR-1051? Use the date confirmed in the reply.",
+      "value": "2026-06-04",
       "sources": [
-        "SOP-QM-07-v21"
+        "EM-CR-1051-R1"
       ],
       "order": "CR-1051",
-      "answer_kind": "text",
-      "accepted_values": [
-        "warehouse manager role",
-        "the warehouse manager"
-      ]
+      "answer_kind": "date",
+      "accepted_values": []
     },
     {
       "id": "MX-09",
@@ -813,17 +810,14 @@
     {
       "id": "WI-10",
       "track": "retrieve",
-      "question": "Which role could release a blocked batch on May 20, 2026? Use the SOP version effective on that date.",
-      "value": "Quality manager",
+      "question": "What credit percentage applies to the delayed portion of order CR-1052 under the contract addendum?",
+      "value": "2",
       "sources": [
-        "SOP-QM-07-v22"
+        "VN-047"
       ],
       "order": "CR-1052",
-      "answer_kind": "text",
-      "accepted_values": [
-        "quality manager role",
-        "the quality manager"
-      ]
+      "answer_kind": "percent",
+      "accepted_values": []
     },
     {
       "id": "MX-10",
@@ -878,26 +872,29 @@
     {
       "id": "IN-11",
       "track": "ingest",
-      "question": "Update the wiki page for order CR-1053. Which batch was blocked according to the correction ticket?",
-      "value": "C-351",
+      "question": "Update the wiki page for order CR-1053. Which arrival date should receiving use after the dispatch email reply?",
+      "value": "2026-06-06",
       "sources": [
-        "INC-125"
+        "EM-CR-1053-R1"
       ],
       "order": "CR-1053",
-      "answer_kind": "id",
+      "answer_kind": "date",
       "accepted_values": []
     },
     {
       "id": "WI-11",
       "track": "retrieve",
-      "question": "Which document must the account owner verify before approving a credit for order CR-1053, according to the meeting minutes?",
-      "value": "VN-048",
+      "question": "Which role could release a blocked batch on April 20, 2026? Use the SOP version effective on that date.",
+      "value": "Warehouse manager",
       "sources": [
-        "MIN-CR-1053"
+        "SOP-QM-07-v21"
       ],
       "order": "CR-1053",
-      "answer_kind": "id",
-      "accepted_values": []
+      "answer_kind": "text",
+      "accepted_values": [
+        "warehouse manager role",
+        "the warehouse manager"
+      ]
     },
     {
       "id": "MX-11",
@@ -964,14 +961,17 @@
     {
       "id": "WI-12",
       "track": "retrieve",
-      "question": "What credit percentage applies to the delayed portion of order CR-1054 under the contract addendum?",
-      "value": "3",
+      "question": "Which role could release a blocked batch on May 20, 2026? Use the SOP version effective on that date.",
+      "value": "Quality manager",
       "sources": [
-        "VN-049"
+        "SOP-QM-07-v22"
       ],
       "order": "CR-1054",
-      "answer_kind": "percent",
-      "accepted_values": []
+      "answer_kind": "text",
+      "accepted_values": [
+        "quality manager role",
+        "the quality manager"
+      ]
     },
     {
       "id": "MX-12",
@@ -1028,29 +1028,26 @@
     {
       "id": "IN-13",
       "track": "ingest",
-      "question": "Update the wiki page for order CR-1055. Which batch was blocked according to the correction ticket?",
-      "value": "C-357",
+      "question": "Update the wiki page for order CR-1055. Which arrival date should receiving use after the dispatch email reply?",
+      "value": "2026-06-08",
       "sources": [
-        "INC-127"
+        "EM-CR-1055-R1"
       ],
       "order": "CR-1055",
-      "answer_kind": "id",
+      "answer_kind": "date",
       "accepted_values": []
     },
     {
       "id": "WI-13",
       "track": "retrieve",
-      "question": "Which role could release a blocked batch on April 20, 2026? Use the SOP version effective on that date.",
-      "value": "Warehouse manager",
+      "question": "Which document must the account owner verify before approving a credit for order CR-1055, according to the meeting minutes?",
+      "value": "VN-050",
       "sources": [
-        "SOP-QM-07-v21"
+        "MIN-CR-1055"
       ],
       "order": "CR-1055",
-      "answer_kind": "text",
-      "accepted_values": [
-        "warehouse manager role",
-        "the warehouse manager"
-      ]
+      "answer_kind": "id",
+      "accepted_values": []
     },
     {
       "id": "MX-13",
@@ -1117,17 +1114,14 @@
     {
       "id": "WI-14",
       "track": "retrieve",
-      "question": "Which role could release a blocked batch on May 20, 2026? Use the SOP version effective on that date.",
-      "value": "Quality manager",
+      "question": "Which arrival date did CRONUS Dispatch confirm by email for the remaining units on order CR-1056? Use the date confirmed in the reply.",
+      "value": "2026-06-09",
       "sources": [
-        "SOP-QM-07-v22"
+        "EM-CR-1056-R1"
       ],
       "order": "CR-1056",
-      "answer_kind": "text",
-      "accepted_values": [
-        "quality manager role",
-        "the quality manager"
-      ]
+      "answer_kind": "date",
+      "accepted_values": []
     },
     {
       "id": "MX-14",
@@ -1182,25 +1176,25 @@
     {
       "id": "IN-15",
       "track": "ingest",
-      "question": "Update the wiki page for order CR-1057. Which batch was blocked according to the correction ticket?",
-      "value": "C-363",
+      "question": "Update the wiki page for order CR-1057. Which arrival date should receiving use after the dispatch email reply?",
+      "value": "2026-06-10",
       "sources": [
-        "INC-129"
+        "EM-CR-1057-R1"
       ],
       "order": "CR-1057",
-      "answer_kind": "id",
+      "answer_kind": "date",
       "accepted_values": []
     },
     {
       "id": "WI-15",
       "track": "retrieve",
-      "question": "Which document must the account owner verify before approving a credit for order CR-1057, according to the meeting minutes?",
-      "value": "VN-052",
+      "question": "What credit percentage applies to the delayed portion of order CR-1057 under the contract addendum?",
+      "value": "4",
       "sources": [
-        "MIN-CR-1057"
+        "VN-052"
       ],
       "order": "CR-1057",
-      "answer_kind": "id",
+      "answer_kind": "percent",
       "accepted_values": []
     },
     {
@@ -1268,14 +1262,17 @@
     {
       "id": "WI-16",
       "track": "retrieve",
-      "question": "What credit percentage applies to the delayed portion of order CR-1058 under the contract addendum?",
-      "value": "3",
+      "question": "Which role could release a blocked batch on April 20, 2026? Use the SOP version effective on that date.",
+      "value": "Warehouse manager",
       "sources": [
-        "VN-053"
+        "SOP-QM-07-v21"
       ],
       "order": "CR-1058",
-      "answer_kind": "percent",
-      "accepted_values": []
+      "answer_kind": "text",
+      "accepted_values": [
+        "warehouse manager role",
+        "the warehouse manager"
+      ]
     },
     {
       "id": "MX-16",
@@ -1332,28 +1329,28 @@
     {
       "id": "IN-17",
       "track": "ingest",
-      "question": "Update the wiki page for order CR-1059. Which batch was blocked according to the correction ticket?",
-      "value": "C-369",
+      "question": "Update the wiki page for order CR-1059. Which arrival date should receiving use after the dispatch email reply?",
+      "value": "2026-06-12",
       "sources": [
-        "INC-131"
+        "EM-CR-1059-R1"
       ],
       "order": "CR-1059",
-      "answer_kind": "id",
+      "answer_kind": "date",
       "accepted_values": []
     },
     {
       "id": "WI-17",
       "track": "retrieve",
-      "question": "Which role could release a blocked batch on April 20, 2026? Use the SOP version effective on that date.",
-      "value": "Warehouse manager",
+      "question": "Which role could release a blocked batch on May 20, 2026? Use the SOP version effective on that date.",
+      "value": "Quality manager",
       "sources": [
-        "SOP-QM-07-v21"
+        "SOP-QM-07-v22"
       ],
       "order": "CR-1059",
       "answer_kind": "text",
       "accepted_values": [
-        "warehouse manager role",
-        "the warehouse manager"
+        "quality manager role",
+        "the quality manager"
       ]
     },
     {
@@ -1421,17 +1418,14 @@
     {
       "id": "WI-18",
       "track": "retrieve",
-      "question": "Which role could release a blocked batch on May 20, 2026? Use the SOP version effective on that date.",
-      "value": "Quality manager",
+      "question": "Which document must the account owner verify before approving a credit for order CR-1060, according to the meeting minutes?",
+      "value": "VN-055",
       "sources": [
-        "SOP-QM-07-v22"
+        "MIN-CR-1060"
       ],
       "order": "CR-1060",
-      "answer_kind": "text",
-      "accepted_values": [
-        "quality manager role",
-        "the quality manager"
-      ]
+      "answer_kind": "id",
+      "accepted_values": []
     },
     {
       "id": "MX-18",
@@ -1486,25 +1480,25 @@
     {
       "id": "IN-19",
       "track": "ingest",
-      "question": "Update the wiki page for order CR-1061. Which batch was blocked according to the correction ticket?",
-      "value": "C-375",
+      "question": "Update the wiki page for order CR-1061. Which arrival date should receiving use after the dispatch email reply?",
+      "value": "2026-06-14",
       "sources": [
-        "INC-133"
+        "EM-CR-1061-R1"
       ],
       "order": "CR-1061",
-      "answer_kind": "id",
+      "answer_kind": "date",
       "accepted_values": []
     },
     {
       "id": "WI-19",
       "track": "retrieve",
-      "question": "Which document must the account owner verify before approving a credit for order CR-1061, according to the meeting minutes?",
-      "value": "VN-056",
+      "question": "Which arrival date did CRONUS Dispatch confirm by email for the remaining units on order CR-1061? Use the date confirmed in the reply.",
+      "value": "2026-06-14",
       "sources": [
-        "MIN-CR-1061"
+        "EM-CR-1061-R1"
       ],
       "order": "CR-1061",
-      "answer_kind": "id",
+      "answer_kind": "date",
       "accepted_values": []
     },
     {

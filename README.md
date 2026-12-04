@@ -37,6 +37,8 @@ RealBench records build time, candidate calls, schema validation errors, glossar
 
 Wiki-Ingest asks the candidate to update a page from a later document release and retains its generated Markdown and source IDs. Wiki-Retrieve uses a fixed English corpus, a fixed wiki snapshot and a deterministic search tool. Ingest and Retrieve therefore give independent scores. The wiki is implemented inside RealBench as the workflow under test; the benchmark does not require third-party wiki software.
 
+The corpus includes 50 synthetic English email threads alongside SOPs, incident tickets and other records. The email cases use a customer request with a provisional arrival date and a dispatch reply that confirms a different date. Browse the originals and headers under **Test data → Wiki documents**.
+
 ## Data and design
 
 - [Warehouse schema and rows](data/warehouse.json), [ERP fixtures](data/business-central.json), [source documents](data/documents.json), [fixed wiki pages](data/wiki-pages.json), [questions and reference answers](data/cases-and-reference-answers.json).

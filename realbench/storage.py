@@ -9,7 +9,7 @@ import sqlite3
 import psycopg
 from psycopg import sql
 
-from .corpus import ROWS, SCHEMA, TABLES, VERSION
+from .corpus import ROWS, SCHEMA, TABLES, WAREHOUSE_VERSION
 
 ROOT = Path(os.getenv("REALBENCH_STORAGE", "/data"))
 SECRET_NAMES = ("OPENAI_API_KEY", "ANTHROPIC_API_KEY", "OPENROUTER_API_KEY", "LOCAL_API_KEY", "BC_MCP_TOKEN", "AO_MCP_TOKEN")
@@ -65,7 +65,7 @@ def initialize():
         connection.execute("CREATE TABLE IF NOT EXISTS bench_version(version text PRIMARY KEY)")
         seeded = connection.execute("SELECT version FROM bench_version").fetchone()
         if seeded:
-            if seeded[0] != VERSION:
+            if seeded[0] != WAREHOUSE_VERSION:
                 raise RuntimeError("The warehouse volume holds a different dataset version")
             return
         connection.execute(SCHEMA)
@@ -78,7 +78,7 @@ def initialize():
             with connection.cursor() as cursor:
                 cursor.executemany(statement, ROWS[table])
             connection.execute(sql.SQL("GRANT SELECT ON {} TO bench_reader").format(sql.Identifier(table)))
-        connection.execute("INSERT INTO bench_version VALUES (%s)", (VERSION,))
+        connection.execute("INSERT INTO bench_version VALUES (%s)", (WAREHOUSE_VERSION,))
 
 def query_warehouse(statement):
     with psycopg.connect(os.environ["POSTGRES_READ_URL"]) as connection:

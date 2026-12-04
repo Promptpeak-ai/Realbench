@@ -4,7 +4,7 @@ import json
 import unittest
 from unittest.mock import patch
 
-from realbench.corpus import CASES, DOCS
+from realbench.corpus import CASES, DOCS, WIKI
 from realbench.runner import execute, find_documents
 
 class RunnerTests(unittest.TestCase):
@@ -50,3 +50,22 @@ class RunnerTests(unittest.TestCase):
         self.assertIn("VN-037", [doc["id"] for doc in matches])
         self.assertEqual(sum(doc["order"] == "CR-1042" for doc in matches), 8)
         self.assertGreater(len({doc["type"] for doc in DOCS}), 8)
+
+    def test_email_cases_use_confirmed_replies(self):
+        emails = {doc["id"]: doc for doc in DOCS if doc["type"] == "Email"}
+        self.assertEqual(len(emails), 100)
+        tracks = set()
+        for case in CASES:
+            if case.sources[0] not in emails:
+                continue
+            tracks.add(case.track)
+            reply = emails[case.sources[0]]
+            original = emails[reply["in_reply_to"]]
+            self.assertEqual((original["release"], reply["release"]), (1, 2))
+            self.assertEqual(original["thread_id"], reply["thread_id"])
+            self.assertNotIn(case.value, original["body"])
+            self.assertIn(case.value, reply["body"])
+            if case.track == "retrieve":
+                self.assertIn(reply["id"], WIKI[case.order]["sources"])
+                self.assertIn(reply["id"], [doc["id"] for doc in find_documents(case.question)])
+        self.assertEqual(tracks, {"ingest", "retrieve"})

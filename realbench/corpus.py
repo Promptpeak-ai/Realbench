@@ -5,7 +5,8 @@ from datetime import date, timedelta
 from decimal import Decimal
 import random
 
-VERSION = "cronus-v1"
+VERSION = "cronus-v2"
+WAREHOUSE_VERSION = "cronus-v1"
 TRACKS = ("bc", "sql", "ontology", "ingest", "retrieve", "combined")
 LABELS = {
     "bc": "Business Central / MCP", "sql": "Direct SQL", "ontology": "NVIDIA Auto Ontology",
@@ -100,10 +101,30 @@ def build_corpus():
         metadata[order] = dict(shipment=shipment_ids[1], quantity=qty, invoice=late_invoice, credit=f"{qty * price * percent / 100:.2f}", percent=percent)
         if index >= 50:
             continue
+        email, reply = f"EM-{order}", f"EM-{order}-R1"
+        proposed_arrival = (start + timedelta(days=6)).isoformat()
+        confirmed_arrival = (start + timedelta(days=9)).isoformat()
+        customer_email = "orders@northstar-trading.example" if index == 0 else f"orders@customer-{index % 37 + 1:02}.example"
+        dispatch = "dispatch@cronus.example"
+        account_team = "customer-service@cronus.example"
+        subject = f"{order} · Arrival date for the remaining {qty} units"
+        docs.extend([
+            dict(id=email, type="Email", title=subject, order=order, version="1", release=1,
+                 effective=start.isoformat(), sent_at=f"{start.isoformat()}T10:15:00Z",
+                 sender=customer_email, recipients=[account_team], cc=[dispatch], thread_id=email,
+                 body=f"Hi CRONUS team,\n\nWe are still missing {qty} units on {order}. Our receiving team pencilled in "
+                      f"{proposed_arrival} as a provisional arrival date. Could you confirm before we book the dock?\n\nThanks,\nReceiving team"),
+            dict(id=reply, type="Email", title=f"Re: {subject}", order=order, version="1", release=2,
+                 effective=(start + timedelta(days=3)).isoformat(),
+                 sent_at=f"{(start + timedelta(days=3)).isoformat()}T14:40:00Z",
+                 sender=dispatch, recipients=[customer_email], cc=[account_team], thread_id=email, in_reply_to=email,
+                 body=f"Hi,\n\nDispatch has confirmed {confirmed_arrival} as the arrival date for the remaining "
+                      f"{qty} units on {order}, shipment {shipment_ids[1]}. Please use this date for your dock booking "
+                      f"in place of {proposed_arrival}.\n\nThanks,\nCRONUS Dispatch"),
+        ])
         additions = [
             (contract, "Contract addendum", "Late delivery credit", f"Section 2 · Credit: {percent}% of the affected net amount.", 1),
             (f"QM-{order}", "Inspection report", f"Dimensional inspection {lot_ids[0]}", f"Measurement: 12.13 mm. Upper limit: 12.05 mm. Batch {lot_ids[0]} blocked.", 1),
-            (f"EM-{order}", "Email", "Missing partial quantity", f"We are still missing {qty} units for {order}. Please confirm the delivery date.", 1),
             (f"LS-{order}", "Packing slip", "Remaining delivery", f"Shipment {shipment_ids[1]}, {qty} units from batch {lot_ids[2]}.", 1),
             (f"CHK-{order}", "Checklist", "Late shipment checklist", "Confirm the warehouse hold, verify the release approval, and inform the account owner.", 1),
             (f"LOG-{order}", "Shift handover", "Open warehouse actions", f"Review blocked batch {lot_ids[0]} at the morning shift handover.", 1),
@@ -113,8 +134,9 @@ def build_corpus():
         for doc_id, kind, title, body, release in additions:
             docs.append(dict(id=doc_id, type=kind, title=title, order=order, body=body, release=release,
                              version="1", effective=start.isoformat()))
-        wiki[order] = dict(summary=f"Order {order} qualifies for a {percent}% late delivery credit. Remaining quantity: {qty} units.",
-                           sources=[contract, ticket])
+        wiki[order] = dict(summary=f"Order {order} qualifies for a {percent}% late delivery credit. Remaining quantity: {qty} units. "
+                                   f"Arrival confirmed by dispatch: {confirmed_arrival}.",
+                           sources=[contract, ticket, reply])
         if index >= 20:
             continue
         sql_question, sql_value, sql_sources, sql_kind = [
@@ -133,14 +155,22 @@ def build_corpus():
              "Quality manager", (archive[1],), "text", ("quality manager role", "the quality manager")),
             (f"Which document must the account owner verify before approving a credit for order {order}, according to the meeting minutes?",
              contract, (f"MIN-{order}",), "id", ()),
-        ][index % 4]
+            (f"Which arrival date did CRONUS Dispatch confirm by email for the remaining units on order {order}? "
+             "Use the date confirmed in the reply.", confirmed_arrival, (reply,), "date", ()),
+        ][index % 5]
+        ingest_question, ingest_value, ingest_source, ingest_kind = (
+            (f"Update the wiki page for order {order}. Which arrival date should receiving use after the dispatch email reply?",
+             confirmed_arrival, (reply,), "date")
+            if index % 2 else
+            (f"Update the wiki page for order {order}. Which batch was blocked according to the correction ticket?",
+             lot_ids[0], (ticket,), "id")
+        )
         cases.extend([
             Case(f"BC-{index:02}", "bc", f"What is the net amount in EUR on invoice {late_invoice} for order {order}?",
                  f"{qty * price:.2f}", (late_invoice,), order, "eur"),
             Case(f"SQL-{index:02}", "sql", sql_question, sql_value, sql_sources, order, sql_kind),
             Case(f"AO-{index:02}", "ontology", sql_question, sql_value, sql_sources, order, sql_kind),
-            Case(f"IN-{index:02}", "ingest", f"Update the wiki page for order {order}. Which batch was blocked according to the correction ticket?",
-                 lot_ids[0], (ticket,), order, "id"),
+            Case(f"IN-{index:02}", "ingest", ingest_question, ingest_value, ingest_source, order, ingest_kind),
             Case(f"WI-{index:02}", "retrieve", wiki_question, wiki_value, wiki_sources, order, wiki_kind, wiki_aliases),
             Case(f"MX-{index:02}", "combined", f"What is the credit in EUR for the delayed remainder of order {order}? Use the ERP, warehouse, and contract records.",
                  metadata[order]["credit"], (late_invoice, shipment_ids[1], contract), order, "eur"),

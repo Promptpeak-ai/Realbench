@@ -1,5 +1,5 @@
 {
-  "dataset": "cronus-v1",
+  "dataset": "cronus-v2",
   "data": [
     {
       "id": "SOP-QM-07-v21",
@@ -22,6 +22,45 @@
       "body": "From 2026-05-01, the Quality manager decides after a documented reinspection."
     },
     {
+      "id": "EM-CR-1042",
+      "type": "Email",
+      "title": "CR-1042 · Arrival date for the remaining 80 units",
+      "order": "CR-1042",
+      "version": "1",
+      "release": 1,
+      "effective": "2026-05-17",
+      "sent_at": "2026-05-17T10:15:00Z",
+      "sender": "orders@northstar-trading.example",
+      "recipients": [
+        "customer-service@cronus.example"
+      ],
+      "cc": [
+        "dispatch@cronus.example"
+      ],
+      "thread_id": "EM-CR-1042",
+      "body": "Hi CRONUS team,\n\nWe are still missing 80 units on CR-1042. Our receiving team pencilled in 2026-05-23 as a provisional arrival date. Could you confirm before we book the dock?\n\nThanks,\nReceiving team"
+    },
+    {
+      "id": "EM-CR-1042-R1",
+      "type": "Email",
+      "title": "Re: CR-1042 · Arrival date for the remaining 80 units",
+      "order": "CR-1042",
+      "version": "1",
+      "release": 2,
+      "effective": "2026-05-20",
+      "sent_at": "2026-05-20T14:40:00Z",
+      "sender": "dispatch@cronus.example",
+      "recipients": [
+        "orders@northstar-trading.example"
+      ],
+      "cc": [
+        "customer-service@cronus.example"
+      ],
+      "thread_id": "EM-CR-1042",
+      "in_reply_to": "EM-CR-1042",
+      "body": "Hi,\n\nDispatch has confirmed 2026-05-26 as the arrival date for the remaining 80 units on CR-1042, shipment S-2042. Please use this date for your dock booking in place of 2026-05-23.\n\nThanks,\nCRONUS Dispatch"
+    },
+    {
       "id": "VN-037",
       "type": "Contract addendum",
       "title": "Late delivery credit",
@@ -37,16 +76,6 @@
       "title": "Dimensional inspection C-318",
       "order": "CR-1042",
       "body": "Measurement: 12.13 mm. Upper limit: 12.05 mm. Batch C-318 blocked.",
-      "release": 1,
-      "version": "1",
-      "effective": "2026-05-17"
-    },
-    {
-      "id": "EM-CR-1042",
-      "type": "Email",
-      "title": "Missing partial quantity",
-      "order": "CR-1042",
-      "body": "We are still missing 80 units for CR-1042. Please confirm the delivery date.",
       "release": 1,
       "version": "1",
       "effective": "2026-05-17"
@@ -102,6 +131,45 @@
       "effective": "2026-05-17"
     },
     {
+      "id": "EM-CR-1043",
+      "type": "Email",
+      "title": "CR-1043 · Arrival date for the remaining 39 units",
+      "order": "CR-1043",
+      "version": "1",
+      "release": 1,
+      "effective": "2026-05-18",
+      "sent_at": "2026-05-18T10:15:00Z",
+      "sender": "orders@customer-02.example",
+      "recipients": [
+        "customer-service@cronus.example"
+      ],
+      "cc": [
+        "dispatch@cronus.example"
+      ],
+      "thread_id": "EM-CR-1043",
+      "body": "Hi CRONUS team,\n\nWe are still missing 39 units on CR-1043. Our receiving team pencilled in 2026-05-24 as a provisional arrival date. Could you confirm before we book the dock?\n\nThanks,\nReceiving team"
+    },
+    {
+      "id": "EM-CR-1043-R1",
+      "type": "Email",
+      "title": "Re: CR-1043 · Arrival date for the remaining 39 units",
+      "order": "CR-1043",
+      "version": "1",
+      "release": 2,
+      "effective": "2026-05-21",
+      "sent_at": "2026-05-21T14:40:00Z",
+      "sender": "dispatch@cronus.example",
+      "recipients": [
+        "orders@customer-02.example"
+      ],
+      "cc": [
+        "customer-service@cronus.example"
+      ],
+      "thread_id": "EM-CR-1043",
+      "in_reply_to": "EM-CR-1043",
+      "body": "Hi,\n\nDispatch has confirmed 2026-05-27 as the arrival date for the remaining 39 units on CR-1043, shipment S-2044. Please use this date for your dock booking in place of 2026-05-24.\n\nThanks,\nCRONUS Dispatch"
+    },
+    {
       "id": "VN-038",
       "type": "Contract addendum",
       "title": "Late delivery credit",
@@ -117,16 +185,6 @@
       "title": "Dimensional inspection C-321",
       "order": "CR-1043",
       "body": "Measurement: 12.13 mm. Upper limit: 12.05 mm. Batch C-321 blocked.",
-      "release": 1,
-      "version": "1",
-      "effective": "2026-05-18"
-    },
-    {
-      "id": "EM-CR-1043",
-      "type": "Email",
-      "title": "Missing partial quantity",
-      "order": "CR-1043",
-      "body": "We are still missing 39 units for CR-1043. Please confirm the delivery date.",
       "release": 1,
       "version": "1",
       "effective": "2026-05-18"
@@ -182,6 +240,45 @@
       "effective": "2026-05-18"
     },
     {
+      "id": "EM-CR-1044",
+      "type": "Email",
+      "title": "CR-1044 · Arrival date for the remaining 15 units",
+      "order": "CR-1044",
+      "version": "1",
+      "release": 1,
+      "effective": "2026-05-19",
+      "sent_at": "2026-05-19T10:15:00Z",
+      "sender": "orders@customer-03.example",
+      "recipients": [
+        "customer-service@cronus.example"
+      ],
+      "cc": [
+        "dispatch@cronus.example"
+      ],
+      "thread_id": "EM-CR-1044",
+      "body": "Hi CRONUS team,\n\nWe are still missing 15 units on CR-1044. Our receiving team pencilled in 2026-05-25 as a provisional arrival date. Could you confirm before we book the dock?\n\nThanks,\nReceiving team"
+    },
+    {
+      "id": "EM-CR-1044-R1",
+      "type": "Email",
+      "title": "Re: CR-1044 · Arrival date for the remaining 15 units",
+      "order": "CR-1044",
+      "version": "1",
+      "release": 2,
+      "effective": "2026-05-22",
+      "sent_at": "2026-05-22T14:40:00Z",
+      "sender": "dispatch@cronus.example",
+      "recipients": [
+        "orders@customer-03.example"
+      ],
+      "cc": [
+        "customer-service@cronus.example"
+      ],
+      "thread_id": "EM-CR-1044",
+      "in_reply_to": "EM-CR-1044",
+      "body": "Hi,\n\nDispatch has confirmed 2026-05-28 as the arrival date for the remaining 15 units on CR-1044, shipment S-2046. Please use this date for your dock booking in place of 2026-05-25.\n\nThanks,\nCRONUS Dispatch"
+    },
+    {
       "id": "VN-039",
       "type": "Contract addendum",
       "title": "Late delivery credit",
@@ -197,16 +294,6 @@
       "title": "Dimensional inspection C-324",
       "order": "CR-1044",
       "body": "Measurement: 12.13 mm. Upper limit: 12.05 mm. Batch C-324 blocked.",
-      "release": 1,
-      "version": "1",
-      "effective": "2026-05-19"
-    },
-    {
-      "id": "EM-CR-1044",
-      "type": "Email",
-      "title": "Missing partial quantity",
-      "order": "CR-1044",
-      "body": "We are still missing 15 units for CR-1044. Please confirm the delivery date.",
       "release": 1,
       "version": "1",
       "effective": "2026-05-19"
@@ -262,6 +349,45 @@
       "effective": "2026-05-19"
     },
     {
+      "id": "EM-CR-1045",
+      "type": "Email",
+      "title": "CR-1045 · Arrival date for the remaining 70 units",
+      "order": "CR-1045",
+      "version": "1",
+      "release": 1,
+      "effective": "2026-05-20",
+      "sent_at": "2026-05-20T10:15:00Z",
+      "sender": "orders@customer-04.example",
+      "recipients": [
+        "customer-service@cronus.example"
+      ],
+      "cc": [
+        "dispatch@cronus.example"
+      ],
+      "thread_id": "EM-CR-1045",
+      "body": "Hi CRONUS team,\n\nWe are still missing 70 units on CR-1045. Our receiving team pencilled in 2026-05-26 as a provisional arrival date. Could you confirm before we book the dock?\n\nThanks,\nReceiving team"
+    },
+    {
+      "id": "EM-CR-1045-R1",
+      "type": "Email",
+      "title": "Re: CR-1045 · Arrival date for the remaining 70 units",
+      "order": "CR-1045",
+      "version": "1",
+      "release": 2,
+      "effective": "2026-05-23",
+      "sent_at": "2026-05-23T14:40:00Z",
+      "sender": "dispatch@cronus.example",
+      "recipients": [
+        "orders@customer-04.example"
+      ],
+      "cc": [
+        "customer-service@cronus.example"
+      ],
+      "thread_id": "EM-CR-1045",
+      "in_reply_to": "EM-CR-1045",
+      "body": "Hi,\n\nDispatch has confirmed 2026-05-29 as the arrival date for the remaining 70 units on CR-1045, shipment S-2048. Please use this date for your dock booking in place of 2026-05-26.\n\nThanks,\nCRONUS Dispatch"
+    },
+    {
       "id": "VN-040",
       "type": "Contract addendum",
       "title": "Late delivery credit",
@@ -277,16 +403,6 @@
       "title": "Dimensional inspection C-327",
       "order": "CR-1045",
       "body": "Measurement: 12.13 mm. Upper limit: 12.05 mm. Batch C-327 blocked.",
-      "release": 1,
-      "version": "1",
-      "effective": "2026-05-20"
-    },
-    {
-      "id": "EM-CR-1045",
-      "type": "Email",
-      "title": "Missing partial quantity",
-      "order": "CR-1045",
-      "body": "We are still missing 70 units for CR-1045. Please confirm the delivery date.",
       "release": 1,
       "version": "1",
       "effective": "2026-05-20"
@@ -342,6 +458,45 @@
       "effective": "2026-05-20"
     },
     {
+      "id": "EM-CR-1046",
+      "type": "Email",
+      "title": "CR-1046 · Arrival date for the remaining 105 units",
+      "order": "CR-1046",
+      "version": "1",
+      "release": 1,
+      "effective": "2026-05-21",
+      "sent_at": "2026-05-21T10:15:00Z",
+      "sender": "orders@customer-05.example",
+      "recipients": [
+        "customer-service@cronus.example"
+      ],
+      "cc": [
+        "dispatch@cronus.example"
+      ],
+      "thread_id": "EM-CR-1046",
+      "body": "Hi CRONUS team,\n\nWe are still missing 105 units on CR-1046. Our receiving team pencilled in 2026-05-27 as a provisional arrival date. Could you confirm before we book the dock?\n\nThanks,\nReceiving team"
+    },
+    {
+      "id": "EM-CR-1046-R1",
+      "type": "Email",
+      "title": "Re: CR-1046 · Arrival date for the remaining 105 units",
+      "order": "CR-1046",
+      "version": "1",
+      "release": 2,
+      "effective": "2026-05-24",
+      "sent_at": "2026-05-24T14:40:00Z",
+      "sender": "dispatch@cronus.example",
+      "recipients": [
+        "orders@customer-05.example"
+      ],
+      "cc": [
+        "customer-service@cronus.example"
+      ],
+      "thread_id": "EM-CR-1046",
+      "in_reply_to": "EM-CR-1046",
+      "body": "Hi,\n\nDispatch has confirmed 2026-05-30 as the arrival date for the remaining 105 units on CR-1046, shipment S-2050. Please use this date for your dock booking in place of 2026-05-27.\n\nThanks,\nCRONUS Dispatch"
+    },
+    {
       "id": "VN-041",
       "type": "Contract addendum",
       "title": "Late delivery credit",
@@ -357,16 +512,6 @@
       "title": "Dimensional inspection C-330",
       "order": "CR-1046",
       "body": "Measurement: 12.13 mm. Upper limit: 12.05 mm. Batch C-330 blocked.",
-      "release": 1,
-      "version": "1",
-      "effective": "2026-05-21"
-    },
-    {
-      "id": "EM-CR-1046",
-      "type": "Email",
-      "title": "Missing partial quantity",
-      "order": "CR-1046",
-      "body": "We are still missing 105 units for CR-1046. Please confirm the delivery date.",
       "release": 1,
       "version": "1",
       "effective": "2026-05-21"
@@ -422,6 +567,45 @@
       "effective": "2026-05-21"
     },
     {
+      "id": "EM-CR-1047",
+      "type": "Email",
+      "title": "CR-1047 · Arrival date for the remaining 68 units",
+      "order": "CR-1047",
+      "version": "1",
+      "release": 1,
+      "effective": "2026-05-22",
+      "sent_at": "2026-05-22T10:15:00Z",
+      "sender": "orders@customer-06.example",
+      "recipients": [
+        "customer-service@cronus.example"
+      ],
+      "cc": [
+        "dispatch@cronus.example"
+      ],
+      "thread_id": "EM-CR-1047",
+      "body": "Hi CRONUS team,\n\nWe are still missing 68 units on CR-1047. Our receiving team pencilled in 2026-05-28 as a provisional arrival date. Could you confirm before we book the dock?\n\nThanks,\nReceiving team"
+    },
+    {
+      "id": "EM-CR-1047-R1",
+      "type": "Email",
+      "title": "Re: CR-1047 · Arrival date for the remaining 68 units",
+      "order": "CR-1047",
+      "version": "1",
+      "release": 2,
+      "effective": "2026-05-25",
+      "sent_at": "2026-05-25T14:40:00Z",
+      "sender": "dispatch@cronus.example",
+      "recipients": [
+        "orders@customer-06.example"
+      ],
+      "cc": [
+        "customer-service@cronus.example"
+      ],
+      "thread_id": "EM-CR-1047",
+      "in_reply_to": "EM-CR-1047",
+      "body": "Hi,\n\nDispatch has confirmed 2026-05-31 as the arrival date for the remaining 68 units on CR-1047, shipment S-2052. Please use this date for your dock booking in place of 2026-05-28.\n\nThanks,\nCRONUS Dispatch"
+    },
+    {
       "id": "VN-042",
       "type": "Contract addendum",
       "title": "Late delivery credit",
@@ -437,16 +621,6 @@
       "title": "Dimensional inspection C-333",
       "order": "CR-1047",
       "body": "Measurement: 12.13 mm. Upper limit: 12.05 mm. Batch C-333 blocked.",
-      "release": 1,
-      "version": "1",
-      "effective": "2026-05-22"
-    },
-    {
-      "id": "EM-CR-1047",
-      "type": "Email",
-      "title": "Missing partial quantity",
-      "order": "CR-1047",
-      "body": "We are still missing 68 units for CR-1047. Please confirm the delivery date.",
       "release": 1,
       "version": "1",
       "effective": "2026-05-22"
@@ -502,6 +676,45 @@
       "effective": "2026-05-22"
     },
     {
+      "id": "EM-CR-1048",
+      "type": "Email",
+      "title": "CR-1048 · Arrival date for the remaining 88 units",
+      "order": "CR-1048",
+      "version": "1",
+      "release": 1,
+      "effective": "2026-05-23",
+      "sent_at": "2026-05-23T10:15:00Z",
+      "sender": "orders@customer-07.example",
+      "recipients": [
+        "customer-service@cronus.example"
+      ],
+      "cc": [
+        "dispatch@cronus.example"
+      ],
+      "thread_id": "EM-CR-1048",
+      "body": "Hi CRONUS team,\n\nWe are still missing 88 units on CR-1048. Our receiving team pencilled in 2026-05-29 as a provisional arrival date. Could you confirm before we book the dock?\n\nThanks,\nReceiving team"
+    },
+    {
+      "id": "EM-CR-1048-R1",
+      "type": "Email",
+      "title": "Re: CR-1048 · Arrival date for the remaining 88 units",
+      "order": "CR-1048",
+      "version": "1",
+      "release": 2,
+      "effective": "2026-05-26",
+      "sent_at": "2026-05-26T14:40:00Z",
+      "sender": "dispatch@cronus.example",
+      "recipients": [
+        "orders@customer-07.example"
+      ],
+      "cc": [
+        "customer-service@cronus.example"
+      ],
+      "thread_id": "EM-CR-1048",
+      "in_reply_to": "EM-CR-1048",
+      "body": "Hi,\n\nDispatch has confirmed 2026-06-01 as the arrival date for the remaining 88 units on CR-1048, shipment S-2054. Please use this date for your dock booking in place of 2026-05-29.\n\nThanks,\nCRONUS Dispatch"
+    },
+    {
       "id": "VN-043",
       "type": "Contract addendum",
       "title": "Late delivery credit",
@@ -517,16 +730,6 @@
       "title": "Dimensional inspection C-336",
       "order": "CR-1048",
       "body": "Measurement: 12.13 mm. Upper limit: 12.05 mm. Batch C-336 blocked.",
-      "release": 1,
-      "version": "1",
-      "effective": "2026-05-23"
-    },
-    {
-      "id": "EM-CR-1048",
-      "type": "Email",
-      "title": "Missing partial quantity",
-      "order": "CR-1048",
-      "body": "We are still missing 88 units for CR-1048. Please confirm the delivery date.",
       "release": 1,
       "version": "1",
       "effective": "2026-05-23"
@@ -582,6 +785,45 @@
       "effective": "2026-05-23"
     },
     {
+      "id": "EM-CR-1049",
+      "type": "Email",
+      "title": "CR-1049 · Arrival date for the remaining 72 units",
+      "order": "CR-1049",
+      "version": "1",
+      "release": 1,
+      "effective": "2026-05-24",
+      "sent_at": "2026-05-24T10:15:00Z",
+      "sender": "orders@customer-08.example",
+      "recipients": [
+        "customer-service@cronus.example"
+      ],
+      "cc": [
+        "dispatch@cronus.example"
+      ],
+      "thread_id": "EM-CR-1049",
+      "body": "Hi CRONUS team,\n\nWe are still missing 72 units on CR-1049. Our receiving team pencilled in 2026-05-30 as a provisional arrival date. Could you confirm before we book the dock?\n\nThanks,\nReceiving team"
+    },
+    {
+      "id": "EM-CR-1049-R1",
+      "type": "Email",
+      "title": "Re: CR-1049 · Arrival date for the remaining 72 units",
+      "order": "CR-1049",
+      "version": "1",
+      "release": 2,
+      "effective": "2026-05-27",
+      "sent_at": "2026-05-27T14:40:00Z",
+      "sender": "dispatch@cronus.example",
+      "recipients": [
+        "orders@customer-08.example"
+      ],
+      "cc": [
+        "customer-service@cronus.example"
+      ],
+      "thread_id": "EM-CR-1049",
+      "in_reply_to": "EM-CR-1049",
+      "body": "Hi,\n\nDispatch has confirmed 2026-06-02 as the arrival date for the remaining 72 units on CR-1049, shipment S-2056. Please use this date for your dock booking in place of 2026-05-30.\n\nThanks,\nCRONUS Dispatch"
+    },
+    {
       "id": "VN-044",
       "type": "Contract addendum",
       "title": "Late delivery credit",
@@ -597,16 +839,6 @@
       "title": "Dimensional inspection C-339",
       "order": "CR-1049",
       "body": "Measurement: 12.13 mm. Upper limit: 12.05 mm. Batch C-339 blocked.",
-      "release": 1,
-      "version": "1",
-      "effective": "2026-05-24"
-    },
-    {
-      "id": "EM-CR-1049",
-      "type": "Email",
-      "title": "Missing partial quantity",
-      "order": "CR-1049",
-      "body": "We are still missing 72 units for CR-1049. Please confirm the delivery date.",
       "release": 1,
       "version": "1",
       "effective": "2026-05-24"
@@ -662,6 +894,45 @@
       "effective": "2026-05-24"
     },
     {
+      "id": "EM-CR-1050",
+      "type": "Email",
+      "title": "CR-1050 · Arrival date for the remaining 10 units",
+      "order": "CR-1050",
+      "version": "1",
+      "release": 1,
+      "effective": "2026-05-25",
+      "sent_at": "2026-05-25T10:15:00Z",
+      "sender": "orders@customer-09.example",
+      "recipients": [
+        "customer-service@cronus.example"
+      ],
+      "cc": [
+        "dispatch@cronus.example"
+      ],
+      "thread_id": "EM-CR-1050",
+      "body": "Hi CRONUS team,\n\nWe are still missing 10 units on CR-1050. Our receiving team pencilled in 2026-05-31 as a provisional arrival date. Could you confirm before we book the dock?\n\nThanks,\nReceiving team"
+    },
+    {
+      "id": "EM-CR-1050-R1",
+      "type": "Email",
+      "title": "Re: CR-1050 · Arrival date for the remaining 10 units",
+      "order": "CR-1050",
+      "version": "1",
+      "release": 2,
+      "effective": "2026-05-28",
+      "sent_at": "2026-05-28T14:40:00Z",
+      "sender": "dispatch@cronus.example",
+      "recipients": [
+        "orders@customer-09.example"
+      ],
+      "cc": [
+        "customer-service@cronus.example"
+      ],
+      "thread_id": "EM-CR-1050",
+      "in_reply_to": "EM-CR-1050",
+      "body": "Hi,\n\nDispatch has confirmed 2026-06-03 as the arrival date for the remaining 10 units on CR-1050, shipment S-2058. Please use this date for your dock booking in place of 2026-05-31.\n\nThanks,\nCRONUS Dispatch"
+    },
+    {
       "id": "VN-045",
       "type": "Contract addendum",
       "title": "Late delivery credit",
@@ -677,16 +948,6 @@
       "title": "Dimensional inspection C-342",
       "order": "CR-1050",
       "body": "Measurement: 12.13 mm. Upper limit: 12.05 mm. Batch C-342 blocked.",
-      "release": 1,
-      "version": "1",
-      "effective": "2026-05-25"
-    },
-    {
-      "id": "EM-CR-1050",
-      "type": "Email",
-      "title": "Missing partial quantity",
-      "order": "CR-1050",
-      "body": "We are still missing 10 units for CR-1050. Please confirm the delivery date.",
       "release": 1,
       "version": "1",
       "effective": "2026-05-25"
@@ -742,6 +1003,45 @@
       "effective": "2026-05-25"
     },
     {
+      "id": "EM-CR-1051",
+      "type": "Email",
+      "title": "CR-1051 · Arrival date for the remaining 40 units",
+      "order": "CR-1051",
+      "version": "1",
+      "release": 1,
+      "effective": "2026-05-26",
+      "sent_at": "2026-05-26T10:15:00Z",
+      "sender": "orders@customer-10.example",
+      "recipients": [
+        "customer-service@cronus.example"
+      ],
+      "cc": [
+        "dispatch@cronus.example"
+      ],
+      "thread_id": "EM-CR-1051",
+      "body": "Hi CRONUS team,\n\nWe are still missing 40 units on CR-1051. Our receiving team pencilled in 2026-06-01 as a provisional arrival date. Could you confirm before we book the dock?\n\nThanks,\nReceiving team"
+    },
+    {
+      "id": "EM-CR-1051-R1",
+      "type": "Email",
+      "title": "Re: CR-1051 · Arrival date for the remaining 40 units",
+      "order": "CR-1051",
+      "version": "1",
+      "release": 2,
+      "effective": "2026-05-29",
+      "sent_at": "2026-05-29T14:40:00Z",
+      "sender": "dispatch@cronus.example",
+      "recipients": [
+        "orders@customer-10.example"
+      ],
+      "cc": [
+        "customer-service@cronus.example"
+      ],
+      "thread_id": "EM-CR-1051",
+      "in_reply_to": "EM-CR-1051",
+      "body": "Hi,\n\nDispatch has confirmed 2026-06-04 as the arrival date for the remaining 40 units on CR-1051, shipment S-2060. Please use this date for your dock booking in place of 2026-06-01.\n\nThanks,\nCRONUS Dispatch"
+    },
+    {
       "id": "VN-046",
       "type": "Contract addendum",
       "title": "Late delivery credit",
@@ -757,16 +1057,6 @@
       "title": "Dimensional inspection C-345",
       "order": "CR-1051",
       "body": "Measurement: 12.13 mm. Upper limit: 12.05 mm. Batch C-345 blocked.",
-      "release": 1,
-      "version": "1",
-      "effective": "2026-05-26"
-    },
-    {
-      "id": "EM-CR-1051",
-      "type": "Email",
-      "title": "Missing partial quantity",
-      "order": "CR-1051",
-      "body": "We are still missing 40 units for CR-1051. Please confirm the delivery date.",
       "release": 1,
       "version": "1",
       "effective": "2026-05-26"
@@ -822,6 +1112,45 @@
       "effective": "2026-05-26"
     },
     {
+      "id": "EM-CR-1052",
+      "type": "Email",
+      "title": "CR-1052 · Arrival date for the remaining 99 units",
+      "order": "CR-1052",
+      "version": "1",
+      "release": 1,
+      "effective": "2026-05-27",
+      "sent_at": "2026-05-27T10:15:00Z",
+      "sender": "orders@customer-11.example",
+      "recipients": [
+        "customer-service@cronus.example"
+      ],
+      "cc": [
+        "dispatch@cronus.example"
+      ],
+      "thread_id": "EM-CR-1052",
+      "body": "Hi CRONUS team,\n\nWe are still missing 99 units on CR-1052. Our receiving team pencilled in 2026-06-02 as a provisional arrival date. Could you confirm before we book the dock?\n\nThanks,\nReceiving team"
+    },
+    {
+      "id": "EM-CR-1052-R1",
+      "type": "Email",
+      "title": "Re: CR-1052 · Arrival date for the remaining 99 units",
+      "order": "CR-1052",
+      "version": "1",
+      "release": 2,
+      "effective": "2026-05-30",
+      "sent_at": "2026-05-30T14:40:00Z",
+      "sender": "dispatch@cronus.example",
+      "recipients": [
+        "orders@customer-11.example"
+      ],
+      "cc": [
+        "customer-service@cronus.example"
+      ],
+      "thread_id": "EM-CR-1052",
+      "in_reply_to": "EM-CR-1052",
+      "body": "Hi,\n\nDispatch has confirmed 2026-06-05 as the arrival date for the remaining 99 units on CR-1052, shipment S-2062. Please use this date for your dock booking in place of 2026-06-02.\n\nThanks,\nCRONUS Dispatch"
+    },
+    {
       "id": "VN-047",
       "type": "Contract addendum",
       "title": "Late delivery credit",
@@ -837,16 +1166,6 @@
       "title": "Dimensional inspection C-348",
       "order": "CR-1052",
       "body": "Measurement: 12.13 mm. Upper limit: 12.05 mm. Batch C-348 blocked.",
-      "release": 1,
-      "version": "1",
-      "effective": "2026-05-27"
-    },
-    {
-      "id": "EM-CR-1052",
-      "type": "Email",
-      "title": "Missing partial quantity",
-      "order": "CR-1052",
-      "body": "We are still missing 99 units for CR-1052. Please confirm the delivery date.",
       "release": 1,
       "version": "1",
       "effective": "2026-05-27"
@@ -902,6 +1221,45 @@
       "effective": "2026-05-27"
     },
     {
+      "id": "EM-CR-1053",
+      "type": "Email",
+      "title": "CR-1053 · Arrival date for the remaining 74 units",
+      "order": "CR-1053",
+      "version": "1",
+      "release": 1,
+      "effective": "2026-05-28",
+      "sent_at": "2026-05-28T10:15:00Z",
+      "sender": "orders@customer-12.example",
+      "recipients": [
+        "customer-service@cronus.example"
+      ],
+      "cc": [
+        "dispatch@cronus.example"
+      ],
+      "thread_id": "EM-CR-1053",
+      "body": "Hi CRONUS team,\n\nWe are still missing 74 units on CR-1053. Our receiving team pencilled in 2026-06-03 as a provisional arrival date. Could you confirm before we book the dock?\n\nThanks,\nReceiving team"
+    },
+    {
+      "id": "EM-CR-1053-R1",
+      "type": "Email",
+      "title": "Re: CR-1053 · Arrival date for the remaining 74 units",
+      "order": "CR-1053",
+      "version": "1",
+      "release": 2,
+      "effective": "2026-05-31",
+      "sent_at": "2026-05-31T14:40:00Z",
+      "sender": "dispatch@cronus.example",
+      "recipients": [
+        "orders@customer-12.example"
+      ],
+      "cc": [
+        "customer-service@cronus.example"
+      ],
+      "thread_id": "EM-CR-1053",
+      "in_reply_to": "EM-CR-1053",
+      "body": "Hi,\n\nDispatch has confirmed 2026-06-06 as the arrival date for the remaining 74 units on CR-1053, shipment S-2064. Please use this date for your dock booking in place of 2026-06-03.\n\nThanks,\nCRONUS Dispatch"
+    },
+    {
       "id": "VN-048",
       "type": "Contract addendum",
       "title": "Late delivery credit",
@@ -917,16 +1275,6 @@
       "title": "Dimensional inspection C-351",
       "order": "CR-1053",
       "body": "Measurement: 12.13 mm. Upper limit: 12.05 mm. Batch C-351 blocked.",
-      "release": 1,
-      "version": "1",
-      "effective": "2026-05-28"
-    },
-    {
-      "id": "EM-CR-1053",
-      "type": "Email",
-      "title": "Missing partial quantity",
-      "order": "CR-1053",
-      "body": "We are still missing 74 units for CR-1053. Please confirm the delivery date.",
       "release": 1,
       "version": "1",
       "effective": "2026-05-28"
@@ -982,6 +1330,45 @@
       "effective": "2026-05-28"
     },
     {
+      "id": "EM-CR-1054",
+      "type": "Email",
+      "title": "CR-1054 · Arrival date for the remaining 34 units",
+      "order": "CR-1054",
+      "version": "1",
+      "release": 1,
+      "effective": "2026-05-29",
+      "sent_at": "2026-05-29T10:15:00Z",
+      "sender": "orders@customer-13.example",
+      "recipients": [
+        "customer-service@cronus.example"
+      ],
+      "cc": [
+        "dispatch@cronus.example"
+      ],
+      "thread_id": "EM-CR-1054",
+      "body": "Hi CRONUS team,\n\nWe are still missing 34 units on CR-1054. Our receiving team pencilled in 2026-06-04 as a provisional arrival date. Could you confirm before we book the dock?\n\nThanks,\nReceiving team"
+    },
+    {
+      "id": "EM-CR-1054-R1",
+      "type": "Email",
+      "title": "Re: CR-1054 · Arrival date for the remaining 34 units",
+      "order": "CR-1054",
+      "version": "1",
+      "release": 2,
+      "effective": "2026-06-01",
+      "sent_at": "2026-06-01T14:40:00Z",
+      "sender": "dispatch@cronus.example",
+      "recipients": [
+        "orders@customer-13.example"
+      ],
+      "cc": [
+        "customer-service@cronus.example"
+      ],
+      "thread_id": "EM-CR-1054",
+      "in_reply_to": "EM-CR-1054",
+      "body": "Hi,\n\nDispatch has confirmed 2026-06-07 as the arrival date for the remaining 34 units on CR-1054, shipment S-2066. Please use this date for your dock booking in place of 2026-06-04.\n\nThanks,\nCRONUS Dispatch"
+    },
+    {
       "id": "VN-049",
       "type": "Contract addendum",
       "title": "Late delivery credit",
@@ -997,16 +1384,6 @@
       "title": "Dimensional inspection C-354",
       "order": "CR-1054",
       "body": "Measurement: 12.13 mm. Upper limit: 12.05 mm. Batch C-354 blocked.",
-      "release": 1,
-      "version": "1",
-      "effective": "2026-05-29"
-    },
-    {
-      "id": "EM-CR-1054",
-      "type": "Email",
-      "title": "Missing partial quantity",
-      "order": "CR-1054",
-      "body": "We are still missing 34 units for CR-1054. Please confirm the delivery date.",
       "release": 1,
       "version": "1",
       "effective": "2026-05-29"
@@ -1062,6 +1439,45 @@
       "effective": "2026-05-29"
     },
     {
+      "id": "EM-CR-1055",
+      "type": "Email",
+      "title": "CR-1055 · Arrival date for the remaining 21 units",
+      "order": "CR-1055",
+      "version": "1",
+      "release": 1,
+      "effective": "2026-05-30",
+      "sent_at": "2026-05-30T10:15:00Z",
+      "sender": "orders@customer-14.example",
+      "recipients": [
+        "customer-service@cronus.example"
+      ],
+      "cc": [
+        "dispatch@cronus.example"
+      ],
+      "thread_id": "EM-CR-1055",
+      "body": "Hi CRONUS team,\n\nWe are still missing 21 units on CR-1055. Our receiving team pencilled in 2026-06-05 as a provisional arrival date. Could you confirm before we book the dock?\n\nThanks,\nReceiving team"
+    },
+    {
+      "id": "EM-CR-1055-R1",
+      "type": "Email",
+      "title": "Re: CR-1055 · Arrival date for the remaining 21 units",
+      "order": "CR-1055",
+      "version": "1",
+      "release": 2,
+      "effective": "2026-06-02",
+      "sent_at": "2026-06-02T14:40:00Z",
+      "sender": "dispatch@cronus.example",
+      "recipients": [
+        "orders@customer-14.example"
+      ],
+      "cc": [
+        "customer-service@cronus.example"
+      ],
+      "thread_id": "EM-CR-1055",
+      "in_reply_to": "EM-CR-1055",
+      "body": "Hi,\n\nDispatch has confirmed 2026-06-08 as the arrival date for the remaining 21 units on CR-1055, shipment S-2068. Please use this date for your dock booking in place of 2026-06-05.\n\nThanks,\nCRONUS Dispatch"
+    },
+    {
       "id": "VN-050",
       "type": "Contract addendum",
       "title": "Late delivery credit",
@@ -1077,16 +1493,6 @@
       "title": "Dimensional inspection C-357",
       "order": "CR-1055",
       "body": "Measurement: 12.13 mm. Upper limit: 12.05 mm. Batch C-357 blocked.",
-      "release": 1,
-      "version": "1",
-      "effective": "2026-05-30"
-    },
-    {
-      "id": "EM-CR-1055",
-      "type": "Email",
-      "title": "Missing partial quantity",
-      "order": "CR-1055",
-      "body": "We are still missing 21 units for CR-1055. Please confirm the delivery date.",
       "release": 1,
       "version": "1",
       "effective": "2026-05-30"
@@ -1142,6 +1548,45 @@
       "effective": "2026-05-30"
     },
     {
+      "id": "EM-CR-1056",
+      "type": "Email",
+      "title": "CR-1056 · Arrival date for the remaining 48 units",
+      "order": "CR-1056",
+      "version": "1",
+      "release": 1,
+      "effective": "2026-05-31",
+      "sent_at": "2026-05-31T10:15:00Z",
+      "sender": "orders@customer-15.example",
+      "recipients": [
+        "customer-service@cronus.example"
+      ],
+      "cc": [
+        "dispatch@cronus.example"
+      ],
+      "thread_id": "EM-CR-1056",
+      "body": "Hi CRONUS team,\n\nWe are still missing 48 units on CR-1056. Our receiving team pencilled in 2026-06-06 as a provisional arrival date. Could you confirm before we book the dock?\n\nThanks,\nReceiving team"
+    },
+    {
+      "id": "EM-CR-1056-R1",
+      "type": "Email",
+      "title": "Re: CR-1056 · Arrival date for the remaining 48 units",
+      "order": "CR-1056",
+      "version": "1",
+      "release": 2,
+      "effective": "2026-06-03",
+      "sent_at": "2026-06-03T14:40:00Z",
+      "sender": "dispatch@cronus.example",
+      "recipients": [
+        "orders@customer-15.example"
+      ],
+      "cc": [
+        "customer-service@cronus.example"
+      ],
+      "thread_id": "EM-CR-1056",
+      "in_reply_to": "EM-CR-1056",
+      "body": "Hi,\n\nDispatch has confirmed 2026-06-09 as the arrival date for the remaining 48 units on CR-1056, shipment S-2070. Please use this date for your dock booking in place of 2026-06-06.\n\nThanks,\nCRONUS Dispatch"
+    },
+    {
       "id": "VN-051",
       "type": "Contract addendum",
       "title": "Late delivery credit",
@@ -1157,16 +1602,6 @@
       "title": "Dimensional inspection C-360",
       "order": "CR-1056",
       "body": "Measurement: 12.13 mm. Upper limit: 12.05 mm. Batch C-360 blocked.",
-      "release": 1,
-      "version": "1",
-      "effective": "2026-05-31"
-    },
-    {
-      "id": "EM-CR-1056",
-      "type": "Email",
-      "title": "Missing partial quantity",
-      "order": "CR-1056",
-      "body": "We are still missing 48 units for CR-1056. Please confirm the delivery date.",
       "release": 1,
       "version": "1",
       "effective": "2026-05-31"
@@ -1222,6 +1657,45 @@
       "effective": "2026-05-31"
     },
     {
+      "id": "EM-CR-1057",
+      "type": "Email",
+      "title": "CR-1057 · Arrival date for the remaining 57 units",
+      "order": "CR-1057",
+      "version": "1",
+      "release": 1,
+      "effective": "2026-06-01",
+      "sent_at": "2026-06-01T10:15:00Z",
+      "sender": "orders@customer-16.example",
+      "recipients": [
+        "customer-service@cronus.example"
+      ],
+      "cc": [
+        "dispatch@cronus.example"
+      ],
+      "thread_id": "EM-CR-1057",
+      "body": "Hi CRONUS team,\n\nWe are still missing 57 units on CR-1057. Our receiving team pencilled in 2026-06-07 as a provisional arrival date. Could you confirm before we book the dock?\n\nThanks,\nReceiving team"
+    },
+    {
+      "id": "EM-CR-1057-R1",
+      "type": "Email",
+      "title": "Re: CR-1057 · Arrival date for the remaining 57 units",
+      "order": "CR-1057",
+      "version": "1",
+      "release": 2,
+      "effective": "2026-06-04",
+      "sent_at": "2026-06-04T14:40:00Z",
+      "sender": "dispatch@cronus.example",
+      "recipients": [
+        "orders@customer-16.example"
+      ],
+      "cc": [
+        "customer-service@cronus.example"
+      ],
+      "thread_id": "EM-CR-1057",
+      "in_reply_to": "EM-CR-1057",
+      "body": "Hi,\n\nDispatch has confirmed 2026-06-10 as the arrival date for the remaining 57 units on CR-1057, shipment S-2072. Please use this date for your dock booking in place of 2026-06-07.\n\nThanks,\nCRONUS Dispatch"
+    },
+    {
       "id": "VN-052",
       "type": "Contract addendum",
       "title": "Late delivery credit",
@@ -1237,16 +1711,6 @@
       "title": "Dimensional inspection C-363",
       "order": "CR-1057",
       "body": "Measurement: 12.13 mm. Upper limit: 12.05 mm. Batch C-363 blocked.",
-      "release": 1,
-      "version": "1",
-      "effective": "2026-06-01"
-    },
-    {
-      "id": "EM-CR-1057",
-      "type": "Email",
-      "title": "Missing partial quantity",
-      "order": "CR-1057",
-      "body": "We are still missing 57 units for CR-1057. Please confirm the delivery date.",
       "release": 1,
       "version": "1",
       "effective": "2026-06-01"
@@ -1302,6 +1766,45 @@
       "effective": "2026-06-01"
     },
     {
+      "id": "EM-CR-1058",
+      "type": "Email",
+      "title": "CR-1058 · Arrival date for the remaining 30 units",
+      "order": "CR-1058",
+      "version": "1",
+      "release": 1,
+      "effective": "2026-06-02",
+      "sent_at": "2026-06-02T10:15:00Z",
+      "sender": "orders@customer-17.example",
+      "recipients": [
+        "customer-service@cronus.example"
+      ],
+      "cc": [
+        "dispatch@cronus.example"
+      ],
+      "thread_id": "EM-CR-1058",
+      "body": "Hi CRONUS team,\n\nWe are still missing 30 units on CR-1058. Our receiving team pencilled in 2026-06-08 as a provisional arrival date. Could you confirm before we book the dock?\n\nThanks,\nReceiving team"
+    },
+    {
+      "id": "EM-CR-1058-R1",
+      "type": "Email",
+      "title": "Re: CR-1058 · Arrival date for the remaining 30 units",
+      "order": "CR-1058",
+      "version": "1",
+      "release": 2,
+      "effective": "2026-06-05",
+      "sent_at": "2026-06-05T14:40:00Z",
+      "sender": "dispatch@cronus.example",
+      "recipients": [
+        "orders@customer-17.example"
+      ],
+      "cc": [
+        "customer-service@cronus.example"
+      ],
+      "thread_id": "EM-CR-1058",
+      "in_reply_to": "EM-CR-1058",
+      "body": "Hi,\n\nDispatch has confirmed 2026-06-11 as the arrival date for the remaining 30 units on CR-1058, shipment S-2074. Please use this date for your dock booking in place of 2026-06-08.\n\nThanks,\nCRONUS Dispatch"
+    },
+    {
       "id": "VN-053",
       "type": "Contract addendum",
       "title": "Late delivery credit",
@@ -1317,16 +1820,6 @@
       "title": "Dimensional inspection C-366",
       "order": "CR-1058",
       "body": "Measurement: 12.13 mm. Upper limit: 12.05 mm. Batch C-366 blocked.",
-      "release": 1,
-      "version": "1",
-      "effective": "2026-06-02"
-    },
-    {
-      "id": "EM-CR-1058",
-      "type": "Email",
-      "title": "Missing partial quantity",
-      "order": "CR-1058",
-      "body": "We are still missing 30 units for CR-1058. Please confirm the delivery date.",
       "release": 1,
       "version": "1",
       "effective": "2026-06-02"
@@ -1382,6 +1875,45 @@
       "effective": "2026-06-02"
     },
     {
+      "id": "EM-CR-1059",
+      "type": "Email",
+      "title": "CR-1059 · Arrival date for the remaining 61 units",
+      "order": "CR-1059",
+      "version": "1",
+      "release": 1,
+      "effective": "2026-06-03",
+      "sent_at": "2026-06-03T10:15:00Z",
+      "sender": "orders@customer-18.example",
+      "recipients": [
+        "customer-service@cronus.example"
+      ],
+      "cc": [
+        "dispatch@cronus.example"
+      ],
+      "thread_id": "EM-CR-1059",
+      "body": "Hi CRONUS team,\n\nWe are still missing 61 units on CR-1059. Our receiving team pencilled in 2026-06-09 as a provisional arrival date. Could you confirm before we book the dock?\n\nThanks,\nReceiving team"
+    },
+    {
+      "id": "EM-CR-1059-R1",
+      "type": "Email",
+      "title": "Re: CR-1059 · Arrival date for the remaining 61 units",
+      "order": "CR-1059",
+      "version": "1",
+      "release": 2,
+      "effective": "2026-06-06",
+      "sent_at": "2026-06-06T14:40:00Z",
+      "sender": "dispatch@cronus.example",
+      "recipients": [
+        "orders@customer-18.example"
+      ],
+      "cc": [
+        "customer-service@cronus.example"
+      ],
+      "thread_id": "EM-CR-1059",
+      "in_reply_to": "EM-CR-1059",
+      "body": "Hi,\n\nDispatch has confirmed 2026-06-12 as the arrival date for the remaining 61 units on CR-1059, shipment S-2076. Please use this date for your dock booking in place of 2026-06-09.\n\nThanks,\nCRONUS Dispatch"
+    },
+    {
       "id": "VN-054",
       "type": "Contract addendum",
       "title": "Late delivery credit",
@@ -1397,16 +1929,6 @@
       "title": "Dimensional inspection C-369",
       "order": "CR-1059",
       "body": "Measurement: 12.13 mm. Upper limit: 12.05 mm. Batch C-369 blocked.",
-      "release": 1,
-      "version": "1",
-      "effective": "2026-06-03"
-    },
-    {
-      "id": "EM-CR-1059",
-      "type": "Email",
-      "title": "Missing partial quantity",
-      "order": "CR-1059",
-      "body": "We are still missing 61 units for CR-1059. Please confirm the delivery date.",
       "release": 1,
       "version": "1",
       "effective": "2026-06-03"
@@ -1462,6 +1984,45 @@
       "effective": "2026-06-03"
     },
     {
+      "id": "EM-CR-1060",
+      "type": "Email",
+      "title": "CR-1060 · Arrival date for the remaining 13 units",
+      "order": "CR-1060",
+      "version": "1",
+      "release": 1,
+      "effective": "2026-06-04",
+      "sent_at": "2026-06-04T10:15:00Z",
+      "sender": "orders@customer-19.example",
+      "recipients": [
+        "customer-service@cronus.example"
+      ],
+      "cc": [
+        "dispatch@cronus.example"
+      ],
+      "thread_id": "EM-CR-1060",
+      "body": "Hi CRONUS team,\n\nWe are still missing 13 units on CR-1060. Our receiving team pencilled in 2026-06-10 as a provisional arrival date. Could you confirm before we book the dock?\n\nThanks,\nReceiving team"
+    },
+    {
+      "id": "EM-CR-1060-R1",
+      "type": "Email",
+      "title": "Re: CR-1060 · Arrival date for the remaining 13 units",
+      "order": "CR-1060",
+      "version": "1",
+      "release": 2,
+      "effective": "2026-06-07",
+      "sent_at": "2026-06-07T14:40:00Z",
+      "sender": "dispatch@cronus.example",
+      "recipients": [
+        "orders@customer-19.example"
+      ],
+      "cc": [
+        "customer-service@cronus.example"
+      ],
+      "thread_id": "EM-CR-1060",
+      "in_reply_to": "EM-CR-1060",
+      "body": "Hi,\n\nDispatch has confirmed 2026-06-13 as the arrival date for the remaining 13 units on CR-1060, shipment S-2078. Please use this date for your dock booking in place of 2026-06-10.\n\nThanks,\nCRONUS Dispatch"
+    },
+    {
       "id": "VN-055",
       "type": "Contract addendum",
       "title": "Late delivery credit",
@@ -1477,16 +2038,6 @@
       "title": "Dimensional inspection C-372",
       "order": "CR-1060",
       "body": "Measurement: 12.13 mm. Upper limit: 12.05 mm. Batch C-372 blocked.",
-      "release": 1,
-      "version": "1",
-      "effective": "2026-06-04"
-    },
-    {
-      "id": "EM-CR-1060",
-      "type": "Email",
-      "title": "Missing partial quantity",
-      "order": "CR-1060",
-      "body": "We are still missing 13 units for CR-1060. Please confirm the delivery date.",
       "release": 1,
       "version": "1",
       "effective": "2026-06-04"
@@ -1542,6 +2093,45 @@
       "effective": "2026-06-04"
     },
     {
+      "id": "EM-CR-1061",
+      "type": "Email",
+      "title": "CR-1061 · Arrival date for the remaining 115 units",
+      "order": "CR-1061",
+      "version": "1",
+      "release": 1,
+      "effective": "2026-06-05",
+      "sent_at": "2026-06-05T10:15:00Z",
+      "sender": "orders@customer-20.example",
+      "recipients": [
+        "customer-service@cronus.example"
+      ],
+      "cc": [
+        "dispatch@cronus.example"
+      ],
+      "thread_id": "EM-CR-1061",
+      "body": "Hi CRONUS team,\n\nWe are still missing 115 units on CR-1061. Our receiving team pencilled in 2026-06-11 as a provisional arrival date. Could you confirm before we book the dock?\n\nThanks,\nReceiving team"
+    },
+    {
+      "id": "EM-CR-1061-R1",
+      "type": "Email",
+      "title": "Re: CR-1061 · Arrival date for the remaining 115 units",
+      "order": "CR-1061",
+      "version": "1",
+      "release": 2,
+      "effective": "2026-06-08",
+      "sent_at": "2026-06-08T14:40:00Z",
+      "sender": "dispatch@cronus.example",
+      "recipients": [
+        "orders@customer-20.example"
+      ],
+      "cc": [
+        "customer-service@cronus.example"
+      ],
+      "thread_id": "EM-CR-1061",
+      "in_reply_to": "EM-CR-1061",
+      "body": "Hi,\n\nDispatch has confirmed 2026-06-14 as the arrival date for the remaining 115 units on CR-1061, shipment S-2080. Please use this date for your dock booking in place of 2026-06-11.\n\nThanks,\nCRONUS Dispatch"
+    },
+    {
       "id": "VN-056",
       "type": "Contract addendum",
       "title": "Late delivery credit",
@@ -1557,16 +2147,6 @@
       "title": "Dimensional inspection C-375",
       "order": "CR-1061",
       "body": "Measurement: 12.13 mm. Upper limit: 12.05 mm. Batch C-375 blocked.",
-      "release": 1,
-      "version": "1",
-      "effective": "2026-06-05"
-    },
-    {
-      "id": "EM-CR-1061",
-      "type": "Email",
-      "title": "Missing partial quantity",
-      "order": "CR-1061",
-      "body": "We are still missing 115 units for CR-1061. Please confirm the delivery date.",
       "release": 1,
       "version": "1",
       "effective": "2026-06-05"
@@ -1622,6 +2202,45 @@
       "effective": "2026-06-05"
     },
     {
+      "id": "EM-CR-1062",
+      "type": "Email",
+      "title": "CR-1062 · Arrival date for the remaining 86 units",
+      "order": "CR-1062",
+      "version": "1",
+      "release": 1,
+      "effective": "2026-06-06",
+      "sent_at": "2026-06-06T10:15:00Z",
+      "sender": "orders@customer-21.example",
+      "recipients": [
+        "customer-service@cronus.example"
+      ],
+      "cc": [
+        "dispatch@cronus.example"
+      ],
+      "thread_id": "EM-CR-1062",
+      "body": "Hi CRONUS team,\n\nWe are still missing 86 units on CR-1062. Our receiving team pencilled in 2026-06-12 as a provisional arrival date. Could you confirm before we book the dock?\n\nThanks,\nReceiving team"
+    },
+    {
+      "id": "EM-CR-1062-R1",
+      "type": "Email",
+      "title": "Re: CR-1062 · Arrival date for the remaining 86 units",
+      "order": "CR-1062",
+      "version": "1",
+      "release": 2,
+      "effective": "2026-06-09",
+      "sent_at": "2026-06-09T14:40:00Z",
+      "sender": "dispatch@cronus.example",
+      "recipients": [
+        "orders@customer-21.example"
+      ],
+      "cc": [
+        "customer-service@cronus.example"
+      ],
+      "thread_id": "EM-CR-1062",
+      "in_reply_to": "EM-CR-1062",
+      "body": "Hi,\n\nDispatch has confirmed 2026-06-15 as the arrival date for the remaining 86 units on CR-1062, shipment S-2082. Please use this date for your dock booking in place of 2026-06-12.\n\nThanks,\nCRONUS Dispatch"
+    },
+    {
       "id": "VN-057",
       "type": "Contract addendum",
       "title": "Late delivery credit",
@@ -1637,16 +2256,6 @@
       "title": "Dimensional inspection C-378",
       "order": "CR-1062",
       "body": "Measurement: 12.13 mm. Upper limit: 12.05 mm. Batch C-378 blocked.",
-      "release": 1,
-      "version": "1",
-      "effective": "2026-06-06"
-    },
-    {
-      "id": "EM-CR-1062",
-      "type": "Email",
-      "title": "Missing partial quantity",
-      "order": "CR-1062",
-      "body": "We are still missing 86 units for CR-1062. Please confirm the delivery date.",
       "release": 1,
       "version": "1",
       "effective": "2026-06-06"
@@ -1702,6 +2311,45 @@
       "effective": "2026-06-06"
     },
     {
+      "id": "EM-CR-1063",
+      "type": "Email",
+      "title": "CR-1063 · Arrival date for the remaining 104 units",
+      "order": "CR-1063",
+      "version": "1",
+      "release": 1,
+      "effective": "2026-06-07",
+      "sent_at": "2026-06-07T10:15:00Z",
+      "sender": "orders@customer-22.example",
+      "recipients": [
+        "customer-service@cronus.example"
+      ],
+      "cc": [
+        "dispatch@cronus.example"
+      ],
+      "thread_id": "EM-CR-1063",
+      "body": "Hi CRONUS team,\n\nWe are still missing 104 units on CR-1063. Our receiving team pencilled in 2026-06-13 as a provisional arrival date. Could you confirm before we book the dock?\n\nThanks,\nReceiving team"
+    },
+    {
+      "id": "EM-CR-1063-R1",
+      "type": "Email",
+      "title": "Re: CR-1063 · Arrival date for the remaining 104 units",
+      "order": "CR-1063",
+      "version": "1",
+      "release": 2,
+      "effective": "2026-06-10",
+      "sent_at": "2026-06-10T14:40:00Z",
+      "sender": "dispatch@cronus.example",
+      "recipients": [
+        "orders@customer-22.example"
+      ],
+      "cc": [
+        "customer-service@cronus.example"
+      ],
+      "thread_id": "EM-CR-1063",
+      "in_reply_to": "EM-CR-1063",
+      "body": "Hi,\n\nDispatch has confirmed 2026-06-16 as the arrival date for the remaining 104 units on CR-1063, shipment S-2084. Please use this date for your dock booking in place of 2026-06-13.\n\nThanks,\nCRONUS Dispatch"
+    },
+    {
       "id": "VN-058",
       "type": "Contract addendum",
       "title": "Late delivery credit",
@@ -1717,16 +2365,6 @@
       "title": "Dimensional inspection C-381",
       "order": "CR-1063",
       "body": "Measurement: 12.13 mm. Upper limit: 12.05 mm. Batch C-381 blocked.",
-      "release": 1,
-      "version": "1",
-      "effective": "2026-06-07"
-    },
-    {
-      "id": "EM-CR-1063",
-      "type": "Email",
-      "title": "Missing partial quantity",
-      "order": "CR-1063",
-      "body": "We are still missing 104 units for CR-1063. Please confirm the delivery date.",
       "release": 1,
       "version": "1",
       "effective": "2026-06-07"
@@ -1782,6 +2420,45 @@
       "effective": "2026-06-07"
     },
     {
+      "id": "EM-CR-1064",
+      "type": "Email",
+      "title": "CR-1064 · Arrival date for the remaining 66 units",
+      "order": "CR-1064",
+      "version": "1",
+      "release": 1,
+      "effective": "2026-06-08",
+      "sent_at": "2026-06-08T10:15:00Z",
+      "sender": "orders@customer-23.example",
+      "recipients": [
+        "customer-service@cronus.example"
+      ],
+      "cc": [
+        "dispatch@cronus.example"
+      ],
+      "thread_id": "EM-CR-1064",
+      "body": "Hi CRONUS team,\n\nWe are still missing 66 units on CR-1064. Our receiving team pencilled in 2026-06-14 as a provisional arrival date. Could you confirm before we book the dock?\n\nThanks,\nReceiving team"
+    },
+    {
+      "id": "EM-CR-1064-R1",
+      "type": "Email",
+      "title": "Re: CR-1064 · Arrival date for the remaining 66 units",
+      "order": "CR-1064",
+      "version": "1",
+      "release": 2,
+      "effective": "2026-06-11",
+      "sent_at": "2026-06-11T14:40:00Z",
+      "sender": "dispatch@cronus.example",
+      "recipients": [
+        "orders@customer-23.example"
+      ],
+      "cc": [
+        "customer-service@cronus.example"
+      ],
+      "thread_id": "EM-CR-1064",
+      "in_reply_to": "EM-CR-1064",
+      "body": "Hi,\n\nDispatch has confirmed 2026-06-17 as the arrival date for the remaining 66 units on CR-1064, shipment S-2086. Please use this date for your dock booking in place of 2026-06-14.\n\nThanks,\nCRONUS Dispatch"
+    },
+    {
       "id": "VN-059",
       "type": "Contract addendum",
       "title": "Late delivery credit",
@@ -1797,16 +2474,6 @@
       "title": "Dimensional inspection C-384",
       "order": "CR-1064",
       "body": "Measurement: 12.13 mm. Upper limit: 12.05 mm. Batch C-384 blocked.",
-      "release": 1,
-      "version": "1",
-      "effective": "2026-06-08"
-    },
-    {
-      "id": "EM-CR-1064",
-      "type": "Email",
-      "title": "Missing partial quantity",
-      "order": "CR-1064",
-      "body": "We are still missing 66 units for CR-1064. Please confirm the delivery date.",
       "release": 1,
       "version": "1",
       "effective": "2026-06-08"
@@ -1862,6 +2529,45 @@
       "effective": "2026-06-08"
     },
     {
+      "id": "EM-CR-1065",
+      "type": "Email",
+      "title": "CR-1065 · Arrival date for the remaining 72 units",
+      "order": "CR-1065",
+      "version": "1",
+      "release": 1,
+      "effective": "2026-06-09",
+      "sent_at": "2026-06-09T10:15:00Z",
+      "sender": "orders@customer-24.example",
+      "recipients": [
+        "customer-service@cronus.example"
+      ],
+      "cc": [
+        "dispatch@cronus.example"
+      ],
+      "thread_id": "EM-CR-1065",
+      "body": "Hi CRONUS team,\n\nWe are still missing 72 units on CR-1065. Our receiving team pencilled in 2026-06-15 as a provisional arrival date. Could you confirm before we book the dock?\n\nThanks,\nReceiving team"
+    },
+    {
+      "id": "EM-CR-1065-R1",
+      "type": "Email",
+      "title": "Re: CR-1065 · Arrival date for the remaining 72 units",
+      "order": "CR-1065",
+      "version": "1",
+      "release": 2,
+      "effective": "2026-06-12",
+      "sent_at": "2026-06-12T14:40:00Z",
+      "sender": "dispatch@cronus.example",
+      "recipients": [
+        "orders@customer-24.example"
+      ],
+      "cc": [
+        "customer-service@cronus.example"
+      ],
+      "thread_id": "EM-CR-1065",
+      "in_reply_to": "EM-CR-1065",
+      "body": "Hi,\n\nDispatch has confirmed 2026-06-18 as the arrival date for the remaining 72 units on CR-1065, shipment S-2088. Please use this date for your dock booking in place of 2026-06-15.\n\nThanks,\nCRONUS Dispatch"
+    },
+    {
       "id": "VN-060",
       "type": "Contract addendum",
       "title": "Late delivery credit",
@@ -1877,16 +2583,6 @@
       "title": "Dimensional inspection C-387",
       "order": "CR-1065",
       "body": "Measurement: 12.13 mm. Upper limit: 12.05 mm. Batch C-387 blocked.",
-      "release": 1,
-      "version": "1",
-      "effective": "2026-06-09"
-    },
-    {
-      "id": "EM-CR-1065",
-      "type": "Email",
-      "title": "Missing partial quantity",
-      "order": "CR-1065",
-      "body": "We are still missing 72 units for CR-1065. Please confirm the delivery date.",
       "release": 1,
       "version": "1",
       "effective": "2026-06-09"
@@ -1942,6 +2638,45 @@
       "effective": "2026-06-09"
     },
     {
+      "id": "EM-CR-1066",
+      "type": "Email",
+      "title": "CR-1066 · Arrival date for the remaining 95 units",
+      "order": "CR-1066",
+      "version": "1",
+      "release": 1,
+      "effective": "2026-06-10",
+      "sent_at": "2026-06-10T10:15:00Z",
+      "sender": "orders@customer-25.example",
+      "recipients": [
+        "customer-service@cronus.example"
+      ],
+      "cc": [
+        "dispatch@cronus.example"
+      ],
+      "thread_id": "EM-CR-1066",
+      "body": "Hi CRONUS team,\n\nWe are still missing 95 units on CR-1066. Our receiving team pencilled in 2026-06-16 as a provisional arrival date. Could you confirm before we book the dock?\n\nThanks,\nReceiving team"
+    },
+    {
+      "id": "EM-CR-1066-R1",
+      "type": "Email",
+      "title": "Re: CR-1066 · Arrival date for the remaining 95 units",
+      "order": "CR-1066",
+      "version": "1",
+      "release": 2,
+      "effective": "2026-06-13",
+      "sent_at": "2026-06-13T14:40:00Z",
+      "sender": "dispatch@cronus.example",
+      "recipients": [
+        "orders@customer-25.example"
+      ],
+      "cc": [
+        "customer-service@cronus.example"
+      ],
+      "thread_id": "EM-CR-1066",
+      "in_reply_to": "EM-CR-1066",
+      "body": "Hi,\n\nDispatch has confirmed 2026-06-19 as the arrival date for the remaining 95 units on CR-1066, shipment S-2090. Please use this date for your dock booking in place of 2026-06-16.\n\nThanks,\nCRONUS Dispatch"
+    },
+    {
       "id": "VN-061",
       "type": "Contract addendum",
       "title": "Late delivery credit",
@@ -1957,16 +2692,6 @@
       "title": "Dimensional inspection C-390",
       "order": "CR-1066",
       "body": "Measurement: 12.13 mm. Upper limit: 12.05 mm. Batch C-390 blocked.",
-      "release": 1,
-      "version": "1",
-      "effective": "2026-06-10"
-    },
-    {
-      "id": "EM-CR-1066",
-      "type": "Email",
-      "title": "Missing partial quantity",
-      "order": "CR-1066",
-      "body": "We are still missing 95 units for CR-1066. Please confirm the delivery date.",
       "release": 1,
       "version": "1",
       "effective": "2026-06-10"
@@ -2022,6 +2747,45 @@
       "effective": "2026-06-10"
     },
     {
+      "id": "EM-CR-1067",
+      "type": "Email",
+      "title": "CR-1067 · Arrival date for the remaining 44 units",
+      "order": "CR-1067",
+      "version": "1",
+      "release": 1,
+      "effective": "2026-06-11",
+      "sent_at": "2026-06-11T10:15:00Z",
+      "sender": "orders@customer-26.example",
+      "recipients": [
+        "customer-service@cronus.example"
+      ],
+      "cc": [
+        "dispatch@cronus.example"
+      ],
+      "thread_id": "EM-CR-1067",
+      "body": "Hi CRONUS team,\n\nWe are still missing 44 units on CR-1067. Our receiving team pencilled in 2026-06-17 as a provisional arrival date. Could you confirm before we book the dock?\n\nThanks,\nReceiving team"
+    },
+    {
+      "id": "EM-CR-1067-R1",
+      "type": "Email",
+      "title": "Re: CR-1067 · Arrival date for the remaining 44 units",
+      "order": "CR-1067",
+      "version": "1",
+      "release": 2,
+      "effective": "2026-06-14",
+      "sent_at": "2026-06-14T14:40:00Z",
+      "sender": "dispatch@cronus.example",
+      "recipients": [
+        "orders@customer-26.example"
+      ],
+      "cc": [
+        "customer-service@cronus.example"
+      ],
+      "thread_id": "EM-CR-1067",
+      "in_reply_to": "EM-CR-1067",
+      "body": "Hi,\n\nDispatch has confirmed 2026-06-20 as the arrival date for the remaining 44 units on CR-1067, shipment S-2092. Please use this date for your dock booking in place of 2026-06-17.\n\nThanks,\nCRONUS Dispatch"
+    },
+    {
       "id": "VN-062",
       "type": "Contract addendum",
       "title": "Late delivery credit",
@@ -2037,16 +2801,6 @@
       "title": "Dimensional inspection C-393",
       "order": "CR-1067",
       "body": "Measurement: 12.13 mm. Upper limit: 12.05 mm. Batch C-393 blocked.",
-      "release": 1,
-      "version": "1",
-      "effective": "2026-06-11"
-    },
-    {
-      "id": "EM-CR-1067",
-      "type": "Email",
-      "title": "Missing partial quantity",
-      "order": "CR-1067",
-      "body": "We are still missing 44 units for CR-1067. Please confirm the delivery date.",
       "release": 1,
       "version": "1",
       "effective": "2026-06-11"
@@ -2102,6 +2856,45 @@
       "effective": "2026-06-11"
     },
     {
+      "id": "EM-CR-1068",
+      "type": "Email",
+      "title": "CR-1068 · Arrival date for the remaining 111 units",
+      "order": "CR-1068",
+      "version": "1",
+      "release": 1,
+      "effective": "2026-06-12",
+      "sent_at": "2026-06-12T10:15:00Z",
+      "sender": "orders@customer-27.example",
+      "recipients": [
+        "customer-service@cronus.example"
+      ],
+      "cc": [
+        "dispatch@cronus.example"
+      ],
+      "thread_id": "EM-CR-1068",
+      "body": "Hi CRONUS team,\n\nWe are still missing 111 units on CR-1068. Our receiving team pencilled in 2026-06-18 as a provisional arrival date. Could you confirm before we book the dock?\n\nThanks,\nReceiving team"
+    },
+    {
+      "id": "EM-CR-1068-R1",
+      "type": "Email",
+      "title": "Re: CR-1068 · Arrival date for the remaining 111 units",
+      "order": "CR-1068",
+      "version": "1",
+      "release": 2,
+      "effective": "2026-06-15",
+      "sent_at": "2026-06-15T14:40:00Z",
+      "sender": "dispatch@cronus.example",
+      "recipients": [
+        "orders@customer-27.example"
+      ],
+      "cc": [
+        "customer-service@cronus.example"
+      ],
+      "thread_id": "EM-CR-1068",
+      "in_reply_to": "EM-CR-1068",
+      "body": "Hi,\n\nDispatch has confirmed 2026-06-21 as the arrival date for the remaining 111 units on CR-1068, shipment S-2094. Please use this date for your dock booking in place of 2026-06-18.\n\nThanks,\nCRONUS Dispatch"
+    },
+    {
       "id": "VN-063",
       "type": "Contract addendum",
       "title": "Late delivery credit",
@@ -2117,16 +2910,6 @@
       "title": "Dimensional inspection C-396",
       "order": "CR-1068",
       "body": "Measurement: 12.13 mm. Upper limit: 12.05 mm. Batch C-396 blocked.",
-      "release": 1,
-      "version": "1",
-      "effective": "2026-06-12"
-    },
-    {
-      "id": "EM-CR-1068",
-      "type": "Email",
-      "title": "Missing partial quantity",
-      "order": "CR-1068",
-      "body": "We are still missing 111 units for CR-1068. Please confirm the delivery date.",
       "release": 1,
       "version": "1",
       "effective": "2026-06-12"
@@ -2182,6 +2965,45 @@
       "effective": "2026-06-12"
     },
     {
+      "id": "EM-CR-1069",
+      "type": "Email",
+      "title": "CR-1069 · Arrival date for the remaining 36 units",
+      "order": "CR-1069",
+      "version": "1",
+      "release": 1,
+      "effective": "2026-06-13",
+      "sent_at": "2026-06-13T10:15:00Z",
+      "sender": "orders@customer-28.example",
+      "recipients": [
+        "customer-service@cronus.example"
+      ],
+      "cc": [
+        "dispatch@cronus.example"
+      ],
+      "thread_id": "EM-CR-1069",
+      "body": "Hi CRONUS team,\n\nWe are still missing 36 units on CR-1069. Our receiving team pencilled in 2026-06-19 as a provisional arrival date. Could you confirm before we book the dock?\n\nThanks,\nReceiving team"
+    },
+    {
+      "id": "EM-CR-1069-R1",
+      "type": "Email",
+      "title": "Re: CR-1069 · Arrival date for the remaining 36 units",
+      "order": "CR-1069",
+      "version": "1",
+      "release": 2,
+      "effective": "2026-06-16",
+      "sent_at": "2026-06-16T14:40:00Z",
+      "sender": "dispatch@cronus.example",
+      "recipients": [
+        "orders@customer-28.example"
+      ],
+      "cc": [
+        "customer-service@cronus.example"
+      ],
+      "thread_id": "EM-CR-1069",
+      "in_reply_to": "EM-CR-1069",
+      "body": "Hi,\n\nDispatch has confirmed 2026-06-22 as the arrival date for the remaining 36 units on CR-1069, shipment S-2096. Please use this date for your dock booking in place of 2026-06-19.\n\nThanks,\nCRONUS Dispatch"
+    },
+    {
       "id": "VN-064",
       "type": "Contract addendum",
       "title": "Late delivery credit",
@@ -2197,16 +3019,6 @@
       "title": "Dimensional inspection C-399",
       "order": "CR-1069",
       "body": "Measurement: 12.13 mm. Upper limit: 12.05 mm. Batch C-399 blocked.",
-      "release": 1,
-      "version": "1",
-      "effective": "2026-06-13"
-    },
-    {
-      "id": "EM-CR-1069",
-      "type": "Email",
-      "title": "Missing partial quantity",
-      "order": "CR-1069",
-      "body": "We are still missing 36 units for CR-1069. Please confirm the delivery date.",
       "release": 1,
       "version": "1",
       "effective": "2026-06-13"
@@ -2262,6 +3074,45 @@
       "effective": "2026-06-13"
     },
     {
+      "id": "EM-CR-1070",
+      "type": "Email",
+      "title": "CR-1070 · Arrival date for the remaining 13 units",
+      "order": "CR-1070",
+      "version": "1",
+      "release": 1,
+      "effective": "2026-06-14",
+      "sent_at": "2026-06-14T10:15:00Z",
+      "sender": "orders@customer-29.example",
+      "recipients": [
+        "customer-service@cronus.example"
+      ],
+      "cc": [
+        "dispatch@cronus.example"
+      ],
+      "thread_id": "EM-CR-1070",
+      "body": "Hi CRONUS team,\n\nWe are still missing 13 units on CR-1070. Our receiving team pencilled in 2026-06-20 as a provisional arrival date. Could you confirm before we book the dock?\n\nThanks,\nReceiving team"
+    },
+    {
+      "id": "EM-CR-1070-R1",
+      "type": "Email",
+      "title": "Re: CR-1070 · Arrival date for the remaining 13 units",
+      "order": "CR-1070",
+      "version": "1",
+      "release": 2,
+      "effective": "2026-06-17",
+      "sent_at": "2026-06-17T14:40:00Z",
+      "sender": "dispatch@cronus.example",
+      "recipients": [
+        "orders@customer-29.example"
+      ],
+      "cc": [
+        "customer-service@cronus.example"
+      ],
+      "thread_id": "EM-CR-1070",
+      "in_reply_to": "EM-CR-1070",
+      "body": "Hi,\n\nDispatch has confirmed 2026-06-23 as the arrival date for the remaining 13 units on CR-1070, shipment S-2098. Please use this date for your dock booking in place of 2026-06-20.\n\nThanks,\nCRONUS Dispatch"
+    },
+    {
       "id": "VN-065",
       "type": "Contract addendum",
       "title": "Late delivery credit",
@@ -2277,16 +3128,6 @@
       "title": "Dimensional inspection C-402",
       "order": "CR-1070",
       "body": "Measurement: 12.13 mm. Upper limit: 12.05 mm. Batch C-402 blocked.",
-      "release": 1,
-      "version": "1",
-      "effective": "2026-06-14"
-    },
-    {
-      "id": "EM-CR-1070",
-      "type": "Email",
-      "title": "Missing partial quantity",
-      "order": "CR-1070",
-      "body": "We are still missing 13 units for CR-1070. Please confirm the delivery date.",
       "release": 1,
       "version": "1",
       "effective": "2026-06-14"
@@ -2342,6 +3183,45 @@
       "effective": "2026-06-14"
     },
     {
+      "id": "EM-CR-1071",
+      "type": "Email",
+      "title": "CR-1071 · Arrival date for the remaining 36 units",
+      "order": "CR-1071",
+      "version": "1",
+      "release": 1,
+      "effective": "2026-06-15",
+      "sent_at": "2026-06-15T10:15:00Z",
+      "sender": "orders@customer-30.example",
+      "recipients": [
+        "customer-service@cronus.example"
+      ],
+      "cc": [
+        "dispatch@cronus.example"
+      ],
+      "thread_id": "EM-CR-1071",
+      "body": "Hi CRONUS team,\n\nWe are still missing 36 units on CR-1071. Our receiving team pencilled in 2026-06-21 as a provisional arrival date. Could you confirm before we book the dock?\n\nThanks,\nReceiving team"
+    },
+    {
+      "id": "EM-CR-1071-R1",
+      "type": "Email",
+      "title": "Re: CR-1071 · Arrival date for the remaining 36 units",
+      "order": "CR-1071",
+      "version": "1",
+      "release": 2,
+      "effective": "2026-06-18",
+      "sent_at": "2026-06-18T14:40:00Z",
+      "sender": "dispatch@cronus.example",
+      "recipients": [
+        "orders@customer-30.example"
+      ],
+      "cc": [
+        "customer-service@cronus.example"
+      ],
+      "thread_id": "EM-CR-1071",
+      "in_reply_to": "EM-CR-1071",
+      "body": "Hi,\n\nDispatch has confirmed 2026-06-24 as the arrival date for the remaining 36 units on CR-1071, shipment S-2100. Please use this date for your dock booking in place of 2026-06-21.\n\nThanks,\nCRONUS Dispatch"
+    },
+    {
       "id": "VN-066",
       "type": "Contract addendum",
       "title": "Late delivery credit",
@@ -2357,16 +3237,6 @@
       "title": "Dimensional inspection C-405",
       "order": "CR-1071",
       "body": "Measurement: 12.13 mm. Upper limit: 12.05 mm. Batch C-405 blocked.",
-      "release": 1,
-      "version": "1",
-      "effective": "2026-06-15"
-    },
-    {
-      "id": "EM-CR-1071",
-      "type": "Email",
-      "title": "Missing partial quantity",
-      "order": "CR-1071",
-      "body": "We are still missing 36 units for CR-1071. Please confirm the delivery date.",
       "release": 1,
       "version": "1",
       "effective": "2026-06-15"
@@ -2422,6 +3292,45 @@
       "effective": "2026-06-15"
     },
     {
+      "id": "EM-CR-1072",
+      "type": "Email",
+      "title": "CR-1072 · Arrival date for the remaining 77 units",
+      "order": "CR-1072",
+      "version": "1",
+      "release": 1,
+      "effective": "2026-06-16",
+      "sent_at": "2026-06-16T10:15:00Z",
+      "sender": "orders@customer-31.example",
+      "recipients": [
+        "customer-service@cronus.example"
+      ],
+      "cc": [
+        "dispatch@cronus.example"
+      ],
+      "thread_id": "EM-CR-1072",
+      "body": "Hi CRONUS team,\n\nWe are still missing 77 units on CR-1072. Our receiving team pencilled in 2026-06-22 as a provisional arrival date. Could you confirm before we book the dock?\n\nThanks,\nReceiving team"
+    },
+    {
+      "id": "EM-CR-1072-R1",
+      "type": "Email",
+      "title": "Re: CR-1072 · Arrival date for the remaining 77 units",
+      "order": "CR-1072",
+      "version": "1",
+      "release": 2,
+      "effective": "2026-06-19",
+      "sent_at": "2026-06-19T14:40:00Z",
+      "sender": "dispatch@cronus.example",
+      "recipients": [
+        "orders@customer-31.example"
+      ],
+      "cc": [
+        "customer-service@cronus.example"
+      ],
+      "thread_id": "EM-CR-1072",
+      "in_reply_to": "EM-CR-1072",
+      "body": "Hi,\n\nDispatch has confirmed 2026-06-25 as the arrival date for the remaining 77 units on CR-1072, shipment S-2102. Please use this date for your dock booking in place of 2026-06-22.\n\nThanks,\nCRONUS Dispatch"
+    },
+    {
       "id": "VN-067",
       "type": "Contract addendum",
       "title": "Late delivery credit",
@@ -2437,16 +3346,6 @@
       "title": "Dimensional inspection C-408",
       "order": "CR-1072",
       "body": "Measurement: 12.13 mm. Upper limit: 12.05 mm. Batch C-408 blocked.",
-      "release": 1,
-      "version": "1",
-      "effective": "2026-06-16"
-    },
-    {
-      "id": "EM-CR-1072",
-      "type": "Email",
-      "title": "Missing partial quantity",
-      "order": "CR-1072",
-      "body": "We are still missing 77 units for CR-1072. Please confirm the delivery date.",
       "release": 1,
       "version": "1",
       "effective": "2026-06-16"
@@ -2502,6 +3401,45 @@
       "effective": "2026-06-16"
     },
     {
+      "id": "EM-CR-1073",
+      "type": "Email",
+      "title": "CR-1073 · Arrival date for the remaining 121 units",
+      "order": "CR-1073",
+      "version": "1",
+      "release": 1,
+      "effective": "2026-06-17",
+      "sent_at": "2026-06-17T10:15:00Z",
+      "sender": "orders@customer-32.example",
+      "recipients": [
+        "customer-service@cronus.example"
+      ],
+      "cc": [
+        "dispatch@cronus.example"
+      ],
+      "thread_id": "EM-CR-1073",
+      "body": "Hi CRONUS team,\n\nWe are still missing 121 units on CR-1073. Our receiving team pencilled in 2026-06-23 as a provisional arrival date. Could you confirm before we book the dock?\n\nThanks,\nReceiving team"
+    },
+    {
+      "id": "EM-CR-1073-R1",
+      "type": "Email",
+      "title": "Re: CR-1073 · Arrival date for the remaining 121 units",
+      "order": "CR-1073",
+      "version": "1",
+      "release": 2,
+      "effective": "2026-06-20",
+      "sent_at": "2026-06-20T14:40:00Z",
+      "sender": "dispatch@cronus.example",
+      "recipients": [
+        "orders@customer-32.example"
+      ],
+      "cc": [
+        "customer-service@cronus.example"
+      ],
+      "thread_id": "EM-CR-1073",
+      "in_reply_to": "EM-CR-1073",
+      "body": "Hi,\n\nDispatch has confirmed 2026-06-26 as the arrival date for the remaining 121 units on CR-1073, shipment S-2104. Please use this date for your dock booking in place of 2026-06-23.\n\nThanks,\nCRONUS Dispatch"
+    },
+    {
       "id": "VN-068",
       "type": "Contract addendum",
       "title": "Late delivery credit",
@@ -2517,16 +3455,6 @@
       "title": "Dimensional inspection C-411",
       "order": "CR-1073",
       "body": "Measurement: 12.13 mm. Upper limit: 12.05 mm. Batch C-411 blocked.",
-      "release": 1,
-      "version": "1",
-      "effective": "2026-06-17"
-    },
-    {
-      "id": "EM-CR-1073",
-      "type": "Email",
-      "title": "Missing partial quantity",
-      "order": "CR-1073",
-      "body": "We are still missing 121 units for CR-1073. Please confirm the delivery date.",
       "release": 1,
       "version": "1",
       "effective": "2026-06-17"
@@ -2582,6 +3510,45 @@
       "effective": "2026-06-17"
     },
     {
+      "id": "EM-CR-1074",
+      "type": "Email",
+      "title": "CR-1074 · Arrival date for the remaining 44 units",
+      "order": "CR-1074",
+      "version": "1",
+      "release": 1,
+      "effective": "2026-06-18",
+      "sent_at": "2026-06-18T10:15:00Z",
+      "sender": "orders@customer-33.example",
+      "recipients": [
+        "customer-service@cronus.example"
+      ],
+      "cc": [
+        "dispatch@cronus.example"
+      ],
+      "thread_id": "EM-CR-1074",
+      "body": "Hi CRONUS team,\n\nWe are still missing 44 units on CR-1074. Our receiving team pencilled in 2026-06-24 as a provisional arrival date. Could you confirm before we book the dock?\n\nThanks,\nReceiving team"
+    },
+    {
+      "id": "EM-CR-1074-R1",
+      "type": "Email",
+      "title": "Re: CR-1074 · Arrival date for the remaining 44 units",
+      "order": "CR-1074",
+      "version": "1",
+      "release": 2,
+      "effective": "2026-06-21",
+      "sent_at": "2026-06-21T14:40:00Z",
+      "sender": "dispatch@cronus.example",
+      "recipients": [
+        "orders@customer-33.example"
+      ],
+      "cc": [
+        "customer-service@cronus.example"
+      ],
+      "thread_id": "EM-CR-1074",
+      "in_reply_to": "EM-CR-1074",
+      "body": "Hi,\n\nDispatch has confirmed 2026-06-27 as the arrival date for the remaining 44 units on CR-1074, shipment S-2106. Please use this date for your dock booking in place of 2026-06-24.\n\nThanks,\nCRONUS Dispatch"
+    },
+    {
       "id": "VN-069",
       "type": "Contract addendum",
       "title": "Late delivery credit",
@@ -2597,16 +3564,6 @@
       "title": "Dimensional inspection C-414",
       "order": "CR-1074",
       "body": "Measurement: 12.13 mm. Upper limit: 12.05 mm. Batch C-414 blocked.",
-      "release": 1,
-      "version": "1",
-      "effective": "2026-06-18"
-    },
-    {
-      "id": "EM-CR-1074",
-      "type": "Email",
-      "title": "Missing partial quantity",
-      "order": "CR-1074",
-      "body": "We are still missing 44 units for CR-1074. Please confirm the delivery date.",
       "release": 1,
       "version": "1",
       "effective": "2026-06-18"
@@ -2662,6 +3619,45 @@
       "effective": "2026-06-18"
     },
     {
+      "id": "EM-CR-1075",
+      "type": "Email",
+      "title": "CR-1075 · Arrival date for the remaining 125 units",
+      "order": "CR-1075",
+      "version": "1",
+      "release": 1,
+      "effective": "2026-06-19",
+      "sent_at": "2026-06-19T10:15:00Z",
+      "sender": "orders@customer-34.example",
+      "recipients": [
+        "customer-service@cronus.example"
+      ],
+      "cc": [
+        "dispatch@cronus.example"
+      ],
+      "thread_id": "EM-CR-1075",
+      "body": "Hi CRONUS team,\n\nWe are still missing 125 units on CR-1075. Our receiving team pencilled in 2026-06-25 as a provisional arrival date. Could you confirm before we book the dock?\n\nThanks,\nReceiving team"
+    },
+    {
+      "id": "EM-CR-1075-R1",
+      "type": "Email",
+      "title": "Re: CR-1075 · Arrival date for the remaining 125 units",
+      "order": "CR-1075",
+      "version": "1",
+      "release": 2,
+      "effective": "2026-06-22",
+      "sent_at": "2026-06-22T14:40:00Z",
+      "sender": "dispatch@cronus.example",
+      "recipients": [
+        "orders@customer-34.example"
+      ],
+      "cc": [
+        "customer-service@cronus.example"
+      ],
+      "thread_id": "EM-CR-1075",
+      "in_reply_to": "EM-CR-1075",
+      "body": "Hi,\n\nDispatch has confirmed 2026-06-28 as the arrival date for the remaining 125 units on CR-1075, shipment S-2108. Please use this date for your dock booking in place of 2026-06-25.\n\nThanks,\nCRONUS Dispatch"
+    },
+    {
       "id": "VN-070",
       "type": "Contract addendum",
       "title": "Late delivery credit",
@@ -2677,16 +3673,6 @@
       "title": "Dimensional inspection C-417",
       "order": "CR-1075",
       "body": "Measurement: 12.13 mm. Upper limit: 12.05 mm. Batch C-417 blocked.",
-      "release": 1,
-      "version": "1",
-      "effective": "2026-06-19"
-    },
-    {
-      "id": "EM-CR-1075",
-      "type": "Email",
-      "title": "Missing partial quantity",
-      "order": "CR-1075",
-      "body": "We are still missing 125 units for CR-1075. Please confirm the delivery date.",
       "release": 1,
       "version": "1",
       "effective": "2026-06-19"
@@ -2742,6 +3728,45 @@
       "effective": "2026-06-19"
     },
     {
+      "id": "EM-CR-1076",
+      "type": "Email",
+      "title": "CR-1076 · Arrival date for the remaining 58 units",
+      "order": "CR-1076",
+      "version": "1",
+      "release": 1,
+      "effective": "2026-06-20",
+      "sent_at": "2026-06-20T10:15:00Z",
+      "sender": "orders@customer-35.example",
+      "recipients": [
+        "customer-service@cronus.example"
+      ],
+      "cc": [
+        "dispatch@cronus.example"
+      ],
+      "thread_id": "EM-CR-1076",
+      "body": "Hi CRONUS team,\n\nWe are still missing 58 units on CR-1076. Our receiving team pencilled in 2026-06-26 as a provisional arrival date. Could you confirm before we book the dock?\n\nThanks,\nReceiving team"
+    },
+    {
+      "id": "EM-CR-1076-R1",
+      "type": "Email",
+      "title": "Re: CR-1076 · Arrival date for the remaining 58 units",
+      "order": "CR-1076",
+      "version": "1",
+      "release": 2,
+      "effective": "2026-06-23",
+      "sent_at": "2026-06-23T14:40:00Z",
+      "sender": "dispatch@cronus.example",
+      "recipients": [
+        "orders@customer-35.example"
+      ],
+      "cc": [
+        "customer-service@cronus.example"
+      ],
+      "thread_id": "EM-CR-1076",
+      "in_reply_to": "EM-CR-1076",
+      "body": "Hi,\n\nDispatch has confirmed 2026-06-29 as the arrival date for the remaining 58 units on CR-1076, shipment S-2110. Please use this date for your dock booking in place of 2026-06-26.\n\nThanks,\nCRONUS Dispatch"
+    },
+    {
       "id": "VN-071",
       "type": "Contract addendum",
       "title": "Late delivery credit",
@@ -2757,16 +3782,6 @@
       "title": "Dimensional inspection C-420",
       "order": "CR-1076",
       "body": "Measurement: 12.13 mm. Upper limit: 12.05 mm. Batch C-420 blocked.",
-      "release": 1,
-      "version": "1",
-      "effective": "2026-06-20"
-    },
-    {
-      "id": "EM-CR-1076",
-      "type": "Email",
-      "title": "Missing partial quantity",
-      "order": "CR-1076",
-      "body": "We are still missing 58 units for CR-1076. Please confirm the delivery date.",
       "release": 1,
       "version": "1",
       "effective": "2026-06-20"
@@ -2822,6 +3837,45 @@
       "effective": "2026-06-20"
     },
     {
+      "id": "EM-CR-1077",
+      "type": "Email",
+      "title": "CR-1077 · Arrival date for the remaining 80 units",
+      "order": "CR-1077",
+      "version": "1",
+      "release": 1,
+      "effective": "2026-06-21",
+      "sent_at": "2026-06-21T10:15:00Z",
+      "sender": "orders@customer-36.example",
+      "recipients": [
+        "customer-service@cronus.example"
+      ],
+      "cc": [
+        "dispatch@cronus.example"
+      ],
+      "thread_id": "EM-CR-1077",
+      "body": "Hi CRONUS team,\n\nWe are still missing 80 units on CR-1077. Our receiving team pencilled in 2026-06-27 as a provisional arrival date. Could you confirm before we book the dock?\n\nThanks,\nReceiving team"
+    },
+    {
+      "id": "EM-CR-1077-R1",
+      "type": "Email",
+      "title": "Re: CR-1077 · Arrival date for the remaining 80 units",
+      "order": "CR-1077",
+      "version": "1",
+      "release": 2,
+      "effective": "2026-06-24",
+      "sent_at": "2026-06-24T14:40:00Z",
+      "sender": "dispatch@cronus.example",
+      "recipients": [
+        "orders@customer-36.example"
+      ],
+      "cc": [
+        "customer-service@cronus.example"
+      ],
+      "thread_id": "EM-CR-1077",
+      "in_reply_to": "EM-CR-1077",
+      "body": "Hi,\n\nDispatch has confirmed 2026-06-30 as the arrival date for the remaining 80 units on CR-1077, shipment S-2112. Please use this date for your dock booking in place of 2026-06-27.\n\nThanks,\nCRONUS Dispatch"
+    },
+    {
       "id": "VN-072",
       "type": "Contract addendum",
       "title": "Late delivery credit",
@@ -2837,16 +3891,6 @@
       "title": "Dimensional inspection C-423",
       "order": "CR-1077",
       "body": "Measurement: 12.13 mm. Upper limit: 12.05 mm. Batch C-423 blocked.",
-      "release": 1,
-      "version": "1",
-      "effective": "2026-06-21"
-    },
-    {
-      "id": "EM-CR-1077",
-      "type": "Email",
-      "title": "Missing partial quantity",
-      "order": "CR-1077",
-      "body": "We are still missing 80 units for CR-1077. Please confirm the delivery date.",
       "release": 1,
       "version": "1",
       "effective": "2026-06-21"
@@ -2902,6 +3946,45 @@
       "effective": "2026-06-21"
     },
     {
+      "id": "EM-CR-1078",
+      "type": "Email",
+      "title": "CR-1078 · Arrival date for the remaining 101 units",
+      "order": "CR-1078",
+      "version": "1",
+      "release": 1,
+      "effective": "2026-06-22",
+      "sent_at": "2026-06-22T10:15:00Z",
+      "sender": "orders@customer-37.example",
+      "recipients": [
+        "customer-service@cronus.example"
+      ],
+      "cc": [
+        "dispatch@cronus.example"
+      ],
+      "thread_id": "EM-CR-1078",
+      "body": "Hi CRONUS team,\n\nWe are still missing 101 units on CR-1078. Our receiving team pencilled in 2026-06-28 as a provisional arrival date. Could you confirm before we book the dock?\n\nThanks,\nReceiving team"
+    },
+    {
+      "id": "EM-CR-1078-R1",
+      "type": "Email",
+      "title": "Re: CR-1078 · Arrival date for the remaining 101 units",
+      "order": "CR-1078",
+      "version": "1",
+      "release": 2,
+      "effective": "2026-06-25",
+      "sent_at": "2026-06-25T14:40:00Z",
+      "sender": "dispatch@cronus.example",
+      "recipients": [
+        "orders@customer-37.example"
+      ],
+      "cc": [
+        "customer-service@cronus.example"
+      ],
+      "thread_id": "EM-CR-1078",
+      "in_reply_to": "EM-CR-1078",
+      "body": "Hi,\n\nDispatch has confirmed 2026-07-01 as the arrival date for the remaining 101 units on CR-1078, shipment S-2114. Please use this date for your dock booking in place of 2026-06-28.\n\nThanks,\nCRONUS Dispatch"
+    },
+    {
       "id": "VN-073",
       "type": "Contract addendum",
       "title": "Late delivery credit",
@@ -2917,16 +4000,6 @@
       "title": "Dimensional inspection C-426",
       "order": "CR-1078",
       "body": "Measurement: 12.13 mm. Upper limit: 12.05 mm. Batch C-426 blocked.",
-      "release": 1,
-      "version": "1",
-      "effective": "2026-06-22"
-    },
-    {
-      "id": "EM-CR-1078",
-      "type": "Email",
-      "title": "Missing partial quantity",
-      "order": "CR-1078",
-      "body": "We are still missing 101 units for CR-1078. Please confirm the delivery date.",
       "release": 1,
       "version": "1",
       "effective": "2026-06-22"
@@ -2982,6 +4055,45 @@
       "effective": "2026-06-22"
     },
     {
+      "id": "EM-CR-1079",
+      "type": "Email",
+      "title": "CR-1079 · Arrival date for the remaining 114 units",
+      "order": "CR-1079",
+      "version": "1",
+      "release": 1,
+      "effective": "2026-06-23",
+      "sent_at": "2026-06-23T10:15:00Z",
+      "sender": "orders@customer-01.example",
+      "recipients": [
+        "customer-service@cronus.example"
+      ],
+      "cc": [
+        "dispatch@cronus.example"
+      ],
+      "thread_id": "EM-CR-1079",
+      "body": "Hi CRONUS team,\n\nWe are still missing 114 units on CR-1079. Our receiving team pencilled in 2026-06-29 as a provisional arrival date. Could you confirm before we book the dock?\n\nThanks,\nReceiving team"
+    },
+    {
+      "id": "EM-CR-1079-R1",
+      "type": "Email",
+      "title": "Re: CR-1079 · Arrival date for the remaining 114 units",
+      "order": "CR-1079",
+      "version": "1",
+      "release": 2,
+      "effective": "2026-06-26",
+      "sent_at": "2026-06-26T14:40:00Z",
+      "sender": "dispatch@cronus.example",
+      "recipients": [
+        "orders@customer-01.example"
+      ],
+      "cc": [
+        "customer-service@cronus.example"
+      ],
+      "thread_id": "EM-CR-1079",
+      "in_reply_to": "EM-CR-1079",
+      "body": "Hi,\n\nDispatch has confirmed 2026-07-02 as the arrival date for the remaining 114 units on CR-1079, shipment S-2116. Please use this date for your dock booking in place of 2026-06-29.\n\nThanks,\nCRONUS Dispatch"
+    },
+    {
       "id": "VN-074",
       "type": "Contract addendum",
       "title": "Late delivery credit",
@@ -2997,16 +4109,6 @@
       "title": "Dimensional inspection C-429",
       "order": "CR-1079",
       "body": "Measurement: 12.13 mm. Upper limit: 12.05 mm. Batch C-429 blocked.",
-      "release": 1,
-      "version": "1",
-      "effective": "2026-06-23"
-    },
-    {
-      "id": "EM-CR-1079",
-      "type": "Email",
-      "title": "Missing partial quantity",
-      "order": "CR-1079",
-      "body": "We are still missing 114 units for CR-1079. Please confirm the delivery date.",
       "release": 1,
       "version": "1",
       "effective": "2026-06-23"
@@ -3062,6 +4164,45 @@
       "effective": "2026-06-23"
     },
     {
+      "id": "EM-CR-1080",
+      "type": "Email",
+      "title": "CR-1080 · Arrival date for the remaining 59 units",
+      "order": "CR-1080",
+      "version": "1",
+      "release": 1,
+      "effective": "2026-06-24",
+      "sent_at": "2026-06-24T10:15:00Z",
+      "sender": "orders@customer-02.example",
+      "recipients": [
+        "customer-service@cronus.example"
+      ],
+      "cc": [
+        "dispatch@cronus.example"
+      ],
+      "thread_id": "EM-CR-1080",
+      "body": "Hi CRONUS team,\n\nWe are still missing 59 units on CR-1080. Our receiving team pencilled in 2026-06-30 as a provisional arrival date. Could you confirm before we book the dock?\n\nThanks,\nReceiving team"
+    },
+    {
+      "id": "EM-CR-1080-R1",
+      "type": "Email",
+      "title": "Re: CR-1080 · Arrival date for the remaining 59 units",
+      "order": "CR-1080",
+      "version": "1",
+      "release": 2,
+      "effective": "2026-06-27",
+      "sent_at": "2026-06-27T14:40:00Z",
+      "sender": "dispatch@cronus.example",
+      "recipients": [
+        "orders@customer-02.example"
+      ],
+      "cc": [
+        "customer-service@cronus.example"
+      ],
+      "thread_id": "EM-CR-1080",
+      "in_reply_to": "EM-CR-1080",
+      "body": "Hi,\n\nDispatch has confirmed 2026-07-03 as the arrival date for the remaining 59 units on CR-1080, shipment S-2118. Please use this date for your dock booking in place of 2026-06-30.\n\nThanks,\nCRONUS Dispatch"
+    },
+    {
       "id": "VN-075",
       "type": "Contract addendum",
       "title": "Late delivery credit",
@@ -3077,16 +4218,6 @@
       "title": "Dimensional inspection C-432",
       "order": "CR-1080",
       "body": "Measurement: 12.13 mm. Upper limit: 12.05 mm. Batch C-432 blocked.",
-      "release": 1,
-      "version": "1",
-      "effective": "2026-06-24"
-    },
-    {
-      "id": "EM-CR-1080",
-      "type": "Email",
-      "title": "Missing partial quantity",
-      "order": "CR-1080",
-      "body": "We are still missing 59 units for CR-1080. Please confirm the delivery date.",
       "release": 1,
       "version": "1",
       "effective": "2026-06-24"
@@ -3142,6 +4273,45 @@
       "effective": "2026-06-24"
     },
     {
+      "id": "EM-CR-1081",
+      "type": "Email",
+      "title": "CR-1081 · Arrival date for the remaining 33 units",
+      "order": "CR-1081",
+      "version": "1",
+      "release": 1,
+      "effective": "2026-06-25",
+      "sent_at": "2026-06-25T10:15:00Z",
+      "sender": "orders@customer-03.example",
+      "recipients": [
+        "customer-service@cronus.example"
+      ],
+      "cc": [
+        "dispatch@cronus.example"
+      ],
+      "thread_id": "EM-CR-1081",
+      "body": "Hi CRONUS team,\n\nWe are still missing 33 units on CR-1081. Our receiving team pencilled in 2026-07-01 as a provisional arrival date. Could you confirm before we book the dock?\n\nThanks,\nReceiving team"
+    },
+    {
+      "id": "EM-CR-1081-R1",
+      "type": "Email",
+      "title": "Re: CR-1081 · Arrival date for the remaining 33 units",
+      "order": "CR-1081",
+      "version": "1",
+      "release": 2,
+      "effective": "2026-06-28",
+      "sent_at": "2026-06-28T14:40:00Z",
+      "sender": "dispatch@cronus.example",
+      "recipients": [
+        "orders@customer-03.example"
+      ],
+      "cc": [
+        "customer-service@cronus.example"
+      ],
+      "thread_id": "EM-CR-1081",
+      "in_reply_to": "EM-CR-1081",
+      "body": "Hi,\n\nDispatch has confirmed 2026-07-04 as the arrival date for the remaining 33 units on CR-1081, shipment S-2120. Please use this date for your dock booking in place of 2026-07-01.\n\nThanks,\nCRONUS Dispatch"
+    },
+    {
       "id": "VN-076",
       "type": "Contract addendum",
       "title": "Late delivery credit",
@@ -3157,16 +4327,6 @@
       "title": "Dimensional inspection C-435",
       "order": "CR-1081",
       "body": "Measurement: 12.13 mm. Upper limit: 12.05 mm. Batch C-435 blocked.",
-      "release": 1,
-      "version": "1",
-      "effective": "2026-06-25"
-    },
-    {
-      "id": "EM-CR-1081",
-      "type": "Email",
-      "title": "Missing partial quantity",
-      "order": "CR-1081",
-      "body": "We are still missing 33 units for CR-1081. Please confirm the delivery date.",
       "release": 1,
       "version": "1",
       "effective": "2026-06-25"
@@ -3222,6 +4382,45 @@
       "effective": "2026-06-25"
     },
     {
+      "id": "EM-CR-1082",
+      "type": "Email",
+      "title": "CR-1082 · Arrival date for the remaining 70 units",
+      "order": "CR-1082",
+      "version": "1",
+      "release": 1,
+      "effective": "2026-06-26",
+      "sent_at": "2026-06-26T10:15:00Z",
+      "sender": "orders@customer-04.example",
+      "recipients": [
+        "customer-service@cronus.example"
+      ],
+      "cc": [
+        "dispatch@cronus.example"
+      ],
+      "thread_id": "EM-CR-1082",
+      "body": "Hi CRONUS team,\n\nWe are still missing 70 units on CR-1082. Our receiving team pencilled in 2026-07-02 as a provisional arrival date. Could you confirm before we book the dock?\n\nThanks,\nReceiving team"
+    },
+    {
+      "id": "EM-CR-1082-R1",
+      "type": "Email",
+      "title": "Re: CR-1082 · Arrival date for the remaining 70 units",
+      "order": "CR-1082",
+      "version": "1",
+      "release": 2,
+      "effective": "2026-06-29",
+      "sent_at": "2026-06-29T14:40:00Z",
+      "sender": "dispatch@cronus.example",
+      "recipients": [
+        "orders@customer-04.example"
+      ],
+      "cc": [
+        "customer-service@cronus.example"
+      ],
+      "thread_id": "EM-CR-1082",
+      "in_reply_to": "EM-CR-1082",
+      "body": "Hi,\n\nDispatch has confirmed 2026-07-05 as the arrival date for the remaining 70 units on CR-1082, shipment S-2122. Please use this date for your dock booking in place of 2026-07-02.\n\nThanks,\nCRONUS Dispatch"
+    },
+    {
       "id": "VN-077",
       "type": "Contract addendum",
       "title": "Late delivery credit",
@@ -3237,16 +4436,6 @@
       "title": "Dimensional inspection C-438",
       "order": "CR-1082",
       "body": "Measurement: 12.13 mm. Upper limit: 12.05 mm. Batch C-438 blocked.",
-      "release": 1,
-      "version": "1",
-      "effective": "2026-06-26"
-    },
-    {
-      "id": "EM-CR-1082",
-      "type": "Email",
-      "title": "Missing partial quantity",
-      "order": "CR-1082",
-      "body": "We are still missing 70 units for CR-1082. Please confirm the delivery date.",
       "release": 1,
       "version": "1",
       "effective": "2026-06-26"
@@ -3302,6 +4491,45 @@
       "effective": "2026-06-26"
     },
     {
+      "id": "EM-CR-1083",
+      "type": "Email",
+      "title": "CR-1083 · Arrival date for the remaining 92 units",
+      "order": "CR-1083",
+      "version": "1",
+      "release": 1,
+      "effective": "2026-06-27",
+      "sent_at": "2026-06-27T10:15:00Z",
+      "sender": "orders@customer-05.example",
+      "recipients": [
+        "customer-service@cronus.example"
+      ],
+      "cc": [
+        "dispatch@cronus.example"
+      ],
+      "thread_id": "EM-CR-1083",
+      "body": "Hi CRONUS team,\n\nWe are still missing 92 units on CR-1083. Our receiving team pencilled in 2026-07-03 as a provisional arrival date. Could you confirm before we book the dock?\n\nThanks,\nReceiving team"
+    },
+    {
+      "id": "EM-CR-1083-R1",
+      "type": "Email",
+      "title": "Re: CR-1083 · Arrival date for the remaining 92 units",
+      "order": "CR-1083",
+      "version": "1",
+      "release": 2,
+      "effective": "2026-06-30",
+      "sent_at": "2026-06-30T14:40:00Z",
+      "sender": "dispatch@cronus.example",
+      "recipients": [
+        "orders@customer-05.example"
+      ],
+      "cc": [
+        "customer-service@cronus.example"
+      ],
+      "thread_id": "EM-CR-1083",
+      "in_reply_to": "EM-CR-1083",
+      "body": "Hi,\n\nDispatch has confirmed 2026-07-06 as the arrival date for the remaining 92 units on CR-1083, shipment S-2124. Please use this date for your dock booking in place of 2026-07-03.\n\nThanks,\nCRONUS Dispatch"
+    },
+    {
       "id": "VN-078",
       "type": "Contract addendum",
       "title": "Late delivery credit",
@@ -3317,16 +4545,6 @@
       "title": "Dimensional inspection C-441",
       "order": "CR-1083",
       "body": "Measurement: 12.13 mm. Upper limit: 12.05 mm. Batch C-441 blocked.",
-      "release": 1,
-      "version": "1",
-      "effective": "2026-06-27"
-    },
-    {
-      "id": "EM-CR-1083",
-      "type": "Email",
-      "title": "Missing partial quantity",
-      "order": "CR-1083",
-      "body": "We are still missing 92 units for CR-1083. Please confirm the delivery date.",
       "release": 1,
       "version": "1",
       "effective": "2026-06-27"
@@ -3382,6 +4600,45 @@
       "effective": "2026-06-27"
     },
     {
+      "id": "EM-CR-1084",
+      "type": "Email",
+      "title": "CR-1084 · Arrival date for the remaining 63 units",
+      "order": "CR-1084",
+      "version": "1",
+      "release": 1,
+      "effective": "2026-06-28",
+      "sent_at": "2026-06-28T10:15:00Z",
+      "sender": "orders@customer-06.example",
+      "recipients": [
+        "customer-service@cronus.example"
+      ],
+      "cc": [
+        "dispatch@cronus.example"
+      ],
+      "thread_id": "EM-CR-1084",
+      "body": "Hi CRONUS team,\n\nWe are still missing 63 units on CR-1084. Our receiving team pencilled in 2026-07-04 as a provisional arrival date. Could you confirm before we book the dock?\n\nThanks,\nReceiving team"
+    },
+    {
+      "id": "EM-CR-1084-R1",
+      "type": "Email",
+      "title": "Re: CR-1084 · Arrival date for the remaining 63 units",
+      "order": "CR-1084",
+      "version": "1",
+      "release": 2,
+      "effective": "2026-07-01",
+      "sent_at": "2026-07-01T14:40:00Z",
+      "sender": "dispatch@cronus.example",
+      "recipients": [
+        "orders@customer-06.example"
+      ],
+      "cc": [
+        "customer-service@cronus.example"
+      ],
+      "thread_id": "EM-CR-1084",
+      "in_reply_to": "EM-CR-1084",
+      "body": "Hi,\n\nDispatch has confirmed 2026-07-07 as the arrival date for the remaining 63 units on CR-1084, shipment S-2126. Please use this date for your dock booking in place of 2026-07-04.\n\nThanks,\nCRONUS Dispatch"
+    },
+    {
       "id": "VN-079",
       "type": "Contract addendum",
       "title": "Late delivery credit",
@@ -3397,16 +4654,6 @@
       "title": "Dimensional inspection C-444",
       "order": "CR-1084",
       "body": "Measurement: 12.13 mm. Upper limit: 12.05 mm. Batch C-444 blocked.",
-      "release": 1,
-      "version": "1",
-      "effective": "2026-06-28"
-    },
-    {
-      "id": "EM-CR-1084",
-      "type": "Email",
-      "title": "Missing partial quantity",
-      "order": "CR-1084",
-      "body": "We are still missing 63 units for CR-1084. Please confirm the delivery date.",
       "release": 1,
       "version": "1",
       "effective": "2026-06-28"
@@ -3462,6 +4709,45 @@
       "effective": "2026-06-28"
     },
     {
+      "id": "EM-CR-1085",
+      "type": "Email",
+      "title": "CR-1085 · Arrival date for the remaining 69 units",
+      "order": "CR-1085",
+      "version": "1",
+      "release": 1,
+      "effective": "2026-06-29",
+      "sent_at": "2026-06-29T10:15:00Z",
+      "sender": "orders@customer-07.example",
+      "recipients": [
+        "customer-service@cronus.example"
+      ],
+      "cc": [
+        "dispatch@cronus.example"
+      ],
+      "thread_id": "EM-CR-1085",
+      "body": "Hi CRONUS team,\n\nWe are still missing 69 units on CR-1085. Our receiving team pencilled in 2026-07-05 as a provisional arrival date. Could you confirm before we book the dock?\n\nThanks,\nReceiving team"
+    },
+    {
+      "id": "EM-CR-1085-R1",
+      "type": "Email",
+      "title": "Re: CR-1085 · Arrival date for the remaining 69 units",
+      "order": "CR-1085",
+      "version": "1",
+      "release": 2,
+      "effective": "2026-07-02",
+      "sent_at": "2026-07-02T14:40:00Z",
+      "sender": "dispatch@cronus.example",
+      "recipients": [
+        "orders@customer-07.example"
+      ],
+      "cc": [
+        "customer-service@cronus.example"
+      ],
+      "thread_id": "EM-CR-1085",
+      "in_reply_to": "EM-CR-1085",
+      "body": "Hi,\n\nDispatch has confirmed 2026-07-08 as the arrival date for the remaining 69 units on CR-1085, shipment S-2128. Please use this date for your dock booking in place of 2026-07-05.\n\nThanks,\nCRONUS Dispatch"
+    },
+    {
       "id": "VN-080",
       "type": "Contract addendum",
       "title": "Late delivery credit",
@@ -3477,16 +4763,6 @@
       "title": "Dimensional inspection C-447",
       "order": "CR-1085",
       "body": "Measurement: 12.13 mm. Upper limit: 12.05 mm. Batch C-447 blocked.",
-      "release": 1,
-      "version": "1",
-      "effective": "2026-06-29"
-    },
-    {
-      "id": "EM-CR-1085",
-      "type": "Email",
-      "title": "Missing partial quantity",
-      "order": "CR-1085",
-      "body": "We are still missing 69 units for CR-1085. Please confirm the delivery date.",
       "release": 1,
       "version": "1",
       "effective": "2026-06-29"
@@ -3542,6 +4818,45 @@
       "effective": "2026-06-29"
     },
     {
+      "id": "EM-CR-1086",
+      "type": "Email",
+      "title": "CR-1086 · Arrival date for the remaining 11 units",
+      "order": "CR-1086",
+      "version": "1",
+      "release": 1,
+      "effective": "2026-06-30",
+      "sent_at": "2026-06-30T10:15:00Z",
+      "sender": "orders@customer-08.example",
+      "recipients": [
+        "customer-service@cronus.example"
+      ],
+      "cc": [
+        "dispatch@cronus.example"
+      ],
+      "thread_id": "EM-CR-1086",
+      "body": "Hi CRONUS team,\n\nWe are still missing 11 units on CR-1086. Our receiving team pencilled in 2026-07-06 as a provisional arrival date. Could you confirm before we book the dock?\n\nThanks,\nReceiving team"
+    },
+    {
+      "id": "EM-CR-1086-R1",
+      "type": "Email",
+      "title": "Re: CR-1086 · Arrival date for the remaining 11 units",
+      "order": "CR-1086",
+      "version": "1",
+      "release": 2,
+      "effective": "2026-07-03",
+      "sent_at": "2026-07-03T14:40:00Z",
+      "sender": "dispatch@cronus.example",
+      "recipients": [
+        "orders@customer-08.example"
+      ],
+      "cc": [
+        "customer-service@cronus.example"
+      ],
+      "thread_id": "EM-CR-1086",
+      "in_reply_to": "EM-CR-1086",
+      "body": "Hi,\n\nDispatch has confirmed 2026-07-09 as the arrival date for the remaining 11 units on CR-1086, shipment S-2130. Please use this date for your dock booking in place of 2026-07-06.\n\nThanks,\nCRONUS Dispatch"
+    },
+    {
       "id": "VN-081",
       "type": "Contract addendum",
       "title": "Late delivery credit",
@@ -3557,16 +4872,6 @@
       "title": "Dimensional inspection C-450",
       "order": "CR-1086",
       "body": "Measurement: 12.13 mm. Upper limit: 12.05 mm. Batch C-450 blocked.",
-      "release": 1,
-      "version": "1",
-      "effective": "2026-06-30"
-    },
-    {
-      "id": "EM-CR-1086",
-      "type": "Email",
-      "title": "Missing partial quantity",
-      "order": "CR-1086",
-      "body": "We are still missing 11 units for CR-1086. Please confirm the delivery date.",
       "release": 1,
       "version": "1",
       "effective": "2026-06-30"
@@ -3622,6 +4927,45 @@
       "effective": "2026-06-30"
     },
     {
+      "id": "EM-CR-1087",
+      "type": "Email",
+      "title": "CR-1087 · Arrival date for the remaining 63 units",
+      "order": "CR-1087",
+      "version": "1",
+      "release": 1,
+      "effective": "2026-07-01",
+      "sent_at": "2026-07-01T10:15:00Z",
+      "sender": "orders@customer-09.example",
+      "recipients": [
+        "customer-service@cronus.example"
+      ],
+      "cc": [
+        "dispatch@cronus.example"
+      ],
+      "thread_id": "EM-CR-1087",
+      "body": "Hi CRONUS team,\n\nWe are still missing 63 units on CR-1087. Our receiving team pencilled in 2026-07-07 as a provisional arrival date. Could you confirm before we book the dock?\n\nThanks,\nReceiving team"
+    },
+    {
+      "id": "EM-CR-1087-R1",
+      "type": "Email",
+      "title": "Re: CR-1087 · Arrival date for the remaining 63 units",
+      "order": "CR-1087",
+      "version": "1",
+      "release": 2,
+      "effective": "2026-07-04",
+      "sent_at": "2026-07-04T14:40:00Z",
+      "sender": "dispatch@cronus.example",
+      "recipients": [
+        "orders@customer-09.example"
+      ],
+      "cc": [
+        "customer-service@cronus.example"
+      ],
+      "thread_id": "EM-CR-1087",
+      "in_reply_to": "EM-CR-1087",
+      "body": "Hi,\n\nDispatch has confirmed 2026-07-10 as the arrival date for the remaining 63 units on CR-1087, shipment S-2132. Please use this date for your dock booking in place of 2026-07-07.\n\nThanks,\nCRONUS Dispatch"
+    },
+    {
       "id": "VN-082",
       "type": "Contract addendum",
       "title": "Late delivery credit",
@@ -3637,16 +4981,6 @@
       "title": "Dimensional inspection C-453",
       "order": "CR-1087",
       "body": "Measurement: 12.13 mm. Upper limit: 12.05 mm. Batch C-453 blocked.",
-      "release": 1,
-      "version": "1",
-      "effective": "2026-07-01"
-    },
-    {
-      "id": "EM-CR-1087",
-      "type": "Email",
-      "title": "Missing partial quantity",
-      "order": "CR-1087",
-      "body": "We are still missing 63 units for CR-1087. Please confirm the delivery date.",
       "release": 1,
       "version": "1",
       "effective": "2026-07-01"
@@ -3702,6 +5036,45 @@
       "effective": "2026-07-01"
     },
     {
+      "id": "EM-CR-1088",
+      "type": "Email",
+      "title": "CR-1088 · Arrival date for the remaining 61 units",
+      "order": "CR-1088",
+      "version": "1",
+      "release": 1,
+      "effective": "2026-07-02",
+      "sent_at": "2026-07-02T10:15:00Z",
+      "sender": "orders@customer-10.example",
+      "recipients": [
+        "customer-service@cronus.example"
+      ],
+      "cc": [
+        "dispatch@cronus.example"
+      ],
+      "thread_id": "EM-CR-1088",
+      "body": "Hi CRONUS team,\n\nWe are still missing 61 units on CR-1088. Our receiving team pencilled in 2026-07-08 as a provisional arrival date. Could you confirm before we book the dock?\n\nThanks,\nReceiving team"
+    },
+    {
+      "id": "EM-CR-1088-R1",
+      "type": "Email",
+      "title": "Re: CR-1088 · Arrival date for the remaining 61 units",
+      "order": "CR-1088",
+      "version": "1",
+      "release": 2,
+      "effective": "2026-07-05",
+      "sent_at": "2026-07-05T14:40:00Z",
+      "sender": "dispatch@cronus.example",
+      "recipients": [
+        "orders@customer-10.example"
+      ],
+      "cc": [
+        "customer-service@cronus.example"
+      ],
+      "thread_id": "EM-CR-1088",
+      "in_reply_to": "EM-CR-1088",
+      "body": "Hi,\n\nDispatch has confirmed 2026-07-11 as the arrival date for the remaining 61 units on CR-1088, shipment S-2134. Please use this date for your dock booking in place of 2026-07-08.\n\nThanks,\nCRONUS Dispatch"
+    },
+    {
       "id": "VN-083",
       "type": "Contract addendum",
       "title": "Late delivery credit",
@@ -3717,16 +5090,6 @@
       "title": "Dimensional inspection C-456",
       "order": "CR-1088",
       "body": "Measurement: 12.13 mm. Upper limit: 12.05 mm. Batch C-456 blocked.",
-      "release": 1,
-      "version": "1",
-      "effective": "2026-07-02"
-    },
-    {
-      "id": "EM-CR-1088",
-      "type": "Email",
-      "title": "Missing partial quantity",
-      "order": "CR-1088",
-      "body": "We are still missing 61 units for CR-1088. Please confirm the delivery date.",
       "release": 1,
       "version": "1",
       "effective": "2026-07-02"
@@ -3782,6 +5145,45 @@
       "effective": "2026-07-02"
     },
     {
+      "id": "EM-CR-1089",
+      "type": "Email",
+      "title": "CR-1089 · Arrival date for the remaining 101 units",
+      "order": "CR-1089",
+      "version": "1",
+      "release": 1,
+      "effective": "2026-07-03",
+      "sent_at": "2026-07-03T10:15:00Z",
+      "sender": "orders@customer-11.example",
+      "recipients": [
+        "customer-service@cronus.example"
+      ],
+      "cc": [
+        "dispatch@cronus.example"
+      ],
+      "thread_id": "EM-CR-1089",
+      "body": "Hi CRONUS team,\n\nWe are still missing 101 units on CR-1089. Our receiving team pencilled in 2026-07-09 as a provisional arrival date. Could you confirm before we book the dock?\n\nThanks,\nReceiving team"
+    },
+    {
+      "id": "EM-CR-1089-R1",
+      "type": "Email",
+      "title": "Re: CR-1089 · Arrival date for the remaining 101 units",
+      "order": "CR-1089",
+      "version": "1",
+      "release": 2,
+      "effective": "2026-07-06",
+      "sent_at": "2026-07-06T14:40:00Z",
+      "sender": "dispatch@cronus.example",
+      "recipients": [
+        "orders@customer-11.example"
+      ],
+      "cc": [
+        "customer-service@cronus.example"
+      ],
+      "thread_id": "EM-CR-1089",
+      "in_reply_to": "EM-CR-1089",
+      "body": "Hi,\n\nDispatch has confirmed 2026-07-12 as the arrival date for the remaining 101 units on CR-1089, shipment S-2136. Please use this date for your dock booking in place of 2026-07-09.\n\nThanks,\nCRONUS Dispatch"
+    },
+    {
       "id": "VN-084",
       "type": "Contract addendum",
       "title": "Late delivery credit",
@@ -3797,16 +5199,6 @@
       "title": "Dimensional inspection C-459",
       "order": "CR-1089",
       "body": "Measurement: 12.13 mm. Upper limit: 12.05 mm. Batch C-459 blocked.",
-      "release": 1,
-      "version": "1",
-      "effective": "2026-07-03"
-    },
-    {
-      "id": "EM-CR-1089",
-      "type": "Email",
-      "title": "Missing partial quantity",
-      "order": "CR-1089",
-      "body": "We are still missing 101 units for CR-1089. Please confirm the delivery date.",
       "release": 1,
       "version": "1",
       "effective": "2026-07-03"
@@ -3862,6 +5254,45 @@
       "effective": "2026-07-03"
     },
     {
+      "id": "EM-CR-1090",
+      "type": "Email",
+      "title": "CR-1090 · Arrival date for the remaining 20 units",
+      "order": "CR-1090",
+      "version": "1",
+      "release": 1,
+      "effective": "2026-07-04",
+      "sent_at": "2026-07-04T10:15:00Z",
+      "sender": "orders@customer-12.example",
+      "recipients": [
+        "customer-service@cronus.example"
+      ],
+      "cc": [
+        "dispatch@cronus.example"
+      ],
+      "thread_id": "EM-CR-1090",
+      "body": "Hi CRONUS team,\n\nWe are still missing 20 units on CR-1090. Our receiving team pencilled in 2026-07-10 as a provisional arrival date. Could you confirm before we book the dock?\n\nThanks,\nReceiving team"
+    },
+    {
+      "id": "EM-CR-1090-R1",
+      "type": "Email",
+      "title": "Re: CR-1090 · Arrival date for the remaining 20 units",
+      "order": "CR-1090",
+      "version": "1",
+      "release": 2,
+      "effective": "2026-07-07",
+      "sent_at": "2026-07-07T14:40:00Z",
+      "sender": "dispatch@cronus.example",
+      "recipients": [
+        "orders@customer-12.example"
+      ],
+      "cc": [
+        "customer-service@cronus.example"
+      ],
+      "thread_id": "EM-CR-1090",
+      "in_reply_to": "EM-CR-1090",
+      "body": "Hi,\n\nDispatch has confirmed 2026-07-13 as the arrival date for the remaining 20 units on CR-1090, shipment S-2138. Please use this date for your dock booking in place of 2026-07-10.\n\nThanks,\nCRONUS Dispatch"
+    },
+    {
       "id": "VN-085",
       "type": "Contract addendum",
       "title": "Late delivery credit",
@@ -3877,16 +5308,6 @@
       "title": "Dimensional inspection C-462",
       "order": "CR-1090",
       "body": "Measurement: 12.13 mm. Upper limit: 12.05 mm. Batch C-462 blocked.",
-      "release": 1,
-      "version": "1",
-      "effective": "2026-07-04"
-    },
-    {
-      "id": "EM-CR-1090",
-      "type": "Email",
-      "title": "Missing partial quantity",
-      "order": "CR-1090",
-      "body": "We are still missing 20 units for CR-1090. Please confirm the delivery date.",
       "release": 1,
       "version": "1",
       "effective": "2026-07-04"
@@ -3942,6 +5363,45 @@
       "effective": "2026-07-04"
     },
     {
+      "id": "EM-CR-1091",
+      "type": "Email",
+      "title": "CR-1091 · Arrival date for the remaining 18 units",
+      "order": "CR-1091",
+      "version": "1",
+      "release": 1,
+      "effective": "2026-07-05",
+      "sent_at": "2026-07-05T10:15:00Z",
+      "sender": "orders@customer-13.example",
+      "recipients": [
+        "customer-service@cronus.example"
+      ],
+      "cc": [
+        "dispatch@cronus.example"
+      ],
+      "thread_id": "EM-CR-1091",
+      "body": "Hi CRONUS team,\n\nWe are still missing 18 units on CR-1091. Our receiving team pencilled in 2026-07-11 as a provisional arrival date. Could you confirm before we book the dock?\n\nThanks,\nReceiving team"
+    },
+    {
+      "id": "EM-CR-1091-R1",
+      "type": "Email",
+      "title": "Re: CR-1091 · Arrival date for the remaining 18 units",
+      "order": "CR-1091",
+      "version": "1",
+      "release": 2,
+      "effective": "2026-07-08",
+      "sent_at": "2026-07-08T14:40:00Z",
+      "sender": "dispatch@cronus.example",
+      "recipients": [
+        "orders@customer-13.example"
+      ],
+      "cc": [
+        "customer-service@cronus.example"
+      ],
+      "thread_id": "EM-CR-1091",
+      "in_reply_to": "EM-CR-1091",
+      "body": "Hi,\n\nDispatch has confirmed 2026-07-14 as the arrival date for the remaining 18 units on CR-1091, shipment S-2140. Please use this date for your dock booking in place of 2026-07-11.\n\nThanks,\nCRONUS Dispatch"
+    },
+    {
       "id": "VN-086",
       "type": "Contract addendum",
       "title": "Late delivery credit",
@@ -3957,16 +5417,6 @@
       "title": "Dimensional inspection C-465",
       "order": "CR-1091",
       "body": "Measurement: 12.13 mm. Upper limit: 12.05 mm. Batch C-465 blocked.",
-      "release": 1,
-      "version": "1",
-      "effective": "2026-07-05"
-    },
-    {
-      "id": "EM-CR-1091",
-      "type": "Email",
-      "title": "Missing partial quantity",
-      "order": "CR-1091",
-      "body": "We are still missing 18 units for CR-1091. Please confirm the delivery date.",
       "release": 1,
       "version": "1",
       "effective": "2026-07-05"

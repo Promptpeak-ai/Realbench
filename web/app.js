@@ -272,13 +272,19 @@ async function testData(token) {
     document.querySelector("#next").onclick = () => { sqlOffset += 30; testData(token).catch(failure => error(failure.message)); };
   } else if (source === "docs") {
     const doc = data.documents.find(item => item.id === docId) || data.documents[0];
+    const header = doc.type === "Email" ? [
+      ["From", doc.sender], ["To", doc.recipients.join(", ")], ["Cc", doc.cc.join(", ")],
+      ["Sent", doc.sent_at], ["In reply to", doc.in_reply_to],
+    ].filter(([, value]) => value).map(([label, value]) => `${label}: ${value}`).join("\n") + "\n\n" : "";
     main.innerHTML += `<div class="grid"><section class="panel"><h2>Original documents</h2><label>Search documents
-    <input id="doc-search" type="search" placeholder="SOP, invoice, or order reference"></label>
+    <input id="doc-search" type="search" placeholder="Email, SOP, or order reference"></label>
     <div id="catalog" class="catalog"></div></section><section class="panel"><h2>${e(doc.title)}</h2>
-    <p class="mono muted">${e(doc.id)} · v${e(doc.version)} · effective ${e(doc.effective)}</p><pre class="preview">${e(doc.body)}</pre>
+    <p class="mono muted">${e(doc.id)} · v${e(doc.version)} · effective ${e(doc.effective)}</p><pre class="preview">${e(header + doc.body)}</pre>
     </section></div>`;
     function catalog(query) {
-      const matches = data.documents.filter(item => `${item.id} ${item.type} ${item.title} ${item.order}`.toLowerCase().includes(query.toLowerCase()));
+      const matches = data.documents.filter(item => [
+        item.id, item.type, item.title, item.order, item.sender, ...(item.recipients || []), ...(item.cc || []),
+      ].join(" ").toLowerCase().includes(query.toLowerCase()));
       const container = document.querySelector("#catalog");
       container.innerHTML = matches.map(item => `<button class="btn secondary" data-doc="${e(item.id)}">${e(item.type)} · ${e(item.id)}</button>`).join("");
       container.querySelectorAll("button").forEach(button => button.onclick = () => {

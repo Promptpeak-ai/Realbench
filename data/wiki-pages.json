@@ -1,354 +1,404 @@
 {
-  "dataset": "cronus-v1",
+  "dataset": "cronus-v2",
   "data": {
     "CR-1042": {
-      "summary": "Order CR-1042 qualifies for a 3% late delivery credit. Remaining quantity: 80 units.",
+      "summary": "Order CR-1042 qualifies for a 3% late delivery credit. Remaining quantity: 80 units. Arrival confirmed by dispatch: 2026-05-26.",
       "sources": [
         "VN-037",
-        "INC-114"
+        "INC-114",
+        "EM-CR-1042-R1"
       ]
     },
     "CR-1043": {
-      "summary": "Order CR-1043 qualifies for a 5% late delivery credit. Remaining quantity: 39 units.",
+      "summary": "Order CR-1043 qualifies for a 5% late delivery credit. Remaining quantity: 39 units. Arrival confirmed by dispatch: 2026-05-27.",
       "sources": [
         "VN-038",
-        "INC-115"
+        "INC-115",
+        "EM-CR-1043-R1"
       ]
     },
     "CR-1044": {
-      "summary": "Order CR-1044 qualifies for a 2% late delivery credit. Remaining quantity: 15 units.",
+      "summary": "Order CR-1044 qualifies for a 2% late delivery credit. Remaining quantity: 15 units. Arrival confirmed by dispatch: 2026-05-28.",
       "sources": [
         "VN-039",
-        "INC-116"
+        "INC-116",
+        "EM-CR-1044-R1"
       ]
     },
     "CR-1045": {
-      "summary": "Order CR-1045 qualifies for a 4% late delivery credit. Remaining quantity: 70 units.",
+      "summary": "Order CR-1045 qualifies for a 4% late delivery credit. Remaining quantity: 70 units. Arrival confirmed by dispatch: 2026-05-29.",
       "sources": [
         "VN-040",
-        "INC-117"
+        "INC-117",
+        "EM-CR-1045-R1"
       ]
     },
     "CR-1046": {
-      "summary": "Order CR-1046 qualifies for a 3% late delivery credit. Remaining quantity: 105 units.",
+      "summary": "Order CR-1046 qualifies for a 3% late delivery credit. Remaining quantity: 105 units. Arrival confirmed by dispatch: 2026-05-30.",
       "sources": [
         "VN-041",
-        "INC-118"
+        "INC-118",
+        "EM-CR-1046-R1"
       ]
     },
     "CR-1047": {
-      "summary": "Order CR-1047 qualifies for a 5% late delivery credit. Remaining quantity: 68 units.",
+      "summary": "Order CR-1047 qualifies for a 5% late delivery credit. Remaining quantity: 68 units. Arrival confirmed by dispatch: 2026-05-31.",
       "sources": [
         "VN-042",
-        "INC-119"
+        "INC-119",
+        "EM-CR-1047-R1"
       ]
     },
     "CR-1048": {
-      "summary": "Order CR-1048 qualifies for a 2% late delivery credit. Remaining quantity: 88 units.",
+      "summary": "Order CR-1048 qualifies for a 2% late delivery credit. Remaining quantity: 88 units. Arrival confirmed by dispatch: 2026-06-01.",
       "sources": [
         "VN-043",
-        "INC-120"
+        "INC-120",
+        "EM-CR-1048-R1"
       ]
     },
     "CR-1049": {
-      "summary": "Order CR-1049 qualifies for a 4% late delivery credit. Remaining quantity: 72 units.",
+      "summary": "Order CR-1049 qualifies for a 4% late delivery credit. Remaining quantity: 72 units. Arrival confirmed by dispatch: 2026-06-02.",
       "sources": [
         "VN-044",
-        "INC-121"
+        "INC-121",
+        "EM-CR-1049-R1"
       ]
     },
     "CR-1050": {
-      "summary": "Order CR-1050 qualifies for a 3% late delivery credit. Remaining quantity: 10 units.",
+      "summary": "Order CR-1050 qualifies for a 3% late delivery credit. Remaining quantity: 10 units. Arrival confirmed by dispatch: 2026-06-03.",
       "sources": [
         "VN-045",
-        "INC-122"
+        "INC-122",
+        "EM-CR-1050-R1"
       ]
     },
     "CR-1051": {
-      "summary": "Order CR-1051 qualifies for a 5% late delivery credit. Remaining quantity: 40 units.",
+      "summary": "Order CR-1051 qualifies for a 5% late delivery credit. Remaining quantity: 40 units. Arrival confirmed by dispatch: 2026-06-04.",
       "sources": [
         "VN-046",
-        "INC-123"
+        "INC-123",
+        "EM-CR-1051-R1"
       ]
     },
     "CR-1052": {
-      "summary": "Order CR-1052 qualifies for a 2% late delivery credit. Remaining quantity: 99 units.",
+      "summary": "Order CR-1052 qualifies for a 2% late delivery credit. Remaining quantity: 99 units. Arrival confirmed by dispatch: 2026-06-05.",
       "sources": [
         "VN-047",
-        "INC-124"
+        "INC-124",
+        "EM-CR-1052-R1"
       ]
     },
     "CR-1053": {
-      "summary": "Order CR-1053 qualifies for a 4% late delivery credit. Remaining quantity: 74 units.",
+      "summary": "Order CR-1053 qualifies for a 4% late delivery credit. Remaining quantity: 74 units. Arrival confirmed by dispatch: 2026-06-06.",
       "sources": [
         "VN-048",
-        "INC-125"
+        "INC-125",
+        "EM-CR-1053-R1"
       ]
     },
     "CR-1054": {
-      "summary": "Order CR-1054 qualifies for a 3% late delivery credit. Remaining quantity: 34 units.",
+      "summary": "Order CR-1054 qualifies for a 3% late delivery credit. Remaining quantity: 34 units. Arrival confirmed by dispatch: 2026-06-07.",
       "sources": [
         "VN-049",
-        "INC-126"
+        "INC-126",
+        "EM-CR-1054-R1"
       ]
     },
     "CR-1055": {
-      "summary": "Order CR-1055 qualifies for a 5% late delivery credit. Remaining quantity: 21 units.",
+      "summary": "Order CR-1055 qualifies for a 5% late delivery credit. Remaining quantity: 21 units. Arrival confirmed by dispatch: 2026-06-08.",
       "sources": [
         "VN-050",
-        "INC-127"
+        "INC-127",
+        "EM-CR-1055-R1"
       ]
     },
     "CR-1056": {
-      "summary": "Order CR-1056 qualifies for a 2% late delivery credit. Remaining quantity: 48 units.",
+      "summary": "Order CR-1056 qualifies for a 2% late delivery credit. Remaining quantity: 48 units. Arrival confirmed by dispatch: 2026-06-09.",
       "sources": [
         "VN-051",
-        "INC-128"
+        "INC-128",
+        "EM-CR-1056-R1"
       ]
     },
     "CR-1057": {
-      "summary": "Order CR-1057 qualifies for a 4% late delivery credit. Remaining quantity: 57 units.",
+      "summary": "Order CR-1057 qualifies for a 4% late delivery credit. Remaining quantity: 57 units. Arrival confirmed by dispatch: 2026-06-10.",
       "sources": [
         "VN-052",
-        "INC-129"
+        "INC-129",
+        "EM-CR-1057-R1"
       ]
     },
     "CR-1058": {
-      "summary": "Order CR-1058 qualifies for a 3% late delivery credit. Remaining quantity: 30 units.",
+      "summary": "Order CR-1058 qualifies for a 3% late delivery credit. Remaining quantity: 30 units. Arrival confirmed by dispatch: 2026-06-11.",
       "sources": [
         "VN-053",
-        "INC-130"
+        "INC-130",
+        "EM-CR-1058-R1"
       ]
     },
     "CR-1059": {
-      "summary": "Order CR-1059 qualifies for a 5% late delivery credit. Remaining quantity: 61 units.",
+      "summary": "Order CR-1059 qualifies for a 5% late delivery credit. Remaining quantity: 61 units. Arrival confirmed by dispatch: 2026-06-12.",
       "sources": [
         "VN-054",
-        "INC-131"
+        "INC-131",
+        "EM-CR-1059-R1"
       ]
     },
     "CR-1060": {
-      "summary": "Order CR-1060 qualifies for a 2% late delivery credit. Remaining quantity: 13 units.",
+      "summary": "Order CR-1060 qualifies for a 2% late delivery credit. Remaining quantity: 13 units. Arrival confirmed by dispatch: 2026-06-13.",
       "sources": [
         "VN-055",
-        "INC-132"
+        "INC-132",
+        "EM-CR-1060-R1"
       ]
     },
     "CR-1061": {
-      "summary": "Order CR-1061 qualifies for a 4% late delivery credit. Remaining quantity: 115 units.",
+      "summary": "Order CR-1061 qualifies for a 4% late delivery credit. Remaining quantity: 115 units. Arrival confirmed by dispatch: 2026-06-14.",
       "sources": [
         "VN-056",
-        "INC-133"
+        "INC-133",
+        "EM-CR-1061-R1"
       ]
     },
     "CR-1062": {
-      "summary": "Order CR-1062 qualifies for a 3% late delivery credit. Remaining quantity: 86 units.",
+      "summary": "Order CR-1062 qualifies for a 3% late delivery credit. Remaining quantity: 86 units. Arrival confirmed by dispatch: 2026-06-15.",
       "sources": [
         "VN-057",
-        "INC-134"
+        "INC-134",
+        "EM-CR-1062-R1"
       ]
     },
     "CR-1063": {
-      "summary": "Order CR-1063 qualifies for a 5% late delivery credit. Remaining quantity: 104 units.",
+      "summary": "Order CR-1063 qualifies for a 5% late delivery credit. Remaining quantity: 104 units. Arrival confirmed by dispatch: 2026-06-16.",
       "sources": [
         "VN-058",
-        "INC-135"
+        "INC-135",
+        "EM-CR-1063-R1"
       ]
     },
     "CR-1064": {
-      "summary": "Order CR-1064 qualifies for a 2% late delivery credit. Remaining quantity: 66 units.",
+      "summary": "Order CR-1064 qualifies for a 2% late delivery credit. Remaining quantity: 66 units. Arrival confirmed by dispatch: 2026-06-17.",
       "sources": [
         "VN-059",
-        "INC-136"
+        "INC-136",
+        "EM-CR-1064-R1"
       ]
     },
     "CR-1065": {
-      "summary": "Order CR-1065 qualifies for a 4% late delivery credit. Remaining quantity: 72 units.",
+      "summary": "Order CR-1065 qualifies for a 4% late delivery credit. Remaining quantity: 72 units. Arrival confirmed by dispatch: 2026-06-18.",
       "sources": [
         "VN-060",
-        "INC-137"
+        "INC-137",
+        "EM-CR-1065-R1"
       ]
     },
     "CR-1066": {
-      "summary": "Order CR-1066 qualifies for a 3% late delivery credit. Remaining quantity: 95 units.",
+      "summary": "Order CR-1066 qualifies for a 3% late delivery credit. Remaining quantity: 95 units. Arrival confirmed by dispatch: 2026-06-19.",
       "sources": [
         "VN-061",
-        "INC-138"
+        "INC-138",
+        "EM-CR-1066-R1"
       ]
     },
     "CR-1067": {
-      "summary": "Order CR-1067 qualifies for a 5% late delivery credit. Remaining quantity: 44 units.",
+      "summary": "Order CR-1067 qualifies for a 5% late delivery credit. Remaining quantity: 44 units. Arrival confirmed by dispatch: 2026-06-20.",
       "sources": [
         "VN-062",
-        "INC-139"
+        "INC-139",
+        "EM-CR-1067-R1"
       ]
     },
     "CR-1068": {
-      "summary": "Order CR-1068 qualifies for a 2% late delivery credit. Remaining quantity: 111 units.",
+      "summary": "Order CR-1068 qualifies for a 2% late delivery credit. Remaining quantity: 111 units. Arrival confirmed by dispatch: 2026-06-21.",
       "sources": [
         "VN-063",
-        "INC-140"
+        "INC-140",
+        "EM-CR-1068-R1"
       ]
     },
     "CR-1069": {
-      "summary": "Order CR-1069 qualifies for a 4% late delivery credit. Remaining quantity: 36 units.",
+      "summary": "Order CR-1069 qualifies for a 4% late delivery credit. Remaining quantity: 36 units. Arrival confirmed by dispatch: 2026-06-22.",
       "sources": [
         "VN-064",
-        "INC-141"
+        "INC-141",
+        "EM-CR-1069-R1"
       ]
     },
     "CR-1070": {
-      "summary": "Order CR-1070 qualifies for a 3% late delivery credit. Remaining quantity: 13 units.",
+      "summary": "Order CR-1070 qualifies for a 3% late delivery credit. Remaining quantity: 13 units. Arrival confirmed by dispatch: 2026-06-23.",
       "sources": [
         "VN-065",
-        "INC-142"
+        "INC-142",
+        "EM-CR-1070-R1"
       ]
     },
     "CR-1071": {
-      "summary": "Order CR-1071 qualifies for a 5% late delivery credit. Remaining quantity: 36 units.",
+      "summary": "Order CR-1071 qualifies for a 5% late delivery credit. Remaining quantity: 36 units. Arrival confirmed by dispatch: 2026-06-24.",
       "sources": [
         "VN-066",
-        "INC-143"
+        "INC-143",
+        "EM-CR-1071-R1"
       ]
     },
     "CR-1072": {
-      "summary": "Order CR-1072 qualifies for a 2% late delivery credit. Remaining quantity: 77 units.",
+      "summary": "Order CR-1072 qualifies for a 2% late delivery credit. Remaining quantity: 77 units. Arrival confirmed by dispatch: 2026-06-25.",
       "sources": [
         "VN-067",
-        "INC-144"
+        "INC-144",
+        "EM-CR-1072-R1"
       ]
     },
     "CR-1073": {
-      "summary": "Order CR-1073 qualifies for a 4% late delivery credit. Remaining quantity: 121 units.",
+      "summary": "Order CR-1073 qualifies for a 4% late delivery credit. Remaining quantity: 121 units. Arrival confirmed by dispatch: 2026-06-26.",
       "sources": [
         "VN-068",
-        "INC-145"
+        "INC-145",
+        "EM-CR-1073-R1"
       ]
     },
     "CR-1074": {
-      "summary": "Order CR-1074 qualifies for a 3% late delivery credit. Remaining quantity: 44 units.",
+      "summary": "Order CR-1074 qualifies for a 3% late delivery credit. Remaining quantity: 44 units. Arrival confirmed by dispatch: 2026-06-27.",
       "sources": [
         "VN-069",
-        "INC-146"
+        "INC-146",
+        "EM-CR-1074-R1"
       ]
     },
     "CR-1075": {
-      "summary": "Order CR-1075 qualifies for a 5% late delivery credit. Remaining quantity: 125 units.",
+      "summary": "Order CR-1075 qualifies for a 5% late delivery credit. Remaining quantity: 125 units. Arrival confirmed by dispatch: 2026-06-28.",
       "sources": [
         "VN-070",
-        "INC-147"
+        "INC-147",
+        "EM-CR-1075-R1"
       ]
     },
     "CR-1076": {
-      "summary": "Order CR-1076 qualifies for a 2% late delivery credit. Remaining quantity: 58 units.",
+      "summary": "Order CR-1076 qualifies for a 2% late delivery credit. Remaining quantity: 58 units. Arrival confirmed by dispatch: 2026-06-29.",
       "sources": [
         "VN-071",
-        "INC-148"
+        "INC-148",
+        "EM-CR-1076-R1"
       ]
     },
     "CR-1077": {
-      "summary": "Order CR-1077 qualifies for a 4% late delivery credit. Remaining quantity: 80 units.",
+      "summary": "Order CR-1077 qualifies for a 4% late delivery credit. Remaining quantity: 80 units. Arrival confirmed by dispatch: 2026-06-30.",
       "sources": [
         "VN-072",
-        "INC-149"
+        "INC-149",
+        "EM-CR-1077-R1"
       ]
     },
     "CR-1078": {
-      "summary": "Order CR-1078 qualifies for a 3% late delivery credit. Remaining quantity: 101 units.",
+      "summary": "Order CR-1078 qualifies for a 3% late delivery credit. Remaining quantity: 101 units. Arrival confirmed by dispatch: 2026-07-01.",
       "sources": [
         "VN-073",
-        "INC-150"
+        "INC-150",
+        "EM-CR-1078-R1"
       ]
     },
     "CR-1079": {
-      "summary": "Order CR-1079 qualifies for a 5% late delivery credit. Remaining quantity: 114 units.",
+      "summary": "Order CR-1079 qualifies for a 5% late delivery credit. Remaining quantity: 114 units. Arrival confirmed by dispatch: 2026-07-02.",
       "sources": [
         "VN-074",
-        "INC-151"
+        "INC-151",
+        "EM-CR-1079-R1"
       ]
     },
     "CR-1080": {
-      "summary": "Order CR-1080 qualifies for a 2% late delivery credit. Remaining quantity: 59 units.",
+      "summary": "Order CR-1080 qualifies for a 2% late delivery credit. Remaining quantity: 59 units. Arrival confirmed by dispatch: 2026-07-03.",
       "sources": [
         "VN-075",
-        "INC-152"
+        "INC-152",
+        "EM-CR-1080-R1"
       ]
     },
     "CR-1081": {
-      "summary": "Order CR-1081 qualifies for a 4% late delivery credit. Remaining quantity: 33 units.",
+      "summary": "Order CR-1081 qualifies for a 4% late delivery credit. Remaining quantity: 33 units. Arrival confirmed by dispatch: 2026-07-04.",
       "sources": [
         "VN-076",
-        "INC-153"
+        "INC-153",
+        "EM-CR-1081-R1"
       ]
     },
     "CR-1082": {
-      "summary": "Order CR-1082 qualifies for a 3% late delivery credit. Remaining quantity: 70 units.",
+      "summary": "Order CR-1082 qualifies for a 3% late delivery credit. Remaining quantity: 70 units. Arrival confirmed by dispatch: 2026-07-05.",
       "sources": [
         "VN-077",
-        "INC-154"
+        "INC-154",
+        "EM-CR-1082-R1"
       ]
     },
     "CR-1083": {
-      "summary": "Order CR-1083 qualifies for a 5% late delivery credit. Remaining quantity: 92 units.",
+      "summary": "Order CR-1083 qualifies for a 5% late delivery credit. Remaining quantity: 92 units. Arrival confirmed by dispatch: 2026-07-06.",
       "sources": [
         "VN-078",
-        "INC-155"
+        "INC-155",
+        "EM-CR-1083-R1"
       ]
     },
     "CR-1084": {
-      "summary": "Order CR-1084 qualifies for a 2% late delivery credit. Remaining quantity: 63 units.",
+      "summary": "Order CR-1084 qualifies for a 2% late delivery credit. Remaining quantity: 63 units. Arrival confirmed by dispatch: 2026-07-07.",
       "sources": [
         "VN-079",
-        "INC-156"
+        "INC-156",
+        "EM-CR-1084-R1"
       ]
     },
     "CR-1085": {
-      "summary": "Order CR-1085 qualifies for a 4% late delivery credit. Remaining quantity: 69 units.",
+      "summary": "Order CR-1085 qualifies for a 4% late delivery credit. Remaining quantity: 69 units. Arrival confirmed by dispatch: 2026-07-08.",
       "sources": [
         "VN-080",
-        "INC-157"
+        "INC-157",
+        "EM-CR-1085-R1"
       ]
     },
     "CR-1086": {
-      "summary": "Order CR-1086 qualifies for a 3% late delivery credit. Remaining quantity: 11 units.",
+      "summary": "Order CR-1086 qualifies for a 3% late delivery credit. Remaining quantity: 11 units. Arrival confirmed by dispatch: 2026-07-09.",
       "sources": [
         "VN-081",
-        "INC-158"
+        "INC-158",
+        "EM-CR-1086-R1"
       ]
     },
     "CR-1087": {
-      "summary": "Order CR-1087 qualifies for a 5% late delivery credit. Remaining quantity: 63 units.",
+      "summary": "Order CR-1087 qualifies for a 5% late delivery credit. Remaining quantity: 63 units. Arrival confirmed by dispatch: 2026-07-10.",
       "sources": [
         "VN-082",
-        "INC-159"
+        "INC-159",
+        "EM-CR-1087-R1"
       ]
     },
     "CR-1088": {
-      "summary": "Order CR-1088 qualifies for a 2% late delivery credit. Remaining quantity: 61 units.",
+      "summary": "Order CR-1088 qualifies for a 2% late delivery credit. Remaining quantity: 61 units. Arrival confirmed by dispatch: 2026-07-11.",
       "sources": [
         "VN-083",
-        "INC-160"
+        "INC-160",
+        "EM-CR-1088-R1"
       ]
     },
     "CR-1089": {
-      "summary": "Order CR-1089 qualifies for a 4% late delivery credit. Remaining quantity: 101 units.",
+      "summary": "Order CR-1089 qualifies for a 4% late delivery credit. Remaining quantity: 101 units. Arrival confirmed by dispatch: 2026-07-12.",
       "sources": [
         "VN-084",
-        "INC-161"
+        "INC-161",
+        "EM-CR-1089-R1"
       ]
     },
     "CR-1090": {
-      "summary": "Order CR-1090 qualifies for a 3% late delivery credit. Remaining quantity: 20 units.",
+      "summary": "Order CR-1090 qualifies for a 3% late delivery credit. Remaining quantity: 20 units. Arrival confirmed by dispatch: 2026-07-13.",
       "sources": [
         "VN-085",
-        "INC-162"
+        "INC-162",
+        "EM-CR-1090-R1"
       ]
     },
     "CR-1091": {
-      "summary": "Order CR-1091 qualifies for a 5% late delivery credit. Remaining quantity: 18 units.",
+      "summary": "Order CR-1091 qualifies for a 5% late delivery credit. Remaining quantity: 18 units. Arrival confirmed by dispatch: 2026-07-14.",
       "sources": [
         "VN-086",
-        "INC-163"
+        "INC-163",
+        "EM-CR-1091-R1"
       ]
     }
   }
