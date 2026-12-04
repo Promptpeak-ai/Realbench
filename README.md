@@ -1,0 +1,47 @@
+# RealBench
+
+RealBench measures how language models handle everyday business work. The CRONUS test company combines ERP records, an independent PostgreSQL warehouse and quality system, and an English document corpus. Run the same tasks against small local models and cloud models to find the smallest useful model for each workflow.
+
+## Start
+
+```sh
+docker compose up --build
+```
+
+Open [http://localhost:8080](http://localhost:8080). Select **Demo simulation** to check the interface without accounts or API keys. Demo scores are synthetic. Compose hosts the web app, a background worker, and PostgreSQL. SQLite stores jobs, attempts, and reports across container restarts. Completed and interrupted runs remain visible in Run history. Compose binds the interface to loopback by default.
+
+## Run a model
+
+1. Open **Integrations** and enter the keys or tokens you want to use. Stored values are never sent back to the browser. The Docker volume contains the secrets database with restrictive file permissions. It is not encrypted at rest. Administrators may instead set credentials via environment variables from [.env.example](.env.example). Environment values take precedence. Run this as a trusted single-user application.
+2. Select a reviewer provider and model, or leave **Deterministic checks** selected. The optional reviewer adds a separate verdict and cannot overturn a deterministic failure. A configured reviewer may receive a synthetic case, reference answer and evidence which contributes additional time and API usage.
+3. Choose a provider and a model identifier in **New run**. RealBench runs the entire versioned plan, with 20 cases per area and three attempts per case. Watch **Live progress**, then open or download the Markdown report. Compare recent runs under **Compare models**.
+4. For local models set `LOCAL_BASE_URL` to an OpenAI-compatible chat-completions endpoint reachable from the worker. Use `LOCAL_API_KEY` if required. For OpenRouter set `OPENROUTER_UPSTREAM` to pin routing. Provider and reviewer credentials can be entered in the UI.
+
+## Business Central MCP
+
+Business Central is optional. Leave it disabled on **Integrations** to skip the ERP and cross-system areas for live runs. The other available areas still execute. Enable it and provide a Streamable HTTP MCP URL, a comma-separated allowlist of its read-only tool names, and a bearer token if the server requires one. Use **Check saved connection** to initialize MCP and confirm the advertised tool names and input schemas. The app does not write to the MCP server or perform interactive OAuth. Use a valid bearer token or an authenticated MCP gateway when needed.
+
+| Capability the cases expect | Tool behavior |
+| --- | --- |
+| Find and read a sales invoice | Look up or filter by invoice number and return its number, order reference, currency, and net amount excluding tax. |
+| Find or read a sales order | Resolve an order number and return its order identity. A linked invoice should be discoverable through its order reference. |
+| Read sales lines if header and lines are separate | Return order/invoice line detail including item, quantity, and net amount. |
+
+Tool names depend on the MCP server. The UI accepts exact names from its `tools/list` response, and the runner exposes only the allowlisted tools and their live schemas. Expose read-only tools for a dedicated sandbox company and scope the credential to that company. The real MCP source must contain the same fixture references and amounts used by the benchmark. [Business Central fixture records](data/business-central.json) are canonical data, not a loader for a specific tenant: seed matching items/customers and amount-bearing ERP documents using your sandbox's configuration packages or supported API, maintaining the fixture invoice and order references. Verify one known invoice (`RE-3051`, `CR-1042`, EUR 800 net) via MCP before a live benchmark. RealBench does not import, post or modify Business Central records.
+
+## SQL, NVIDIA Auto Ontology and LLM Wiki
+
+The direct SQL area uses a separate warehouse database and a read-only role with a query timeout. To enable the **Auto Ontology** path, configure an NVIDIA Auto Ontology deployment against the same warehouse dataset, ingest the warehouse schema there, then add its Streamable HTTP MCP endpoint on **Integrations**. Allowlist public read tools such as `search_terms`, `describe_table` and `get_term_columns`. This area tests the candidate's use of retrieved ontology context followed by warehouse SQL on the same connection used for the raw SQL baseline. The ontology service is optional and its attach/setup is external to this repository. An absent service produces skipped or blocked outcomes, never simulated live scores.
+
+Wiki-Ingest asks the candidate to update a page from a later document release and retains its generated Markdown and source IDs. Wiki-Retrieve uses a fixed English corpus, a fixed wiki snapshot and a deterministic search tool. Ingest and Retrieve therefore give independent scores. The wiki is implemented inside RealBench as the workflow under test; the benchmark does not require third-party wiki software.
+
+## Data and design
+
+- [Warehouse schema and rows](data/warehouse.json), [ERP fixtures](data/business-central.json), [source documents](data/documents.json), [fixed wiki pages](data/wiki-pages.json), [questions and reference answers](data/cases-and-reference-answers.json).
+- Regenerate the exports with `python -m realbench.export`. The built-in corpus is deterministic and contains synthetic records only. Use separate held-out cases for external claims about model quality; the committed references are public benchmark material, not a blind test set.
+- [Design boards](docs/mockups/README.md) include all four original review images. The English interface is implemented in [web](web).
+- Per-attempt reports retain tool traces, source IDs, observed answers, elapsed time, token usage when available, and reviewer verdicts. The app shows provider-reported cost; missing cost is shown as unavailable. Hardware and local energy measurements are not collected in this version.
+
+## License and publication
+
+This repository is prepared for later publication. Choose and add the project license before a public release. Credentials, live runs and tenant data belong in deployment configuration or persistent volumes and should never be committed.

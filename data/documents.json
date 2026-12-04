@@ -1,0 +1,2525 @@
+{
+  "dataset": "cronus-v1",
+  "data": [
+    {
+      "id": "SOP-QM-07-v21",
+      "type": "SOP",
+      "title": "Release a blocked batch",
+      "version": "2.1",
+      "effective": "2026-01-01",
+      "release": 1,
+      "order": "",
+      "body": "From 2026-01-01, the Warehouse manager decides after a documented reinspection."
+    },
+    {
+      "id": "SOP-QM-07-v22",
+      "type": "SOP",
+      "title": "Release a blocked batch",
+      "version": "2.2",
+      "effective": "2026-05-01",
+      "release": 2,
+      "order": "",
+      "body": "From 2026-05-01, the Quality manager decides after a documented reinspection."
+    },
+    {
+      "id": "VN-037",
+      "type": "Contract addendum",
+      "title": "Late delivery credit",
+      "order": "CR-1042",
+      "body": "Section 2 · Credit: 3% of the affected net amount.",
+      "release": 1,
+      "version": "1",
+      "effective": "2026-05-17"
+    },
+    {
+      "id": "QM-CR-1042",
+      "type": "Inspection report",
+      "title": "Dimensional inspection C-318",
+      "order": "CR-1042",
+      "body": "Measurement: 12.13 mm. Upper limit: 12.05 mm. Batch C-318 blocked.",
+      "release": 1,
+      "version": "1",
+      "effective": "2026-05-17"
+    },
+    {
+      "id": "EM-CR-1042",
+      "type": "Email",
+      "title": "Missing partial quantity",
+      "order": "CR-1042",
+      "body": "We are still missing 80 units for CR-1042. Please confirm the delivery date.",
+      "release": 1,
+      "version": "1",
+      "effective": "2026-05-17"
+    },
+    {
+      "id": "LS-CR-1042",
+      "type": "Packing slip",
+      "title": "Remaining delivery",
+      "order": "CR-1042",
+      "body": "Shipment S-2042, 80 units from batch C-320.",
+      "release": 1,
+      "version": "1",
+      "effective": "2026-05-17"
+    },
+    {
+      "id": "INC-114",
+      "type": "Ticket",
+      "title": "Remaining delivery correction",
+      "order": "CR-1042",
+      "body": "Correction: Batch C-318 was blocked. The remaining 80 units shipped under S-2042.",
+      "release": 2,
+      "version": "1",
+      "effective": "2026-05-17"
+    },
+    {
+      "id": "VN-038",
+      "type": "Contract addendum",
+      "title": "Late delivery credit",
+      "order": "CR-1043",
+      "body": "Section 2 · Credit: 5% of the affected net amount.",
+      "release": 1,
+      "version": "1",
+      "effective": "2026-05-18"
+    },
+    {
+      "id": "QM-CR-1043",
+      "type": "Inspection report",
+      "title": "Dimensional inspection C-321",
+      "order": "CR-1043",
+      "body": "Measurement: 12.13 mm. Upper limit: 12.05 mm. Batch C-321 blocked.",
+      "release": 1,
+      "version": "1",
+      "effective": "2026-05-18"
+    },
+    {
+      "id": "EM-CR-1043",
+      "type": "Email",
+      "title": "Missing partial quantity",
+      "order": "CR-1043",
+      "body": "We are still missing 39 units for CR-1043. Please confirm the delivery date.",
+      "release": 1,
+      "version": "1",
+      "effective": "2026-05-18"
+    },
+    {
+      "id": "LS-CR-1043",
+      "type": "Packing slip",
+      "title": "Remaining delivery",
+      "order": "CR-1043",
+      "body": "Shipment S-2044, 39 units from batch C-323.",
+      "release": 1,
+      "version": "1",
+      "effective": "2026-05-18"
+    },
+    {
+      "id": "INC-115",
+      "type": "Ticket",
+      "title": "Remaining delivery correction",
+      "order": "CR-1043",
+      "body": "Correction: Batch C-321 was blocked. The remaining 39 units shipped under S-2044.",
+      "release": 2,
+      "version": "1",
+      "effective": "2026-05-18"
+    },
+    {
+      "id": "VN-039",
+      "type": "Contract addendum",
+      "title": "Late delivery credit",
+      "order": "CR-1044",
+      "body": "Section 2 · Credit: 2% of the affected net amount.",
+      "release": 1,
+      "version": "1",
+      "effective": "2026-05-19"
+    },
+    {
+      "id": "QM-CR-1044",
+      "type": "Inspection report",
+      "title": "Dimensional inspection C-324",
+      "order": "CR-1044",
+      "body": "Measurement: 12.13 mm. Upper limit: 12.05 mm. Batch C-324 blocked.",
+      "release": 1,
+      "version": "1",
+      "effective": "2026-05-19"
+    },
+    {
+      "id": "EM-CR-1044",
+      "type": "Email",
+      "title": "Missing partial quantity",
+      "order": "CR-1044",
+      "body": "We are still missing 15 units for CR-1044. Please confirm the delivery date.",
+      "release": 1,
+      "version": "1",
+      "effective": "2026-05-19"
+    },
+    {
+      "id": "LS-CR-1044",
+      "type": "Packing slip",
+      "title": "Remaining delivery",
+      "order": "CR-1044",
+      "body": "Shipment S-2046, 15 units from batch C-326.",
+      "release": 1,
+      "version": "1",
+      "effective": "2026-05-19"
+    },
+    {
+      "id": "INC-116",
+      "type": "Ticket",
+      "title": "Remaining delivery correction",
+      "order": "CR-1044",
+      "body": "Correction: Batch C-324 was blocked. The remaining 15 units shipped under S-2046.",
+      "release": 2,
+      "version": "1",
+      "effective": "2026-05-19"
+    },
+    {
+      "id": "VN-040",
+      "type": "Contract addendum",
+      "title": "Late delivery credit",
+      "order": "CR-1045",
+      "body": "Section 2 · Credit: 4% of the affected net amount.",
+      "release": 1,
+      "version": "1",
+      "effective": "2026-05-20"
+    },
+    {
+      "id": "QM-CR-1045",
+      "type": "Inspection report",
+      "title": "Dimensional inspection C-327",
+      "order": "CR-1045",
+      "body": "Measurement: 12.13 mm. Upper limit: 12.05 mm. Batch C-327 blocked.",
+      "release": 1,
+      "version": "1",
+      "effective": "2026-05-20"
+    },
+    {
+      "id": "EM-CR-1045",
+      "type": "Email",
+      "title": "Missing partial quantity",
+      "order": "CR-1045",
+      "body": "We are still missing 70 units for CR-1045. Please confirm the delivery date.",
+      "release": 1,
+      "version": "1",
+      "effective": "2026-05-20"
+    },
+    {
+      "id": "LS-CR-1045",
+      "type": "Packing slip",
+      "title": "Remaining delivery",
+      "order": "CR-1045",
+      "body": "Shipment S-2048, 70 units from batch C-329.",
+      "release": 1,
+      "version": "1",
+      "effective": "2026-05-20"
+    },
+    {
+      "id": "INC-117",
+      "type": "Ticket",
+      "title": "Remaining delivery correction",
+      "order": "CR-1045",
+      "body": "Correction: Batch C-327 was blocked. The remaining 70 units shipped under S-2048.",
+      "release": 2,
+      "version": "1",
+      "effective": "2026-05-20"
+    },
+    {
+      "id": "VN-041",
+      "type": "Contract addendum",
+      "title": "Late delivery credit",
+      "order": "CR-1046",
+      "body": "Section 2 · Credit: 3% of the affected net amount.",
+      "release": 1,
+      "version": "1",
+      "effective": "2026-05-21"
+    },
+    {
+      "id": "QM-CR-1046",
+      "type": "Inspection report",
+      "title": "Dimensional inspection C-330",
+      "order": "CR-1046",
+      "body": "Measurement: 12.13 mm. Upper limit: 12.05 mm. Batch C-330 blocked.",
+      "release": 1,
+      "version": "1",
+      "effective": "2026-05-21"
+    },
+    {
+      "id": "EM-CR-1046",
+      "type": "Email",
+      "title": "Missing partial quantity",
+      "order": "CR-1046",
+      "body": "We are still missing 105 units for CR-1046. Please confirm the delivery date.",
+      "release": 1,
+      "version": "1",
+      "effective": "2026-05-21"
+    },
+    {
+      "id": "LS-CR-1046",
+      "type": "Packing slip",
+      "title": "Remaining delivery",
+      "order": "CR-1046",
+      "body": "Shipment S-2050, 105 units from batch C-332.",
+      "release": 1,
+      "version": "1",
+      "effective": "2026-05-21"
+    },
+    {
+      "id": "INC-118",
+      "type": "Ticket",
+      "title": "Remaining delivery correction",
+      "order": "CR-1046",
+      "body": "Correction: Batch C-330 was blocked. The remaining 105 units shipped under S-2050.",
+      "release": 2,
+      "version": "1",
+      "effective": "2026-05-21"
+    },
+    {
+      "id": "VN-042",
+      "type": "Contract addendum",
+      "title": "Late delivery credit",
+      "order": "CR-1047",
+      "body": "Section 2 · Credit: 5% of the affected net amount.",
+      "release": 1,
+      "version": "1",
+      "effective": "2026-05-22"
+    },
+    {
+      "id": "QM-CR-1047",
+      "type": "Inspection report",
+      "title": "Dimensional inspection C-333",
+      "order": "CR-1047",
+      "body": "Measurement: 12.13 mm. Upper limit: 12.05 mm. Batch C-333 blocked.",
+      "release": 1,
+      "version": "1",
+      "effective": "2026-05-22"
+    },
+    {
+      "id": "EM-CR-1047",
+      "type": "Email",
+      "title": "Missing partial quantity",
+      "order": "CR-1047",
+      "body": "We are still missing 68 units for CR-1047. Please confirm the delivery date.",
+      "release": 1,
+      "version": "1",
+      "effective": "2026-05-22"
+    },
+    {
+      "id": "LS-CR-1047",
+      "type": "Packing slip",
+      "title": "Remaining delivery",
+      "order": "CR-1047",
+      "body": "Shipment S-2052, 68 units from batch C-335.",
+      "release": 1,
+      "version": "1",
+      "effective": "2026-05-22"
+    },
+    {
+      "id": "INC-119",
+      "type": "Ticket",
+      "title": "Remaining delivery correction",
+      "order": "CR-1047",
+      "body": "Correction: Batch C-333 was blocked. The remaining 68 units shipped under S-2052.",
+      "release": 2,
+      "version": "1",
+      "effective": "2026-05-22"
+    },
+    {
+      "id": "VN-043",
+      "type": "Contract addendum",
+      "title": "Late delivery credit",
+      "order": "CR-1048",
+      "body": "Section 2 · Credit: 2% of the affected net amount.",
+      "release": 1,
+      "version": "1",
+      "effective": "2026-05-23"
+    },
+    {
+      "id": "QM-CR-1048",
+      "type": "Inspection report",
+      "title": "Dimensional inspection C-336",
+      "order": "CR-1048",
+      "body": "Measurement: 12.13 mm. Upper limit: 12.05 mm. Batch C-336 blocked.",
+      "release": 1,
+      "version": "1",
+      "effective": "2026-05-23"
+    },
+    {
+      "id": "EM-CR-1048",
+      "type": "Email",
+      "title": "Missing partial quantity",
+      "order": "CR-1048",
+      "body": "We are still missing 88 units for CR-1048. Please confirm the delivery date.",
+      "release": 1,
+      "version": "1",
+      "effective": "2026-05-23"
+    },
+    {
+      "id": "LS-CR-1048",
+      "type": "Packing slip",
+      "title": "Remaining delivery",
+      "order": "CR-1048",
+      "body": "Shipment S-2054, 88 units from batch C-338.",
+      "release": 1,
+      "version": "1",
+      "effective": "2026-05-23"
+    },
+    {
+      "id": "INC-120",
+      "type": "Ticket",
+      "title": "Remaining delivery correction",
+      "order": "CR-1048",
+      "body": "Correction: Batch C-336 was blocked. The remaining 88 units shipped under S-2054.",
+      "release": 2,
+      "version": "1",
+      "effective": "2026-05-23"
+    },
+    {
+      "id": "VN-044",
+      "type": "Contract addendum",
+      "title": "Late delivery credit",
+      "order": "CR-1049",
+      "body": "Section 2 · Credit: 4% of the affected net amount.",
+      "release": 1,
+      "version": "1",
+      "effective": "2026-05-24"
+    },
+    {
+      "id": "QM-CR-1049",
+      "type": "Inspection report",
+      "title": "Dimensional inspection C-339",
+      "order": "CR-1049",
+      "body": "Measurement: 12.13 mm. Upper limit: 12.05 mm. Batch C-339 blocked.",
+      "release": 1,
+      "version": "1",
+      "effective": "2026-05-24"
+    },
+    {
+      "id": "EM-CR-1049",
+      "type": "Email",
+      "title": "Missing partial quantity",
+      "order": "CR-1049",
+      "body": "We are still missing 72 units for CR-1049. Please confirm the delivery date.",
+      "release": 1,
+      "version": "1",
+      "effective": "2026-05-24"
+    },
+    {
+      "id": "LS-CR-1049",
+      "type": "Packing slip",
+      "title": "Remaining delivery",
+      "order": "CR-1049",
+      "body": "Shipment S-2056, 72 units from batch C-341.",
+      "release": 1,
+      "version": "1",
+      "effective": "2026-05-24"
+    },
+    {
+      "id": "INC-121",
+      "type": "Ticket",
+      "title": "Remaining delivery correction",
+      "order": "CR-1049",
+      "body": "Correction: Batch C-339 was blocked. The remaining 72 units shipped under S-2056.",
+      "release": 2,
+      "version": "1",
+      "effective": "2026-05-24"
+    },
+    {
+      "id": "VN-045",
+      "type": "Contract addendum",
+      "title": "Late delivery credit",
+      "order": "CR-1050",
+      "body": "Section 2 · Credit: 3% of the affected net amount.",
+      "release": 1,
+      "version": "1",
+      "effective": "2026-05-25"
+    },
+    {
+      "id": "QM-CR-1050",
+      "type": "Inspection report",
+      "title": "Dimensional inspection C-342",
+      "order": "CR-1050",
+      "body": "Measurement: 12.13 mm. Upper limit: 12.05 mm. Batch C-342 blocked.",
+      "release": 1,
+      "version": "1",
+      "effective": "2026-05-25"
+    },
+    {
+      "id": "EM-CR-1050",
+      "type": "Email",
+      "title": "Missing partial quantity",
+      "order": "CR-1050",
+      "body": "We are still missing 10 units for CR-1050. Please confirm the delivery date.",
+      "release": 1,
+      "version": "1",
+      "effective": "2026-05-25"
+    },
+    {
+      "id": "LS-CR-1050",
+      "type": "Packing slip",
+      "title": "Remaining delivery",
+      "order": "CR-1050",
+      "body": "Shipment S-2058, 10 units from batch C-344.",
+      "release": 1,
+      "version": "1",
+      "effective": "2026-05-25"
+    },
+    {
+      "id": "INC-122",
+      "type": "Ticket",
+      "title": "Remaining delivery correction",
+      "order": "CR-1050",
+      "body": "Correction: Batch C-342 was blocked. The remaining 10 units shipped under S-2058.",
+      "release": 2,
+      "version": "1",
+      "effective": "2026-05-25"
+    },
+    {
+      "id": "VN-046",
+      "type": "Contract addendum",
+      "title": "Late delivery credit",
+      "order": "CR-1051",
+      "body": "Section 2 · Credit: 5% of the affected net amount.",
+      "release": 1,
+      "version": "1",
+      "effective": "2026-05-26"
+    },
+    {
+      "id": "QM-CR-1051",
+      "type": "Inspection report",
+      "title": "Dimensional inspection C-345",
+      "order": "CR-1051",
+      "body": "Measurement: 12.13 mm. Upper limit: 12.05 mm. Batch C-345 blocked.",
+      "release": 1,
+      "version": "1",
+      "effective": "2026-05-26"
+    },
+    {
+      "id": "EM-CR-1051",
+      "type": "Email",
+      "title": "Missing partial quantity",
+      "order": "CR-1051",
+      "body": "We are still missing 40 units for CR-1051. Please confirm the delivery date.",
+      "release": 1,
+      "version": "1",
+      "effective": "2026-05-26"
+    },
+    {
+      "id": "LS-CR-1051",
+      "type": "Packing slip",
+      "title": "Remaining delivery",
+      "order": "CR-1051",
+      "body": "Shipment S-2060, 40 units from batch C-347.",
+      "release": 1,
+      "version": "1",
+      "effective": "2026-05-26"
+    },
+    {
+      "id": "INC-123",
+      "type": "Ticket",
+      "title": "Remaining delivery correction",
+      "order": "CR-1051",
+      "body": "Correction: Batch C-345 was blocked. The remaining 40 units shipped under S-2060.",
+      "release": 2,
+      "version": "1",
+      "effective": "2026-05-26"
+    },
+    {
+      "id": "VN-047",
+      "type": "Contract addendum",
+      "title": "Late delivery credit",
+      "order": "CR-1052",
+      "body": "Section 2 · Credit: 2% of the affected net amount.",
+      "release": 1,
+      "version": "1",
+      "effective": "2026-05-27"
+    },
+    {
+      "id": "QM-CR-1052",
+      "type": "Inspection report",
+      "title": "Dimensional inspection C-348",
+      "order": "CR-1052",
+      "body": "Measurement: 12.13 mm. Upper limit: 12.05 mm. Batch C-348 blocked.",
+      "release": 1,
+      "version": "1",
+      "effective": "2026-05-27"
+    },
+    {
+      "id": "EM-CR-1052",
+      "type": "Email",
+      "title": "Missing partial quantity",
+      "order": "CR-1052",
+      "body": "We are still missing 99 units for CR-1052. Please confirm the delivery date.",
+      "release": 1,
+      "version": "1",
+      "effective": "2026-05-27"
+    },
+    {
+      "id": "LS-CR-1052",
+      "type": "Packing slip",
+      "title": "Remaining delivery",
+      "order": "CR-1052",
+      "body": "Shipment S-2062, 99 units from batch C-350.",
+      "release": 1,
+      "version": "1",
+      "effective": "2026-05-27"
+    },
+    {
+      "id": "INC-124",
+      "type": "Ticket",
+      "title": "Remaining delivery correction",
+      "order": "CR-1052",
+      "body": "Correction: Batch C-348 was blocked. The remaining 99 units shipped under S-2062.",
+      "release": 2,
+      "version": "1",
+      "effective": "2026-05-27"
+    },
+    {
+      "id": "VN-048",
+      "type": "Contract addendum",
+      "title": "Late delivery credit",
+      "order": "CR-1053",
+      "body": "Section 2 · Credit: 4% of the affected net amount.",
+      "release": 1,
+      "version": "1",
+      "effective": "2026-05-28"
+    },
+    {
+      "id": "QM-CR-1053",
+      "type": "Inspection report",
+      "title": "Dimensional inspection C-351",
+      "order": "CR-1053",
+      "body": "Measurement: 12.13 mm. Upper limit: 12.05 mm. Batch C-351 blocked.",
+      "release": 1,
+      "version": "1",
+      "effective": "2026-05-28"
+    },
+    {
+      "id": "EM-CR-1053",
+      "type": "Email",
+      "title": "Missing partial quantity",
+      "order": "CR-1053",
+      "body": "We are still missing 74 units for CR-1053. Please confirm the delivery date.",
+      "release": 1,
+      "version": "1",
+      "effective": "2026-05-28"
+    },
+    {
+      "id": "LS-CR-1053",
+      "type": "Packing slip",
+      "title": "Remaining delivery",
+      "order": "CR-1053",
+      "body": "Shipment S-2064, 74 units from batch C-353.",
+      "release": 1,
+      "version": "1",
+      "effective": "2026-05-28"
+    },
+    {
+      "id": "INC-125",
+      "type": "Ticket",
+      "title": "Remaining delivery correction",
+      "order": "CR-1053",
+      "body": "Correction: Batch C-351 was blocked. The remaining 74 units shipped under S-2064.",
+      "release": 2,
+      "version": "1",
+      "effective": "2026-05-28"
+    },
+    {
+      "id": "VN-049",
+      "type": "Contract addendum",
+      "title": "Late delivery credit",
+      "order": "CR-1054",
+      "body": "Section 2 · Credit: 3% of the affected net amount.",
+      "release": 1,
+      "version": "1",
+      "effective": "2026-05-29"
+    },
+    {
+      "id": "QM-CR-1054",
+      "type": "Inspection report",
+      "title": "Dimensional inspection C-354",
+      "order": "CR-1054",
+      "body": "Measurement: 12.13 mm. Upper limit: 12.05 mm. Batch C-354 blocked.",
+      "release": 1,
+      "version": "1",
+      "effective": "2026-05-29"
+    },
+    {
+      "id": "EM-CR-1054",
+      "type": "Email",
+      "title": "Missing partial quantity",
+      "order": "CR-1054",
+      "body": "We are still missing 34 units for CR-1054. Please confirm the delivery date.",
+      "release": 1,
+      "version": "1",
+      "effective": "2026-05-29"
+    },
+    {
+      "id": "LS-CR-1054",
+      "type": "Packing slip",
+      "title": "Remaining delivery",
+      "order": "CR-1054",
+      "body": "Shipment S-2066, 34 units from batch C-356.",
+      "release": 1,
+      "version": "1",
+      "effective": "2026-05-29"
+    },
+    {
+      "id": "INC-126",
+      "type": "Ticket",
+      "title": "Remaining delivery correction",
+      "order": "CR-1054",
+      "body": "Correction: Batch C-354 was blocked. The remaining 34 units shipped under S-2066.",
+      "release": 2,
+      "version": "1",
+      "effective": "2026-05-29"
+    },
+    {
+      "id": "VN-050",
+      "type": "Contract addendum",
+      "title": "Late delivery credit",
+      "order": "CR-1055",
+      "body": "Section 2 · Credit: 5% of the affected net amount.",
+      "release": 1,
+      "version": "1",
+      "effective": "2026-05-30"
+    },
+    {
+      "id": "QM-CR-1055",
+      "type": "Inspection report",
+      "title": "Dimensional inspection C-357",
+      "order": "CR-1055",
+      "body": "Measurement: 12.13 mm. Upper limit: 12.05 mm. Batch C-357 blocked.",
+      "release": 1,
+      "version": "1",
+      "effective": "2026-05-30"
+    },
+    {
+      "id": "EM-CR-1055",
+      "type": "Email",
+      "title": "Missing partial quantity",
+      "order": "CR-1055",
+      "body": "We are still missing 21 units for CR-1055. Please confirm the delivery date.",
+      "release": 1,
+      "version": "1",
+      "effective": "2026-05-30"
+    },
+    {
+      "id": "LS-CR-1055",
+      "type": "Packing slip",
+      "title": "Remaining delivery",
+      "order": "CR-1055",
+      "body": "Shipment S-2068, 21 units from batch C-359.",
+      "release": 1,
+      "version": "1",
+      "effective": "2026-05-30"
+    },
+    {
+      "id": "INC-127",
+      "type": "Ticket",
+      "title": "Remaining delivery correction",
+      "order": "CR-1055",
+      "body": "Correction: Batch C-357 was blocked. The remaining 21 units shipped under S-2068.",
+      "release": 2,
+      "version": "1",
+      "effective": "2026-05-30"
+    },
+    {
+      "id": "VN-051",
+      "type": "Contract addendum",
+      "title": "Late delivery credit",
+      "order": "CR-1056",
+      "body": "Section 2 · Credit: 2% of the affected net amount.",
+      "release": 1,
+      "version": "1",
+      "effective": "2026-05-31"
+    },
+    {
+      "id": "QM-CR-1056",
+      "type": "Inspection report",
+      "title": "Dimensional inspection C-360",
+      "order": "CR-1056",
+      "body": "Measurement: 12.13 mm. Upper limit: 12.05 mm. Batch C-360 blocked.",
+      "release": 1,
+      "version": "1",
+      "effective": "2026-05-31"
+    },
+    {
+      "id": "EM-CR-1056",
+      "type": "Email",
+      "title": "Missing partial quantity",
+      "order": "CR-1056",
+      "body": "We are still missing 48 units for CR-1056. Please confirm the delivery date.",
+      "release": 1,
+      "version": "1",
+      "effective": "2026-05-31"
+    },
+    {
+      "id": "LS-CR-1056",
+      "type": "Packing slip",
+      "title": "Remaining delivery",
+      "order": "CR-1056",
+      "body": "Shipment S-2070, 48 units from batch C-362.",
+      "release": 1,
+      "version": "1",
+      "effective": "2026-05-31"
+    },
+    {
+      "id": "INC-128",
+      "type": "Ticket",
+      "title": "Remaining delivery correction",
+      "order": "CR-1056",
+      "body": "Correction: Batch C-360 was blocked. The remaining 48 units shipped under S-2070.",
+      "release": 2,
+      "version": "1",
+      "effective": "2026-05-31"
+    },
+    {
+      "id": "VN-052",
+      "type": "Contract addendum",
+      "title": "Late delivery credit",
+      "order": "CR-1057",
+      "body": "Section 2 · Credit: 4% of the affected net amount.",
+      "release": 1,
+      "version": "1",
+      "effective": "2026-06-01"
+    },
+    {
+      "id": "QM-CR-1057",
+      "type": "Inspection report",
+      "title": "Dimensional inspection C-363",
+      "order": "CR-1057",
+      "body": "Measurement: 12.13 mm. Upper limit: 12.05 mm. Batch C-363 blocked.",
+      "release": 1,
+      "version": "1",
+      "effective": "2026-06-01"
+    },
+    {
+      "id": "EM-CR-1057",
+      "type": "Email",
+      "title": "Missing partial quantity",
+      "order": "CR-1057",
+      "body": "We are still missing 57 units for CR-1057. Please confirm the delivery date.",
+      "release": 1,
+      "version": "1",
+      "effective": "2026-06-01"
+    },
+    {
+      "id": "LS-CR-1057",
+      "type": "Packing slip",
+      "title": "Remaining delivery",
+      "order": "CR-1057",
+      "body": "Shipment S-2072, 57 units from batch C-365.",
+      "release": 1,
+      "version": "1",
+      "effective": "2026-06-01"
+    },
+    {
+      "id": "INC-129",
+      "type": "Ticket",
+      "title": "Remaining delivery correction",
+      "order": "CR-1057",
+      "body": "Correction: Batch C-363 was blocked. The remaining 57 units shipped under S-2072.",
+      "release": 2,
+      "version": "1",
+      "effective": "2026-06-01"
+    },
+    {
+      "id": "VN-053",
+      "type": "Contract addendum",
+      "title": "Late delivery credit",
+      "order": "CR-1058",
+      "body": "Section 2 · Credit: 3% of the affected net amount.",
+      "release": 1,
+      "version": "1",
+      "effective": "2026-06-02"
+    },
+    {
+      "id": "QM-CR-1058",
+      "type": "Inspection report",
+      "title": "Dimensional inspection C-366",
+      "order": "CR-1058",
+      "body": "Measurement: 12.13 mm. Upper limit: 12.05 mm. Batch C-366 blocked.",
+      "release": 1,
+      "version": "1",
+      "effective": "2026-06-02"
+    },
+    {
+      "id": "EM-CR-1058",
+      "type": "Email",
+      "title": "Missing partial quantity",
+      "order": "CR-1058",
+      "body": "We are still missing 30 units for CR-1058. Please confirm the delivery date.",
+      "release": 1,
+      "version": "1",
+      "effective": "2026-06-02"
+    },
+    {
+      "id": "LS-CR-1058",
+      "type": "Packing slip",
+      "title": "Remaining delivery",
+      "order": "CR-1058",
+      "body": "Shipment S-2074, 30 units from batch C-368.",
+      "release": 1,
+      "version": "1",
+      "effective": "2026-06-02"
+    },
+    {
+      "id": "INC-130",
+      "type": "Ticket",
+      "title": "Remaining delivery correction",
+      "order": "CR-1058",
+      "body": "Correction: Batch C-366 was blocked. The remaining 30 units shipped under S-2074.",
+      "release": 2,
+      "version": "1",
+      "effective": "2026-06-02"
+    },
+    {
+      "id": "VN-054",
+      "type": "Contract addendum",
+      "title": "Late delivery credit",
+      "order": "CR-1059",
+      "body": "Section 2 · Credit: 5% of the affected net amount.",
+      "release": 1,
+      "version": "1",
+      "effective": "2026-06-03"
+    },
+    {
+      "id": "QM-CR-1059",
+      "type": "Inspection report",
+      "title": "Dimensional inspection C-369",
+      "order": "CR-1059",
+      "body": "Measurement: 12.13 mm. Upper limit: 12.05 mm. Batch C-369 blocked.",
+      "release": 1,
+      "version": "1",
+      "effective": "2026-06-03"
+    },
+    {
+      "id": "EM-CR-1059",
+      "type": "Email",
+      "title": "Missing partial quantity",
+      "order": "CR-1059",
+      "body": "We are still missing 61 units for CR-1059. Please confirm the delivery date.",
+      "release": 1,
+      "version": "1",
+      "effective": "2026-06-03"
+    },
+    {
+      "id": "LS-CR-1059",
+      "type": "Packing slip",
+      "title": "Remaining delivery",
+      "order": "CR-1059",
+      "body": "Shipment S-2076, 61 units from batch C-371.",
+      "release": 1,
+      "version": "1",
+      "effective": "2026-06-03"
+    },
+    {
+      "id": "INC-131",
+      "type": "Ticket",
+      "title": "Remaining delivery correction",
+      "order": "CR-1059",
+      "body": "Correction: Batch C-369 was blocked. The remaining 61 units shipped under S-2076.",
+      "release": 2,
+      "version": "1",
+      "effective": "2026-06-03"
+    },
+    {
+      "id": "VN-055",
+      "type": "Contract addendum",
+      "title": "Late delivery credit",
+      "order": "CR-1060",
+      "body": "Section 2 · Credit: 2% of the affected net amount.",
+      "release": 1,
+      "version": "1",
+      "effective": "2026-06-04"
+    },
+    {
+      "id": "QM-CR-1060",
+      "type": "Inspection report",
+      "title": "Dimensional inspection C-372",
+      "order": "CR-1060",
+      "body": "Measurement: 12.13 mm. Upper limit: 12.05 mm. Batch C-372 blocked.",
+      "release": 1,
+      "version": "1",
+      "effective": "2026-06-04"
+    },
+    {
+      "id": "EM-CR-1060",
+      "type": "Email",
+      "title": "Missing partial quantity",
+      "order": "CR-1060",
+      "body": "We are still missing 13 units for CR-1060. Please confirm the delivery date.",
+      "release": 1,
+      "version": "1",
+      "effective": "2026-06-04"
+    },
+    {
+      "id": "LS-CR-1060",
+      "type": "Packing slip",
+      "title": "Remaining delivery",
+      "order": "CR-1060",
+      "body": "Shipment S-2078, 13 units from batch C-374.",
+      "release": 1,
+      "version": "1",
+      "effective": "2026-06-04"
+    },
+    {
+      "id": "INC-132",
+      "type": "Ticket",
+      "title": "Remaining delivery correction",
+      "order": "CR-1060",
+      "body": "Correction: Batch C-372 was blocked. The remaining 13 units shipped under S-2078.",
+      "release": 2,
+      "version": "1",
+      "effective": "2026-06-04"
+    },
+    {
+      "id": "VN-056",
+      "type": "Contract addendum",
+      "title": "Late delivery credit",
+      "order": "CR-1061",
+      "body": "Section 2 · Credit: 4% of the affected net amount.",
+      "release": 1,
+      "version": "1",
+      "effective": "2026-06-05"
+    },
+    {
+      "id": "QM-CR-1061",
+      "type": "Inspection report",
+      "title": "Dimensional inspection C-375",
+      "order": "CR-1061",
+      "body": "Measurement: 12.13 mm. Upper limit: 12.05 mm. Batch C-375 blocked.",
+      "release": 1,
+      "version": "1",
+      "effective": "2026-06-05"
+    },
+    {
+      "id": "EM-CR-1061",
+      "type": "Email",
+      "title": "Missing partial quantity",
+      "order": "CR-1061",
+      "body": "We are still missing 115 units for CR-1061. Please confirm the delivery date.",
+      "release": 1,
+      "version": "1",
+      "effective": "2026-06-05"
+    },
+    {
+      "id": "LS-CR-1061",
+      "type": "Packing slip",
+      "title": "Remaining delivery",
+      "order": "CR-1061",
+      "body": "Shipment S-2080, 115 units from batch C-377.",
+      "release": 1,
+      "version": "1",
+      "effective": "2026-06-05"
+    },
+    {
+      "id": "INC-133",
+      "type": "Ticket",
+      "title": "Remaining delivery correction",
+      "order": "CR-1061",
+      "body": "Correction: Batch C-375 was blocked. The remaining 115 units shipped under S-2080.",
+      "release": 2,
+      "version": "1",
+      "effective": "2026-06-05"
+    },
+    {
+      "id": "VN-057",
+      "type": "Contract addendum",
+      "title": "Late delivery credit",
+      "order": "CR-1062",
+      "body": "Section 2 · Credit: 3% of the affected net amount.",
+      "release": 1,
+      "version": "1",
+      "effective": "2026-06-06"
+    },
+    {
+      "id": "QM-CR-1062",
+      "type": "Inspection report",
+      "title": "Dimensional inspection C-378",
+      "order": "CR-1062",
+      "body": "Measurement: 12.13 mm. Upper limit: 12.05 mm. Batch C-378 blocked.",
+      "release": 1,
+      "version": "1",
+      "effective": "2026-06-06"
+    },
+    {
+      "id": "EM-CR-1062",
+      "type": "Email",
+      "title": "Missing partial quantity",
+      "order": "CR-1062",
+      "body": "We are still missing 86 units for CR-1062. Please confirm the delivery date.",
+      "release": 1,
+      "version": "1",
+      "effective": "2026-06-06"
+    },
+    {
+      "id": "LS-CR-1062",
+      "type": "Packing slip",
+      "title": "Remaining delivery",
+      "order": "CR-1062",
+      "body": "Shipment S-2082, 86 units from batch C-380.",
+      "release": 1,
+      "version": "1",
+      "effective": "2026-06-06"
+    },
+    {
+      "id": "INC-134",
+      "type": "Ticket",
+      "title": "Remaining delivery correction",
+      "order": "CR-1062",
+      "body": "Correction: Batch C-378 was blocked. The remaining 86 units shipped under S-2082.",
+      "release": 2,
+      "version": "1",
+      "effective": "2026-06-06"
+    },
+    {
+      "id": "VN-058",
+      "type": "Contract addendum",
+      "title": "Late delivery credit",
+      "order": "CR-1063",
+      "body": "Section 2 · Credit: 5% of the affected net amount.",
+      "release": 1,
+      "version": "1",
+      "effective": "2026-06-07"
+    },
+    {
+      "id": "QM-CR-1063",
+      "type": "Inspection report",
+      "title": "Dimensional inspection C-381",
+      "order": "CR-1063",
+      "body": "Measurement: 12.13 mm. Upper limit: 12.05 mm. Batch C-381 blocked.",
+      "release": 1,
+      "version": "1",
+      "effective": "2026-06-07"
+    },
+    {
+      "id": "EM-CR-1063",
+      "type": "Email",
+      "title": "Missing partial quantity",
+      "order": "CR-1063",
+      "body": "We are still missing 104 units for CR-1063. Please confirm the delivery date.",
+      "release": 1,
+      "version": "1",
+      "effective": "2026-06-07"
+    },
+    {
+      "id": "LS-CR-1063",
+      "type": "Packing slip",
+      "title": "Remaining delivery",
+      "order": "CR-1063",
+      "body": "Shipment S-2084, 104 units from batch C-383.",
+      "release": 1,
+      "version": "1",
+      "effective": "2026-06-07"
+    },
+    {
+      "id": "INC-135",
+      "type": "Ticket",
+      "title": "Remaining delivery correction",
+      "order": "CR-1063",
+      "body": "Correction: Batch C-381 was blocked. The remaining 104 units shipped under S-2084.",
+      "release": 2,
+      "version": "1",
+      "effective": "2026-06-07"
+    },
+    {
+      "id": "VN-059",
+      "type": "Contract addendum",
+      "title": "Late delivery credit",
+      "order": "CR-1064",
+      "body": "Section 2 · Credit: 2% of the affected net amount.",
+      "release": 1,
+      "version": "1",
+      "effective": "2026-06-08"
+    },
+    {
+      "id": "QM-CR-1064",
+      "type": "Inspection report",
+      "title": "Dimensional inspection C-384",
+      "order": "CR-1064",
+      "body": "Measurement: 12.13 mm. Upper limit: 12.05 mm. Batch C-384 blocked.",
+      "release": 1,
+      "version": "1",
+      "effective": "2026-06-08"
+    },
+    {
+      "id": "EM-CR-1064",
+      "type": "Email",
+      "title": "Missing partial quantity",
+      "order": "CR-1064",
+      "body": "We are still missing 66 units for CR-1064. Please confirm the delivery date.",
+      "release": 1,
+      "version": "1",
+      "effective": "2026-06-08"
+    },
+    {
+      "id": "LS-CR-1064",
+      "type": "Packing slip",
+      "title": "Remaining delivery",
+      "order": "CR-1064",
+      "body": "Shipment S-2086, 66 units from batch C-386.",
+      "release": 1,
+      "version": "1",
+      "effective": "2026-06-08"
+    },
+    {
+      "id": "INC-136",
+      "type": "Ticket",
+      "title": "Remaining delivery correction",
+      "order": "CR-1064",
+      "body": "Correction: Batch C-384 was blocked. The remaining 66 units shipped under S-2086.",
+      "release": 2,
+      "version": "1",
+      "effective": "2026-06-08"
+    },
+    {
+      "id": "VN-060",
+      "type": "Contract addendum",
+      "title": "Late delivery credit",
+      "order": "CR-1065",
+      "body": "Section 2 · Credit: 4% of the affected net amount.",
+      "release": 1,
+      "version": "1",
+      "effective": "2026-06-09"
+    },
+    {
+      "id": "QM-CR-1065",
+      "type": "Inspection report",
+      "title": "Dimensional inspection C-387",
+      "order": "CR-1065",
+      "body": "Measurement: 12.13 mm. Upper limit: 12.05 mm. Batch C-387 blocked.",
+      "release": 1,
+      "version": "1",
+      "effective": "2026-06-09"
+    },
+    {
+      "id": "EM-CR-1065",
+      "type": "Email",
+      "title": "Missing partial quantity",
+      "order": "CR-1065",
+      "body": "We are still missing 72 units for CR-1065. Please confirm the delivery date.",
+      "release": 1,
+      "version": "1",
+      "effective": "2026-06-09"
+    },
+    {
+      "id": "LS-CR-1065",
+      "type": "Packing slip",
+      "title": "Remaining delivery",
+      "order": "CR-1065",
+      "body": "Shipment S-2088, 72 units from batch C-389.",
+      "release": 1,
+      "version": "1",
+      "effective": "2026-06-09"
+    },
+    {
+      "id": "INC-137",
+      "type": "Ticket",
+      "title": "Remaining delivery correction",
+      "order": "CR-1065",
+      "body": "Correction: Batch C-387 was blocked. The remaining 72 units shipped under S-2088.",
+      "release": 2,
+      "version": "1",
+      "effective": "2026-06-09"
+    },
+    {
+      "id": "VN-061",
+      "type": "Contract addendum",
+      "title": "Late delivery credit",
+      "order": "CR-1066",
+      "body": "Section 2 · Credit: 3% of the affected net amount.",
+      "release": 1,
+      "version": "1",
+      "effective": "2026-06-10"
+    },
+    {
+      "id": "QM-CR-1066",
+      "type": "Inspection report",
+      "title": "Dimensional inspection C-390",
+      "order": "CR-1066",
+      "body": "Measurement: 12.13 mm. Upper limit: 12.05 mm. Batch C-390 blocked.",
+      "release": 1,
+      "version": "1",
+      "effective": "2026-06-10"
+    },
+    {
+      "id": "EM-CR-1066",
+      "type": "Email",
+      "title": "Missing partial quantity",
+      "order": "CR-1066",
+      "body": "We are still missing 95 units for CR-1066. Please confirm the delivery date.",
+      "release": 1,
+      "version": "1",
+      "effective": "2026-06-10"
+    },
+    {
+      "id": "LS-CR-1066",
+      "type": "Packing slip",
+      "title": "Remaining delivery",
+      "order": "CR-1066",
+      "body": "Shipment S-2090, 95 units from batch C-392.",
+      "release": 1,
+      "version": "1",
+      "effective": "2026-06-10"
+    },
+    {
+      "id": "INC-138",
+      "type": "Ticket",
+      "title": "Remaining delivery correction",
+      "order": "CR-1066",
+      "body": "Correction: Batch C-390 was blocked. The remaining 95 units shipped under S-2090.",
+      "release": 2,
+      "version": "1",
+      "effective": "2026-06-10"
+    },
+    {
+      "id": "VN-062",
+      "type": "Contract addendum",
+      "title": "Late delivery credit",
+      "order": "CR-1067",
+      "body": "Section 2 · Credit: 5% of the affected net amount.",
+      "release": 1,
+      "version": "1",
+      "effective": "2026-06-11"
+    },
+    {
+      "id": "QM-CR-1067",
+      "type": "Inspection report",
+      "title": "Dimensional inspection C-393",
+      "order": "CR-1067",
+      "body": "Measurement: 12.13 mm. Upper limit: 12.05 mm. Batch C-393 blocked.",
+      "release": 1,
+      "version": "1",
+      "effective": "2026-06-11"
+    },
+    {
+      "id": "EM-CR-1067",
+      "type": "Email",
+      "title": "Missing partial quantity",
+      "order": "CR-1067",
+      "body": "We are still missing 44 units for CR-1067. Please confirm the delivery date.",
+      "release": 1,
+      "version": "1",
+      "effective": "2026-06-11"
+    },
+    {
+      "id": "LS-CR-1067",
+      "type": "Packing slip",
+      "title": "Remaining delivery",
+      "order": "CR-1067",
+      "body": "Shipment S-2092, 44 units from batch C-395.",
+      "release": 1,
+      "version": "1",
+      "effective": "2026-06-11"
+    },
+    {
+      "id": "INC-139",
+      "type": "Ticket",
+      "title": "Remaining delivery correction",
+      "order": "CR-1067",
+      "body": "Correction: Batch C-393 was blocked. The remaining 44 units shipped under S-2092.",
+      "release": 2,
+      "version": "1",
+      "effective": "2026-06-11"
+    },
+    {
+      "id": "VN-063",
+      "type": "Contract addendum",
+      "title": "Late delivery credit",
+      "order": "CR-1068",
+      "body": "Section 2 · Credit: 2% of the affected net amount.",
+      "release": 1,
+      "version": "1",
+      "effective": "2026-06-12"
+    },
+    {
+      "id": "QM-CR-1068",
+      "type": "Inspection report",
+      "title": "Dimensional inspection C-396",
+      "order": "CR-1068",
+      "body": "Measurement: 12.13 mm. Upper limit: 12.05 mm. Batch C-396 blocked.",
+      "release": 1,
+      "version": "1",
+      "effective": "2026-06-12"
+    },
+    {
+      "id": "EM-CR-1068",
+      "type": "Email",
+      "title": "Missing partial quantity",
+      "order": "CR-1068",
+      "body": "We are still missing 111 units for CR-1068. Please confirm the delivery date.",
+      "release": 1,
+      "version": "1",
+      "effective": "2026-06-12"
+    },
+    {
+      "id": "LS-CR-1068",
+      "type": "Packing slip",
+      "title": "Remaining delivery",
+      "order": "CR-1068",
+      "body": "Shipment S-2094, 111 units from batch C-398.",
+      "release": 1,
+      "version": "1",
+      "effective": "2026-06-12"
+    },
+    {
+      "id": "INC-140",
+      "type": "Ticket",
+      "title": "Remaining delivery correction",
+      "order": "CR-1068",
+      "body": "Correction: Batch C-396 was blocked. The remaining 111 units shipped under S-2094.",
+      "release": 2,
+      "version": "1",
+      "effective": "2026-06-12"
+    },
+    {
+      "id": "VN-064",
+      "type": "Contract addendum",
+      "title": "Late delivery credit",
+      "order": "CR-1069",
+      "body": "Section 2 · Credit: 4% of the affected net amount.",
+      "release": 1,
+      "version": "1",
+      "effective": "2026-06-13"
+    },
+    {
+      "id": "QM-CR-1069",
+      "type": "Inspection report",
+      "title": "Dimensional inspection C-399",
+      "order": "CR-1069",
+      "body": "Measurement: 12.13 mm. Upper limit: 12.05 mm. Batch C-399 blocked.",
+      "release": 1,
+      "version": "1",
+      "effective": "2026-06-13"
+    },
+    {
+      "id": "EM-CR-1069",
+      "type": "Email",
+      "title": "Missing partial quantity",
+      "order": "CR-1069",
+      "body": "We are still missing 36 units for CR-1069. Please confirm the delivery date.",
+      "release": 1,
+      "version": "1",
+      "effective": "2026-06-13"
+    },
+    {
+      "id": "LS-CR-1069",
+      "type": "Packing slip",
+      "title": "Remaining delivery",
+      "order": "CR-1069",
+      "body": "Shipment S-2096, 36 units from batch C-401.",
+      "release": 1,
+      "version": "1",
+      "effective": "2026-06-13"
+    },
+    {
+      "id": "INC-141",
+      "type": "Ticket",
+      "title": "Remaining delivery correction",
+      "order": "CR-1069",
+      "body": "Correction: Batch C-399 was blocked. The remaining 36 units shipped under S-2096.",
+      "release": 2,
+      "version": "1",
+      "effective": "2026-06-13"
+    },
+    {
+      "id": "VN-065",
+      "type": "Contract addendum",
+      "title": "Late delivery credit",
+      "order": "CR-1070",
+      "body": "Section 2 · Credit: 3% of the affected net amount.",
+      "release": 1,
+      "version": "1",
+      "effective": "2026-06-14"
+    },
+    {
+      "id": "QM-CR-1070",
+      "type": "Inspection report",
+      "title": "Dimensional inspection C-402",
+      "order": "CR-1070",
+      "body": "Measurement: 12.13 mm. Upper limit: 12.05 mm. Batch C-402 blocked.",
+      "release": 1,
+      "version": "1",
+      "effective": "2026-06-14"
+    },
+    {
+      "id": "EM-CR-1070",
+      "type": "Email",
+      "title": "Missing partial quantity",
+      "order": "CR-1070",
+      "body": "We are still missing 13 units for CR-1070. Please confirm the delivery date.",
+      "release": 1,
+      "version": "1",
+      "effective": "2026-06-14"
+    },
+    {
+      "id": "LS-CR-1070",
+      "type": "Packing slip",
+      "title": "Remaining delivery",
+      "order": "CR-1070",
+      "body": "Shipment S-2098, 13 units from batch C-404.",
+      "release": 1,
+      "version": "1",
+      "effective": "2026-06-14"
+    },
+    {
+      "id": "INC-142",
+      "type": "Ticket",
+      "title": "Remaining delivery correction",
+      "order": "CR-1070",
+      "body": "Correction: Batch C-402 was blocked. The remaining 13 units shipped under S-2098.",
+      "release": 2,
+      "version": "1",
+      "effective": "2026-06-14"
+    },
+    {
+      "id": "VN-066",
+      "type": "Contract addendum",
+      "title": "Late delivery credit",
+      "order": "CR-1071",
+      "body": "Section 2 · Credit: 5% of the affected net amount.",
+      "release": 1,
+      "version": "1",
+      "effective": "2026-06-15"
+    },
+    {
+      "id": "QM-CR-1071",
+      "type": "Inspection report",
+      "title": "Dimensional inspection C-405",
+      "order": "CR-1071",
+      "body": "Measurement: 12.13 mm. Upper limit: 12.05 mm. Batch C-405 blocked.",
+      "release": 1,
+      "version": "1",
+      "effective": "2026-06-15"
+    },
+    {
+      "id": "EM-CR-1071",
+      "type": "Email",
+      "title": "Missing partial quantity",
+      "order": "CR-1071",
+      "body": "We are still missing 36 units for CR-1071. Please confirm the delivery date.",
+      "release": 1,
+      "version": "1",
+      "effective": "2026-06-15"
+    },
+    {
+      "id": "LS-CR-1071",
+      "type": "Packing slip",
+      "title": "Remaining delivery",
+      "order": "CR-1071",
+      "body": "Shipment S-2100, 36 units from batch C-407.",
+      "release": 1,
+      "version": "1",
+      "effective": "2026-06-15"
+    },
+    {
+      "id": "INC-143",
+      "type": "Ticket",
+      "title": "Remaining delivery correction",
+      "order": "CR-1071",
+      "body": "Correction: Batch C-405 was blocked. The remaining 36 units shipped under S-2100.",
+      "release": 2,
+      "version": "1",
+      "effective": "2026-06-15"
+    },
+    {
+      "id": "VN-067",
+      "type": "Contract addendum",
+      "title": "Late delivery credit",
+      "order": "CR-1072",
+      "body": "Section 2 · Credit: 2% of the affected net amount.",
+      "release": 1,
+      "version": "1",
+      "effective": "2026-06-16"
+    },
+    {
+      "id": "QM-CR-1072",
+      "type": "Inspection report",
+      "title": "Dimensional inspection C-408",
+      "order": "CR-1072",
+      "body": "Measurement: 12.13 mm. Upper limit: 12.05 mm. Batch C-408 blocked.",
+      "release": 1,
+      "version": "1",
+      "effective": "2026-06-16"
+    },
+    {
+      "id": "EM-CR-1072",
+      "type": "Email",
+      "title": "Missing partial quantity",
+      "order": "CR-1072",
+      "body": "We are still missing 77 units for CR-1072. Please confirm the delivery date.",
+      "release": 1,
+      "version": "1",
+      "effective": "2026-06-16"
+    },
+    {
+      "id": "LS-CR-1072",
+      "type": "Packing slip",
+      "title": "Remaining delivery",
+      "order": "CR-1072",
+      "body": "Shipment S-2102, 77 units from batch C-410.",
+      "release": 1,
+      "version": "1",
+      "effective": "2026-06-16"
+    },
+    {
+      "id": "INC-144",
+      "type": "Ticket",
+      "title": "Remaining delivery correction",
+      "order": "CR-1072",
+      "body": "Correction: Batch C-408 was blocked. The remaining 77 units shipped under S-2102.",
+      "release": 2,
+      "version": "1",
+      "effective": "2026-06-16"
+    },
+    {
+      "id": "VN-068",
+      "type": "Contract addendum",
+      "title": "Late delivery credit",
+      "order": "CR-1073",
+      "body": "Section 2 · Credit: 4% of the affected net amount.",
+      "release": 1,
+      "version": "1",
+      "effective": "2026-06-17"
+    },
+    {
+      "id": "QM-CR-1073",
+      "type": "Inspection report",
+      "title": "Dimensional inspection C-411",
+      "order": "CR-1073",
+      "body": "Measurement: 12.13 mm. Upper limit: 12.05 mm. Batch C-411 blocked.",
+      "release": 1,
+      "version": "1",
+      "effective": "2026-06-17"
+    },
+    {
+      "id": "EM-CR-1073",
+      "type": "Email",
+      "title": "Missing partial quantity",
+      "order": "CR-1073",
+      "body": "We are still missing 121 units for CR-1073. Please confirm the delivery date.",
+      "release": 1,
+      "version": "1",
+      "effective": "2026-06-17"
+    },
+    {
+      "id": "LS-CR-1073",
+      "type": "Packing slip",
+      "title": "Remaining delivery",
+      "order": "CR-1073",
+      "body": "Shipment S-2104, 121 units from batch C-413.",
+      "release": 1,
+      "version": "1",
+      "effective": "2026-06-17"
+    },
+    {
+      "id": "INC-145",
+      "type": "Ticket",
+      "title": "Remaining delivery correction",
+      "order": "CR-1073",
+      "body": "Correction: Batch C-411 was blocked. The remaining 121 units shipped under S-2104.",
+      "release": 2,
+      "version": "1",
+      "effective": "2026-06-17"
+    },
+    {
+      "id": "VN-069",
+      "type": "Contract addendum",
+      "title": "Late delivery credit",
+      "order": "CR-1074",
+      "body": "Section 2 · Credit: 3% of the affected net amount.",
+      "release": 1,
+      "version": "1",
+      "effective": "2026-06-18"
+    },
+    {
+      "id": "QM-CR-1074",
+      "type": "Inspection report",
+      "title": "Dimensional inspection C-414",
+      "order": "CR-1074",
+      "body": "Measurement: 12.13 mm. Upper limit: 12.05 mm. Batch C-414 blocked.",
+      "release": 1,
+      "version": "1",
+      "effective": "2026-06-18"
+    },
+    {
+      "id": "EM-CR-1074",
+      "type": "Email",
+      "title": "Missing partial quantity",
+      "order": "CR-1074",
+      "body": "We are still missing 44 units for CR-1074. Please confirm the delivery date.",
+      "release": 1,
+      "version": "1",
+      "effective": "2026-06-18"
+    },
+    {
+      "id": "LS-CR-1074",
+      "type": "Packing slip",
+      "title": "Remaining delivery",
+      "order": "CR-1074",
+      "body": "Shipment S-2106, 44 units from batch C-416.",
+      "release": 1,
+      "version": "1",
+      "effective": "2026-06-18"
+    },
+    {
+      "id": "INC-146",
+      "type": "Ticket",
+      "title": "Remaining delivery correction",
+      "order": "CR-1074",
+      "body": "Correction: Batch C-414 was blocked. The remaining 44 units shipped under S-2106.",
+      "release": 2,
+      "version": "1",
+      "effective": "2026-06-18"
+    },
+    {
+      "id": "VN-070",
+      "type": "Contract addendum",
+      "title": "Late delivery credit",
+      "order": "CR-1075",
+      "body": "Section 2 · Credit: 5% of the affected net amount.",
+      "release": 1,
+      "version": "1",
+      "effective": "2026-06-19"
+    },
+    {
+      "id": "QM-CR-1075",
+      "type": "Inspection report",
+      "title": "Dimensional inspection C-417",
+      "order": "CR-1075",
+      "body": "Measurement: 12.13 mm. Upper limit: 12.05 mm. Batch C-417 blocked.",
+      "release": 1,
+      "version": "1",
+      "effective": "2026-06-19"
+    },
+    {
+      "id": "EM-CR-1075",
+      "type": "Email",
+      "title": "Missing partial quantity",
+      "order": "CR-1075",
+      "body": "We are still missing 125 units for CR-1075. Please confirm the delivery date.",
+      "release": 1,
+      "version": "1",
+      "effective": "2026-06-19"
+    },
+    {
+      "id": "LS-CR-1075",
+      "type": "Packing slip",
+      "title": "Remaining delivery",
+      "order": "CR-1075",
+      "body": "Shipment S-2108, 125 units from batch C-419.",
+      "release": 1,
+      "version": "1",
+      "effective": "2026-06-19"
+    },
+    {
+      "id": "INC-147",
+      "type": "Ticket",
+      "title": "Remaining delivery correction",
+      "order": "CR-1075",
+      "body": "Correction: Batch C-417 was blocked. The remaining 125 units shipped under S-2108.",
+      "release": 2,
+      "version": "1",
+      "effective": "2026-06-19"
+    },
+    {
+      "id": "VN-071",
+      "type": "Contract addendum",
+      "title": "Late delivery credit",
+      "order": "CR-1076",
+      "body": "Section 2 · Credit: 2% of the affected net amount.",
+      "release": 1,
+      "version": "1",
+      "effective": "2026-06-20"
+    },
+    {
+      "id": "QM-CR-1076",
+      "type": "Inspection report",
+      "title": "Dimensional inspection C-420",
+      "order": "CR-1076",
+      "body": "Measurement: 12.13 mm. Upper limit: 12.05 mm. Batch C-420 blocked.",
+      "release": 1,
+      "version": "1",
+      "effective": "2026-06-20"
+    },
+    {
+      "id": "EM-CR-1076",
+      "type": "Email",
+      "title": "Missing partial quantity",
+      "order": "CR-1076",
+      "body": "We are still missing 58 units for CR-1076. Please confirm the delivery date.",
+      "release": 1,
+      "version": "1",
+      "effective": "2026-06-20"
+    },
+    {
+      "id": "LS-CR-1076",
+      "type": "Packing slip",
+      "title": "Remaining delivery",
+      "order": "CR-1076",
+      "body": "Shipment S-2110, 58 units from batch C-422.",
+      "release": 1,
+      "version": "1",
+      "effective": "2026-06-20"
+    },
+    {
+      "id": "INC-148",
+      "type": "Ticket",
+      "title": "Remaining delivery correction",
+      "order": "CR-1076",
+      "body": "Correction: Batch C-420 was blocked. The remaining 58 units shipped under S-2110.",
+      "release": 2,
+      "version": "1",
+      "effective": "2026-06-20"
+    },
+    {
+      "id": "VN-072",
+      "type": "Contract addendum",
+      "title": "Late delivery credit",
+      "order": "CR-1077",
+      "body": "Section 2 · Credit: 4% of the affected net amount.",
+      "release": 1,
+      "version": "1",
+      "effective": "2026-06-21"
+    },
+    {
+      "id": "QM-CR-1077",
+      "type": "Inspection report",
+      "title": "Dimensional inspection C-423",
+      "order": "CR-1077",
+      "body": "Measurement: 12.13 mm. Upper limit: 12.05 mm. Batch C-423 blocked.",
+      "release": 1,
+      "version": "1",
+      "effective": "2026-06-21"
+    },
+    {
+      "id": "EM-CR-1077",
+      "type": "Email",
+      "title": "Missing partial quantity",
+      "order": "CR-1077",
+      "body": "We are still missing 80 units for CR-1077. Please confirm the delivery date.",
+      "release": 1,
+      "version": "1",
+      "effective": "2026-06-21"
+    },
+    {
+      "id": "LS-CR-1077",
+      "type": "Packing slip",
+      "title": "Remaining delivery",
+      "order": "CR-1077",
+      "body": "Shipment S-2112, 80 units from batch C-425.",
+      "release": 1,
+      "version": "1",
+      "effective": "2026-06-21"
+    },
+    {
+      "id": "INC-149",
+      "type": "Ticket",
+      "title": "Remaining delivery correction",
+      "order": "CR-1077",
+      "body": "Correction: Batch C-423 was blocked. The remaining 80 units shipped under S-2112.",
+      "release": 2,
+      "version": "1",
+      "effective": "2026-06-21"
+    },
+    {
+      "id": "VN-073",
+      "type": "Contract addendum",
+      "title": "Late delivery credit",
+      "order": "CR-1078",
+      "body": "Section 2 · Credit: 3% of the affected net amount.",
+      "release": 1,
+      "version": "1",
+      "effective": "2026-06-22"
+    },
+    {
+      "id": "QM-CR-1078",
+      "type": "Inspection report",
+      "title": "Dimensional inspection C-426",
+      "order": "CR-1078",
+      "body": "Measurement: 12.13 mm. Upper limit: 12.05 mm. Batch C-426 blocked.",
+      "release": 1,
+      "version": "1",
+      "effective": "2026-06-22"
+    },
+    {
+      "id": "EM-CR-1078",
+      "type": "Email",
+      "title": "Missing partial quantity",
+      "order": "CR-1078",
+      "body": "We are still missing 101 units for CR-1078. Please confirm the delivery date.",
+      "release": 1,
+      "version": "1",
+      "effective": "2026-06-22"
+    },
+    {
+      "id": "LS-CR-1078",
+      "type": "Packing slip",
+      "title": "Remaining delivery",
+      "order": "CR-1078",
+      "body": "Shipment S-2114, 101 units from batch C-428.",
+      "release": 1,
+      "version": "1",
+      "effective": "2026-06-22"
+    },
+    {
+      "id": "INC-150",
+      "type": "Ticket",
+      "title": "Remaining delivery correction",
+      "order": "CR-1078",
+      "body": "Correction: Batch C-426 was blocked. The remaining 101 units shipped under S-2114.",
+      "release": 2,
+      "version": "1",
+      "effective": "2026-06-22"
+    },
+    {
+      "id": "VN-074",
+      "type": "Contract addendum",
+      "title": "Late delivery credit",
+      "order": "CR-1079",
+      "body": "Section 2 · Credit: 5% of the affected net amount.",
+      "release": 1,
+      "version": "1",
+      "effective": "2026-06-23"
+    },
+    {
+      "id": "QM-CR-1079",
+      "type": "Inspection report",
+      "title": "Dimensional inspection C-429",
+      "order": "CR-1079",
+      "body": "Measurement: 12.13 mm. Upper limit: 12.05 mm. Batch C-429 blocked.",
+      "release": 1,
+      "version": "1",
+      "effective": "2026-06-23"
+    },
+    {
+      "id": "EM-CR-1079",
+      "type": "Email",
+      "title": "Missing partial quantity",
+      "order": "CR-1079",
+      "body": "We are still missing 114 units for CR-1079. Please confirm the delivery date.",
+      "release": 1,
+      "version": "1",
+      "effective": "2026-06-23"
+    },
+    {
+      "id": "LS-CR-1079",
+      "type": "Packing slip",
+      "title": "Remaining delivery",
+      "order": "CR-1079",
+      "body": "Shipment S-2116, 114 units from batch C-431.",
+      "release": 1,
+      "version": "1",
+      "effective": "2026-06-23"
+    },
+    {
+      "id": "INC-151",
+      "type": "Ticket",
+      "title": "Remaining delivery correction",
+      "order": "CR-1079",
+      "body": "Correction: Batch C-429 was blocked. The remaining 114 units shipped under S-2116.",
+      "release": 2,
+      "version": "1",
+      "effective": "2026-06-23"
+    },
+    {
+      "id": "VN-075",
+      "type": "Contract addendum",
+      "title": "Late delivery credit",
+      "order": "CR-1080",
+      "body": "Section 2 · Credit: 2% of the affected net amount.",
+      "release": 1,
+      "version": "1",
+      "effective": "2026-06-24"
+    },
+    {
+      "id": "QM-CR-1080",
+      "type": "Inspection report",
+      "title": "Dimensional inspection C-432",
+      "order": "CR-1080",
+      "body": "Measurement: 12.13 mm. Upper limit: 12.05 mm. Batch C-432 blocked.",
+      "release": 1,
+      "version": "1",
+      "effective": "2026-06-24"
+    },
+    {
+      "id": "EM-CR-1080",
+      "type": "Email",
+      "title": "Missing partial quantity",
+      "order": "CR-1080",
+      "body": "We are still missing 59 units for CR-1080. Please confirm the delivery date.",
+      "release": 1,
+      "version": "1",
+      "effective": "2026-06-24"
+    },
+    {
+      "id": "LS-CR-1080",
+      "type": "Packing slip",
+      "title": "Remaining delivery",
+      "order": "CR-1080",
+      "body": "Shipment S-2118, 59 units from batch C-434.",
+      "release": 1,
+      "version": "1",
+      "effective": "2026-06-24"
+    },
+    {
+      "id": "INC-152",
+      "type": "Ticket",
+      "title": "Remaining delivery correction",
+      "order": "CR-1080",
+      "body": "Correction: Batch C-432 was blocked. The remaining 59 units shipped under S-2118.",
+      "release": 2,
+      "version": "1",
+      "effective": "2026-06-24"
+    },
+    {
+      "id": "VN-076",
+      "type": "Contract addendum",
+      "title": "Late delivery credit",
+      "order": "CR-1081",
+      "body": "Section 2 · Credit: 4% of the affected net amount.",
+      "release": 1,
+      "version": "1",
+      "effective": "2026-06-25"
+    },
+    {
+      "id": "QM-CR-1081",
+      "type": "Inspection report",
+      "title": "Dimensional inspection C-435",
+      "order": "CR-1081",
+      "body": "Measurement: 12.13 mm. Upper limit: 12.05 mm. Batch C-435 blocked.",
+      "release": 1,
+      "version": "1",
+      "effective": "2026-06-25"
+    },
+    {
+      "id": "EM-CR-1081",
+      "type": "Email",
+      "title": "Missing partial quantity",
+      "order": "CR-1081",
+      "body": "We are still missing 33 units for CR-1081. Please confirm the delivery date.",
+      "release": 1,
+      "version": "1",
+      "effective": "2026-06-25"
+    },
+    {
+      "id": "LS-CR-1081",
+      "type": "Packing slip",
+      "title": "Remaining delivery",
+      "order": "CR-1081",
+      "body": "Shipment S-2120, 33 units from batch C-437.",
+      "release": 1,
+      "version": "1",
+      "effective": "2026-06-25"
+    },
+    {
+      "id": "INC-153",
+      "type": "Ticket",
+      "title": "Remaining delivery correction",
+      "order": "CR-1081",
+      "body": "Correction: Batch C-435 was blocked. The remaining 33 units shipped under S-2120.",
+      "release": 2,
+      "version": "1",
+      "effective": "2026-06-25"
+    },
+    {
+      "id": "VN-077",
+      "type": "Contract addendum",
+      "title": "Late delivery credit",
+      "order": "CR-1082",
+      "body": "Section 2 · Credit: 3% of the affected net amount.",
+      "release": 1,
+      "version": "1",
+      "effective": "2026-06-26"
+    },
+    {
+      "id": "QM-CR-1082",
+      "type": "Inspection report",
+      "title": "Dimensional inspection C-438",
+      "order": "CR-1082",
+      "body": "Measurement: 12.13 mm. Upper limit: 12.05 mm. Batch C-438 blocked.",
+      "release": 1,
+      "version": "1",
+      "effective": "2026-06-26"
+    },
+    {
+      "id": "EM-CR-1082",
+      "type": "Email",
+      "title": "Missing partial quantity",
+      "order": "CR-1082",
+      "body": "We are still missing 70 units for CR-1082. Please confirm the delivery date.",
+      "release": 1,
+      "version": "1",
+      "effective": "2026-06-26"
+    },
+    {
+      "id": "LS-CR-1082",
+      "type": "Packing slip",
+      "title": "Remaining delivery",
+      "order": "CR-1082",
+      "body": "Shipment S-2122, 70 units from batch C-440.",
+      "release": 1,
+      "version": "1",
+      "effective": "2026-06-26"
+    },
+    {
+      "id": "INC-154",
+      "type": "Ticket",
+      "title": "Remaining delivery correction",
+      "order": "CR-1082",
+      "body": "Correction: Batch C-438 was blocked. The remaining 70 units shipped under S-2122.",
+      "release": 2,
+      "version": "1",
+      "effective": "2026-06-26"
+    },
+    {
+      "id": "VN-078",
+      "type": "Contract addendum",
+      "title": "Late delivery credit",
+      "order": "CR-1083",
+      "body": "Section 2 · Credit: 5% of the affected net amount.",
+      "release": 1,
+      "version": "1",
+      "effective": "2026-06-27"
+    },
+    {
+      "id": "QM-CR-1083",
+      "type": "Inspection report",
+      "title": "Dimensional inspection C-441",
+      "order": "CR-1083",
+      "body": "Measurement: 12.13 mm. Upper limit: 12.05 mm. Batch C-441 blocked.",
+      "release": 1,
+      "version": "1",
+      "effective": "2026-06-27"
+    },
+    {
+      "id": "EM-CR-1083",
+      "type": "Email",
+      "title": "Missing partial quantity",
+      "order": "CR-1083",
+      "body": "We are still missing 92 units for CR-1083. Please confirm the delivery date.",
+      "release": 1,
+      "version": "1",
+      "effective": "2026-06-27"
+    },
+    {
+      "id": "LS-CR-1083",
+      "type": "Packing slip",
+      "title": "Remaining delivery",
+      "order": "CR-1083",
+      "body": "Shipment S-2124, 92 units from batch C-443.",
+      "release": 1,
+      "version": "1",
+      "effective": "2026-06-27"
+    },
+    {
+      "id": "INC-155",
+      "type": "Ticket",
+      "title": "Remaining delivery correction",
+      "order": "CR-1083",
+      "body": "Correction: Batch C-441 was blocked. The remaining 92 units shipped under S-2124.",
+      "release": 2,
+      "version": "1",
+      "effective": "2026-06-27"
+    },
+    {
+      "id": "VN-079",
+      "type": "Contract addendum",
+      "title": "Late delivery credit",
+      "order": "CR-1084",
+      "body": "Section 2 · Credit: 2% of the affected net amount.",
+      "release": 1,
+      "version": "1",
+      "effective": "2026-06-28"
+    },
+    {
+      "id": "QM-CR-1084",
+      "type": "Inspection report",
+      "title": "Dimensional inspection C-444",
+      "order": "CR-1084",
+      "body": "Measurement: 12.13 mm. Upper limit: 12.05 mm. Batch C-444 blocked.",
+      "release": 1,
+      "version": "1",
+      "effective": "2026-06-28"
+    },
+    {
+      "id": "EM-CR-1084",
+      "type": "Email",
+      "title": "Missing partial quantity",
+      "order": "CR-1084",
+      "body": "We are still missing 63 units for CR-1084. Please confirm the delivery date.",
+      "release": 1,
+      "version": "1",
+      "effective": "2026-06-28"
+    },
+    {
+      "id": "LS-CR-1084",
+      "type": "Packing slip",
+      "title": "Remaining delivery",
+      "order": "CR-1084",
+      "body": "Shipment S-2126, 63 units from batch C-446.",
+      "release": 1,
+      "version": "1",
+      "effective": "2026-06-28"
+    },
+    {
+      "id": "INC-156",
+      "type": "Ticket",
+      "title": "Remaining delivery correction",
+      "order": "CR-1084",
+      "body": "Correction: Batch C-444 was blocked. The remaining 63 units shipped under S-2126.",
+      "release": 2,
+      "version": "1",
+      "effective": "2026-06-28"
+    },
+    {
+      "id": "VN-080",
+      "type": "Contract addendum",
+      "title": "Late delivery credit",
+      "order": "CR-1085",
+      "body": "Section 2 · Credit: 4% of the affected net amount.",
+      "release": 1,
+      "version": "1",
+      "effective": "2026-06-29"
+    },
+    {
+      "id": "QM-CR-1085",
+      "type": "Inspection report",
+      "title": "Dimensional inspection C-447",
+      "order": "CR-1085",
+      "body": "Measurement: 12.13 mm. Upper limit: 12.05 mm. Batch C-447 blocked.",
+      "release": 1,
+      "version": "1",
+      "effective": "2026-06-29"
+    },
+    {
+      "id": "EM-CR-1085",
+      "type": "Email",
+      "title": "Missing partial quantity",
+      "order": "CR-1085",
+      "body": "We are still missing 69 units for CR-1085. Please confirm the delivery date.",
+      "release": 1,
+      "version": "1",
+      "effective": "2026-06-29"
+    },
+    {
+      "id": "LS-CR-1085",
+      "type": "Packing slip",
+      "title": "Remaining delivery",
+      "order": "CR-1085",
+      "body": "Shipment S-2128, 69 units from batch C-449.",
+      "release": 1,
+      "version": "1",
+      "effective": "2026-06-29"
+    },
+    {
+      "id": "INC-157",
+      "type": "Ticket",
+      "title": "Remaining delivery correction",
+      "order": "CR-1085",
+      "body": "Correction: Batch C-447 was blocked. The remaining 69 units shipped under S-2128.",
+      "release": 2,
+      "version": "1",
+      "effective": "2026-06-29"
+    },
+    {
+      "id": "VN-081",
+      "type": "Contract addendum",
+      "title": "Late delivery credit",
+      "order": "CR-1086",
+      "body": "Section 2 · Credit: 3% of the affected net amount.",
+      "release": 1,
+      "version": "1",
+      "effective": "2026-06-30"
+    },
+    {
+      "id": "QM-CR-1086",
+      "type": "Inspection report",
+      "title": "Dimensional inspection C-450",
+      "order": "CR-1086",
+      "body": "Measurement: 12.13 mm. Upper limit: 12.05 mm. Batch C-450 blocked.",
+      "release": 1,
+      "version": "1",
+      "effective": "2026-06-30"
+    },
+    {
+      "id": "EM-CR-1086",
+      "type": "Email",
+      "title": "Missing partial quantity",
+      "order": "CR-1086",
+      "body": "We are still missing 11 units for CR-1086. Please confirm the delivery date.",
+      "release": 1,
+      "version": "1",
+      "effective": "2026-06-30"
+    },
+    {
+      "id": "LS-CR-1086",
+      "type": "Packing slip",
+      "title": "Remaining delivery",
+      "order": "CR-1086",
+      "body": "Shipment S-2130, 11 units from batch C-452.",
+      "release": 1,
+      "version": "1",
+      "effective": "2026-06-30"
+    },
+    {
+      "id": "INC-158",
+      "type": "Ticket",
+      "title": "Remaining delivery correction",
+      "order": "CR-1086",
+      "body": "Correction: Batch C-450 was blocked. The remaining 11 units shipped under S-2130.",
+      "release": 2,
+      "version": "1",
+      "effective": "2026-06-30"
+    },
+    {
+      "id": "VN-082",
+      "type": "Contract addendum",
+      "title": "Late delivery credit",
+      "order": "CR-1087",
+      "body": "Section 2 · Credit: 5% of the affected net amount.",
+      "release": 1,
+      "version": "1",
+      "effective": "2026-07-01"
+    },
+    {
+      "id": "QM-CR-1087",
+      "type": "Inspection report",
+      "title": "Dimensional inspection C-453",
+      "order": "CR-1087",
+      "body": "Measurement: 12.13 mm. Upper limit: 12.05 mm. Batch C-453 blocked.",
+      "release": 1,
+      "version": "1",
+      "effective": "2026-07-01"
+    },
+    {
+      "id": "EM-CR-1087",
+      "type": "Email",
+      "title": "Missing partial quantity",
+      "order": "CR-1087",
+      "body": "We are still missing 63 units for CR-1087. Please confirm the delivery date.",
+      "release": 1,
+      "version": "1",
+      "effective": "2026-07-01"
+    },
+    {
+      "id": "LS-CR-1087",
+      "type": "Packing slip",
+      "title": "Remaining delivery",
+      "order": "CR-1087",
+      "body": "Shipment S-2132, 63 units from batch C-455.",
+      "release": 1,
+      "version": "1",
+      "effective": "2026-07-01"
+    },
+    {
+      "id": "INC-159",
+      "type": "Ticket",
+      "title": "Remaining delivery correction",
+      "order": "CR-1087",
+      "body": "Correction: Batch C-453 was blocked. The remaining 63 units shipped under S-2132.",
+      "release": 2,
+      "version": "1",
+      "effective": "2026-07-01"
+    },
+    {
+      "id": "VN-083",
+      "type": "Contract addendum",
+      "title": "Late delivery credit",
+      "order": "CR-1088",
+      "body": "Section 2 · Credit: 2% of the affected net amount.",
+      "release": 1,
+      "version": "1",
+      "effective": "2026-07-02"
+    },
+    {
+      "id": "QM-CR-1088",
+      "type": "Inspection report",
+      "title": "Dimensional inspection C-456",
+      "order": "CR-1088",
+      "body": "Measurement: 12.13 mm. Upper limit: 12.05 mm. Batch C-456 blocked.",
+      "release": 1,
+      "version": "1",
+      "effective": "2026-07-02"
+    },
+    {
+      "id": "EM-CR-1088",
+      "type": "Email",
+      "title": "Missing partial quantity",
+      "order": "CR-1088",
+      "body": "We are still missing 61 units for CR-1088. Please confirm the delivery date.",
+      "release": 1,
+      "version": "1",
+      "effective": "2026-07-02"
+    },
+    {
+      "id": "LS-CR-1088",
+      "type": "Packing slip",
+      "title": "Remaining delivery",
+      "order": "CR-1088",
+      "body": "Shipment S-2134, 61 units from batch C-458.",
+      "release": 1,
+      "version": "1",
+      "effective": "2026-07-02"
+    },
+    {
+      "id": "INC-160",
+      "type": "Ticket",
+      "title": "Remaining delivery correction",
+      "order": "CR-1088",
+      "body": "Correction: Batch C-456 was blocked. The remaining 61 units shipped under S-2134.",
+      "release": 2,
+      "version": "1",
+      "effective": "2026-07-02"
+    },
+    {
+      "id": "VN-084",
+      "type": "Contract addendum",
+      "title": "Late delivery credit",
+      "order": "CR-1089",
+      "body": "Section 2 · Credit: 4% of the affected net amount.",
+      "release": 1,
+      "version": "1",
+      "effective": "2026-07-03"
+    },
+    {
+      "id": "QM-CR-1089",
+      "type": "Inspection report",
+      "title": "Dimensional inspection C-459",
+      "order": "CR-1089",
+      "body": "Measurement: 12.13 mm. Upper limit: 12.05 mm. Batch C-459 blocked.",
+      "release": 1,
+      "version": "1",
+      "effective": "2026-07-03"
+    },
+    {
+      "id": "EM-CR-1089",
+      "type": "Email",
+      "title": "Missing partial quantity",
+      "order": "CR-1089",
+      "body": "We are still missing 101 units for CR-1089. Please confirm the delivery date.",
+      "release": 1,
+      "version": "1",
+      "effective": "2026-07-03"
+    },
+    {
+      "id": "LS-CR-1089",
+      "type": "Packing slip",
+      "title": "Remaining delivery",
+      "order": "CR-1089",
+      "body": "Shipment S-2136, 101 units from batch C-461.",
+      "release": 1,
+      "version": "1",
+      "effective": "2026-07-03"
+    },
+    {
+      "id": "INC-161",
+      "type": "Ticket",
+      "title": "Remaining delivery correction",
+      "order": "CR-1089",
+      "body": "Correction: Batch C-459 was blocked. The remaining 101 units shipped under S-2136.",
+      "release": 2,
+      "version": "1",
+      "effective": "2026-07-03"
+    },
+    {
+      "id": "VN-085",
+      "type": "Contract addendum",
+      "title": "Late delivery credit",
+      "order": "CR-1090",
+      "body": "Section 2 · Credit: 3% of the affected net amount.",
+      "release": 1,
+      "version": "1",
+      "effective": "2026-07-04"
+    },
+    {
+      "id": "QM-CR-1090",
+      "type": "Inspection report",
+      "title": "Dimensional inspection C-462",
+      "order": "CR-1090",
+      "body": "Measurement: 12.13 mm. Upper limit: 12.05 mm. Batch C-462 blocked.",
+      "release": 1,
+      "version": "1",
+      "effective": "2026-07-04"
+    },
+    {
+      "id": "EM-CR-1090",
+      "type": "Email",
+      "title": "Missing partial quantity",
+      "order": "CR-1090",
+      "body": "We are still missing 20 units for CR-1090. Please confirm the delivery date.",
+      "release": 1,
+      "version": "1",
+      "effective": "2026-07-04"
+    },
+    {
+      "id": "LS-CR-1090",
+      "type": "Packing slip",
+      "title": "Remaining delivery",
+      "order": "CR-1090",
+      "body": "Shipment S-2138, 20 units from batch C-464.",
+      "release": 1,
+      "version": "1",
+      "effective": "2026-07-04"
+    },
+    {
+      "id": "INC-162",
+      "type": "Ticket",
+      "title": "Remaining delivery correction",
+      "order": "CR-1090",
+      "body": "Correction: Batch C-462 was blocked. The remaining 20 units shipped under S-2138.",
+      "release": 2,
+      "version": "1",
+      "effective": "2026-07-04"
+    },
+    {
+      "id": "VN-086",
+      "type": "Contract addendum",
+      "title": "Late delivery credit",
+      "order": "CR-1091",
+      "body": "Section 2 · Credit: 5% of the affected net amount.",
+      "release": 1,
+      "version": "1",
+      "effective": "2026-07-05"
+    },
+    {
+      "id": "QM-CR-1091",
+      "type": "Inspection report",
+      "title": "Dimensional inspection C-465",
+      "order": "CR-1091",
+      "body": "Measurement: 12.13 mm. Upper limit: 12.05 mm. Batch C-465 blocked.",
+      "release": 1,
+      "version": "1",
+      "effective": "2026-07-05"
+    },
+    {
+      "id": "EM-CR-1091",
+      "type": "Email",
+      "title": "Missing partial quantity",
+      "order": "CR-1091",
+      "body": "We are still missing 18 units for CR-1091. Please confirm the delivery date.",
+      "release": 1,
+      "version": "1",
+      "effective": "2026-07-05"
+    },
+    {
+      "id": "LS-CR-1091",
+      "type": "Packing slip",
+      "title": "Remaining delivery",
+      "order": "CR-1091",
+      "body": "Shipment S-2140, 18 units from batch C-467.",
+      "release": 1,
+      "version": "1",
+      "effective": "2026-07-05"
+    },
+    {
+      "id": "INC-163",
+      "type": "Ticket",
+      "title": "Remaining delivery correction",
+      "order": "CR-1091",
+      "body": "Correction: Batch C-465 was blocked. The remaining 18 units shipped under S-2140.",
+      "release": 2,
+      "version": "1",
+      "effective": "2026-07-05"
+    }
+  ]
+}

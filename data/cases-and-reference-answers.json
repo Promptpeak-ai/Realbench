@@ -1,0 +1,1245 @@
+{
+  "dataset": "cronus-v1",
+  "data": [
+    {
+      "id": "BC-00",
+      "track": "bc",
+      "question": "What is the net amount in EUR on invoice RE-3051 for order CR-1042?",
+      "value": "800.00",
+      "sources": [
+        "RE-3051"
+      ],
+      "order": "CR-1042"
+    },
+    {
+      "id": "SQL-00",
+      "track": "sql",
+      "question": "How many units were on the most recent shipment for order CR-1042?",
+      "value": "80",
+      "sources": [
+        "S-2042"
+      ],
+      "order": "CR-1042"
+    },
+    {
+      "id": "AO-00",
+      "track": "ontology",
+      "question": "How many units were on the most recent shipment for order CR-1042?",
+      "value": "80",
+      "sources": [
+        "S-2042"
+      ],
+      "order": "CR-1042"
+    },
+    {
+      "id": "IN-00",
+      "track": "ingest",
+      "question": "Update the wiki page for order CR-1042. Which batch was blocked according to the correction ticket?",
+      "value": "C-318",
+      "sources": [
+        "INC-114"
+      ],
+      "order": "CR-1042"
+    },
+    {
+      "id": "WI-00",
+      "track": "retrieve",
+      "question": "What credit percentage applies to the delayed portion of order CR-1042 under the contract addendum?",
+      "value": "3",
+      "sources": [
+        "VN-037"
+      ],
+      "order": "CR-1042"
+    },
+    {
+      "id": "MX-00",
+      "track": "combined",
+      "question": "What is the credit in EUR for the delayed remainder of order CR-1042? Use the ERP, warehouse, and contract records.",
+      "value": "24.00",
+      "sources": [
+        "RE-3051",
+        "S-2042",
+        "VN-037"
+      ],
+      "order": "CR-1042"
+    },
+    {
+      "id": "BC-01",
+      "track": "bc",
+      "question": "What is the net amount in EUR on invoice RE-3053 for order CR-1043?",
+      "value": "3822.00",
+      "sources": [
+        "RE-3053"
+      ],
+      "order": "CR-1043"
+    },
+    {
+      "id": "SQL-01",
+      "track": "sql",
+      "question": "How many units were on the most recent shipment for order CR-1043?",
+      "value": "39",
+      "sources": [
+        "S-2044"
+      ],
+      "order": "CR-1043"
+    },
+    {
+      "id": "AO-01",
+      "track": "ontology",
+      "question": "How many units were on the most recent shipment for order CR-1043?",
+      "value": "39",
+      "sources": [
+        "S-2044"
+      ],
+      "order": "CR-1043"
+    },
+    {
+      "id": "IN-01",
+      "track": "ingest",
+      "question": "Update the wiki page for order CR-1043. Which batch was blocked according to the correction ticket?",
+      "value": "C-321",
+      "sources": [
+        "INC-115"
+      ],
+      "order": "CR-1043"
+    },
+    {
+      "id": "WI-01",
+      "track": "retrieve",
+      "question": "What credit percentage applies to the delayed portion of order CR-1043 under the contract addendum?",
+      "value": "5",
+      "sources": [
+        "VN-038"
+      ],
+      "order": "CR-1043"
+    },
+    {
+      "id": "MX-01",
+      "track": "combined",
+      "question": "What is the credit in EUR for the delayed remainder of order CR-1043? Use the ERP, warehouse, and contract records.",
+      "value": "191.10",
+      "sources": [
+        "RE-3053",
+        "S-2044",
+        "VN-038"
+      ],
+      "order": "CR-1043"
+    },
+    {
+      "id": "BC-02",
+      "track": "bc",
+      "question": "What is the net amount in EUR on invoice RE-3055 for order CR-1044?",
+      "value": "1260.00",
+      "sources": [
+        "RE-3055"
+      ],
+      "order": "CR-1044"
+    },
+    {
+      "id": "SQL-02",
+      "track": "sql",
+      "question": "How many units were on the most recent shipment for order CR-1044?",
+      "value": "15",
+      "sources": [
+        "S-2046"
+      ],
+      "order": "CR-1044"
+    },
+    {
+      "id": "AO-02",
+      "track": "ontology",
+      "question": "How many units were on the most recent shipment for order CR-1044?",
+      "value": "15",
+      "sources": [
+        "S-2046"
+      ],
+      "order": "CR-1044"
+    },
+    {
+      "id": "IN-02",
+      "track": "ingest",
+      "question": "Update the wiki page for order CR-1044. Which batch was blocked according to the correction ticket?",
+      "value": "C-324",
+      "sources": [
+        "INC-116"
+      ],
+      "order": "CR-1044"
+    },
+    {
+      "id": "WI-02",
+      "track": "retrieve",
+      "question": "What credit percentage applies to the delayed portion of order CR-1044 under the contract addendum?",
+      "value": "2",
+      "sources": [
+        "VN-039"
+      ],
+      "order": "CR-1044"
+    },
+    {
+      "id": "MX-02",
+      "track": "combined",
+      "question": "What is the credit in EUR for the delayed remainder of order CR-1044? Use the ERP, warehouse, and contract records.",
+      "value": "25.20",
+      "sources": [
+        "RE-3055",
+        "S-2046",
+        "VN-039"
+      ],
+      "order": "CR-1044"
+    },
+    {
+      "id": "BC-03",
+      "track": "bc",
+      "question": "What is the net amount in EUR on invoice RE-3057 for order CR-1045?",
+      "value": "5810.00",
+      "sources": [
+        "RE-3057"
+      ],
+      "order": "CR-1045"
+    },
+    {
+      "id": "SQL-03",
+      "track": "sql",
+      "question": "How many units were on the most recent shipment for order CR-1045?",
+      "value": "70",
+      "sources": [
+        "S-2048"
+      ],
+      "order": "CR-1045"
+    },
+    {
+      "id": "AO-03",
+      "track": "ontology",
+      "question": "How many units were on the most recent shipment for order CR-1045?",
+      "value": "70",
+      "sources": [
+        "S-2048"
+      ],
+      "order": "CR-1045"
+    },
+    {
+      "id": "IN-03",
+      "track": "ingest",
+      "question": "Update the wiki page for order CR-1045. Which batch was blocked according to the correction ticket?",
+      "value": "C-327",
+      "sources": [
+        "INC-117"
+      ],
+      "order": "CR-1045"
+    },
+    {
+      "id": "WI-03",
+      "track": "retrieve",
+      "question": "What credit percentage applies to the delayed portion of order CR-1045 under the contract addendum?",
+      "value": "4",
+      "sources": [
+        "VN-040"
+      ],
+      "order": "CR-1045"
+    },
+    {
+      "id": "MX-03",
+      "track": "combined",
+      "question": "What is the credit in EUR for the delayed remainder of order CR-1045? Use the ERP, warehouse, and contract records.",
+      "value": "232.40",
+      "sources": [
+        "RE-3057",
+        "S-2048",
+        "VN-040"
+      ],
+      "order": "CR-1045"
+    },
+    {
+      "id": "BC-04",
+      "track": "bc",
+      "question": "What is the net amount in EUR on invoice RE-3059 for order CR-1046?",
+      "value": "13755.00",
+      "sources": [
+        "RE-3059"
+      ],
+      "order": "CR-1046"
+    },
+    {
+      "id": "SQL-04",
+      "track": "sql",
+      "question": "How many units were on the most recent shipment for order CR-1046?",
+      "value": "105",
+      "sources": [
+        "S-2050"
+      ],
+      "order": "CR-1046"
+    },
+    {
+      "id": "AO-04",
+      "track": "ontology",
+      "question": "How many units were on the most recent shipment for order CR-1046?",
+      "value": "105",
+      "sources": [
+        "S-2050"
+      ],
+      "order": "CR-1046"
+    },
+    {
+      "id": "IN-04",
+      "track": "ingest",
+      "question": "Update the wiki page for order CR-1046. Which batch was blocked according to the correction ticket?",
+      "value": "C-330",
+      "sources": [
+        "INC-118"
+      ],
+      "order": "CR-1046"
+    },
+    {
+      "id": "WI-04",
+      "track": "retrieve",
+      "question": "What credit percentage applies to the delayed portion of order CR-1046 under the contract addendum?",
+      "value": "3",
+      "sources": [
+        "VN-041"
+      ],
+      "order": "CR-1046"
+    },
+    {
+      "id": "MX-04",
+      "track": "combined",
+      "question": "What is the credit in EUR for the delayed remainder of order CR-1046? Use the ERP, warehouse, and contract records.",
+      "value": "412.65",
+      "sources": [
+        "RE-3059",
+        "S-2050",
+        "VN-041"
+      ],
+      "order": "CR-1046"
+    },
+    {
+      "id": "BC-05",
+      "track": "bc",
+      "question": "What is the net amount in EUR on invoice RE-3061 for order CR-1047?",
+      "value": "6052.00",
+      "sources": [
+        "RE-3061"
+      ],
+      "order": "CR-1047"
+    },
+    {
+      "id": "SQL-05",
+      "track": "sql",
+      "question": "How many units were on the most recent shipment for order CR-1047?",
+      "value": "68",
+      "sources": [
+        "S-2052"
+      ],
+      "order": "CR-1047"
+    },
+    {
+      "id": "AO-05",
+      "track": "ontology",
+      "question": "How many units were on the most recent shipment for order CR-1047?",
+      "value": "68",
+      "sources": [
+        "S-2052"
+      ],
+      "order": "CR-1047"
+    },
+    {
+      "id": "IN-05",
+      "track": "ingest",
+      "question": "Update the wiki page for order CR-1047. Which batch was blocked according to the correction ticket?",
+      "value": "C-333",
+      "sources": [
+        "INC-119"
+      ],
+      "order": "CR-1047"
+    },
+    {
+      "id": "WI-05",
+      "track": "retrieve",
+      "question": "What credit percentage applies to the delayed portion of order CR-1047 under the contract addendum?",
+      "value": "5",
+      "sources": [
+        "VN-042"
+      ],
+      "order": "CR-1047"
+    },
+    {
+      "id": "MX-05",
+      "track": "combined",
+      "question": "What is the credit in EUR for the delayed remainder of order CR-1047? Use the ERP, warehouse, and contract records.",
+      "value": "302.60",
+      "sources": [
+        "RE-3061",
+        "S-2052",
+        "VN-042"
+      ],
+      "order": "CR-1047"
+    },
+    {
+      "id": "BC-06",
+      "track": "bc",
+      "question": "What is the net amount in EUR on invoice RE-3063 for order CR-1048?",
+      "value": "17248.00",
+      "sources": [
+        "RE-3063"
+      ],
+      "order": "CR-1048"
+    },
+    {
+      "id": "SQL-06",
+      "track": "sql",
+      "question": "How many units were on the most recent shipment for order CR-1048?",
+      "value": "88",
+      "sources": [
+        "S-2054"
+      ],
+      "order": "CR-1048"
+    },
+    {
+      "id": "AO-06",
+      "track": "ontology",
+      "question": "How many units were on the most recent shipment for order CR-1048?",
+      "value": "88",
+      "sources": [
+        "S-2054"
+      ],
+      "order": "CR-1048"
+    },
+    {
+      "id": "IN-06",
+      "track": "ingest",
+      "question": "Update the wiki page for order CR-1048. Which batch was blocked according to the correction ticket?",
+      "value": "C-336",
+      "sources": [
+        "INC-120"
+      ],
+      "order": "CR-1048"
+    },
+    {
+      "id": "WI-06",
+      "track": "retrieve",
+      "question": "What credit percentage applies to the delayed portion of order CR-1048 under the contract addendum?",
+      "value": "2",
+      "sources": [
+        "VN-043"
+      ],
+      "order": "CR-1048"
+    },
+    {
+      "id": "MX-06",
+      "track": "combined",
+      "question": "What is the credit in EUR for the delayed remainder of order CR-1048? Use the ERP, warehouse, and contract records.",
+      "value": "344.96",
+      "sources": [
+        "RE-3063",
+        "S-2054",
+        "VN-043"
+      ],
+      "order": "CR-1048"
+    },
+    {
+      "id": "BC-07",
+      "track": "bc",
+      "question": "What is the net amount in EUR on invoice RE-3065 for order CR-1049?",
+      "value": "5688.00",
+      "sources": [
+        "RE-3065"
+      ],
+      "order": "CR-1049"
+    },
+    {
+      "id": "SQL-07",
+      "track": "sql",
+      "question": "How many units were on the most recent shipment for order CR-1049?",
+      "value": "72",
+      "sources": [
+        "S-2056"
+      ],
+      "order": "CR-1049"
+    },
+    {
+      "id": "AO-07",
+      "track": "ontology",
+      "question": "How many units were on the most recent shipment for order CR-1049?",
+      "value": "72",
+      "sources": [
+        "S-2056"
+      ],
+      "order": "CR-1049"
+    },
+    {
+      "id": "IN-07",
+      "track": "ingest",
+      "question": "Update the wiki page for order CR-1049. Which batch was blocked according to the correction ticket?",
+      "value": "C-339",
+      "sources": [
+        "INC-121"
+      ],
+      "order": "CR-1049"
+    },
+    {
+      "id": "WI-07",
+      "track": "retrieve",
+      "question": "What credit percentage applies to the delayed portion of order CR-1049 under the contract addendum?",
+      "value": "4",
+      "sources": [
+        "VN-044"
+      ],
+      "order": "CR-1049"
+    },
+    {
+      "id": "MX-07",
+      "track": "combined",
+      "question": "What is the credit in EUR for the delayed remainder of order CR-1049? Use the ERP, warehouse, and contract records.",
+      "value": "227.52",
+      "sources": [
+        "RE-3065",
+        "S-2056",
+        "VN-044"
+      ],
+      "order": "CR-1049"
+    },
+    {
+      "id": "BC-08",
+      "track": "bc",
+      "question": "What is the net amount in EUR on invoice RE-3067 for order CR-1050?",
+      "value": "990.00",
+      "sources": [
+        "RE-3067"
+      ],
+      "order": "CR-1050"
+    },
+    {
+      "id": "SQL-08",
+      "track": "sql",
+      "question": "How many units were on the most recent shipment for order CR-1050?",
+      "value": "10",
+      "sources": [
+        "S-2058"
+      ],
+      "order": "CR-1050"
+    },
+    {
+      "id": "AO-08",
+      "track": "ontology",
+      "question": "How many units were on the most recent shipment for order CR-1050?",
+      "value": "10",
+      "sources": [
+        "S-2058"
+      ],
+      "order": "CR-1050"
+    },
+    {
+      "id": "IN-08",
+      "track": "ingest",
+      "question": "Update the wiki page for order CR-1050. Which batch was blocked according to the correction ticket?",
+      "value": "C-342",
+      "sources": [
+        "INC-122"
+      ],
+      "order": "CR-1050"
+    },
+    {
+      "id": "WI-08",
+      "track": "retrieve",
+      "question": "What credit percentage applies to the delayed portion of order CR-1050 under the contract addendum?",
+      "value": "3",
+      "sources": [
+        "VN-045"
+      ],
+      "order": "CR-1050"
+    },
+    {
+      "id": "MX-08",
+      "track": "combined",
+      "question": "What is the credit in EUR for the delayed remainder of order CR-1050? Use the ERP, warehouse, and contract records.",
+      "value": "29.70",
+      "sources": [
+        "RE-3067",
+        "S-2058",
+        "VN-045"
+      ],
+      "order": "CR-1050"
+    },
+    {
+      "id": "BC-09",
+      "track": "bc",
+      "question": "What is the net amount in EUR on invoice RE-3069 for order CR-1051?",
+      "value": "9000.00",
+      "sources": [
+        "RE-3069"
+      ],
+      "order": "CR-1051"
+    },
+    {
+      "id": "SQL-09",
+      "track": "sql",
+      "question": "How many units were on the most recent shipment for order CR-1051?",
+      "value": "40",
+      "sources": [
+        "S-2060"
+      ],
+      "order": "CR-1051"
+    },
+    {
+      "id": "AO-09",
+      "track": "ontology",
+      "question": "How many units were on the most recent shipment for order CR-1051?",
+      "value": "40",
+      "sources": [
+        "S-2060"
+      ],
+      "order": "CR-1051"
+    },
+    {
+      "id": "IN-09",
+      "track": "ingest",
+      "question": "Update the wiki page for order CR-1051. Which batch was blocked according to the correction ticket?",
+      "value": "C-345",
+      "sources": [
+        "INC-123"
+      ],
+      "order": "CR-1051"
+    },
+    {
+      "id": "WI-09",
+      "track": "retrieve",
+      "question": "What credit percentage applies to the delayed portion of order CR-1051 under the contract addendum?",
+      "value": "5",
+      "sources": [
+        "VN-046"
+      ],
+      "order": "CR-1051"
+    },
+    {
+      "id": "MX-09",
+      "track": "combined",
+      "question": "What is the credit in EUR for the delayed remainder of order CR-1051? Use the ERP, warehouse, and contract records.",
+      "value": "450.00",
+      "sources": [
+        "RE-3069",
+        "S-2060",
+        "VN-046"
+      ],
+      "order": "CR-1051"
+    },
+    {
+      "id": "BC-10",
+      "track": "bc",
+      "question": "What is the net amount in EUR on invoice RE-3071 for order CR-1052?",
+      "value": "12672.00",
+      "sources": [
+        "RE-3071"
+      ],
+      "order": "CR-1052"
+    },
+    {
+      "id": "SQL-10",
+      "track": "sql",
+      "question": "How many units were on the most recent shipment for order CR-1052?",
+      "value": "99",
+      "sources": [
+        "S-2062"
+      ],
+      "order": "CR-1052"
+    },
+    {
+      "id": "AO-10",
+      "track": "ontology",
+      "question": "How many units were on the most recent shipment for order CR-1052?",
+      "value": "99",
+      "sources": [
+        "S-2062"
+      ],
+      "order": "CR-1052"
+    },
+    {
+      "id": "IN-10",
+      "track": "ingest",
+      "question": "Update the wiki page for order CR-1052. Which batch was blocked according to the correction ticket?",
+      "value": "C-348",
+      "sources": [
+        "INC-124"
+      ],
+      "order": "CR-1052"
+    },
+    {
+      "id": "WI-10",
+      "track": "retrieve",
+      "question": "What credit percentage applies to the delayed portion of order CR-1052 under the contract addendum?",
+      "value": "2",
+      "sources": [
+        "VN-047"
+      ],
+      "order": "CR-1052"
+    },
+    {
+      "id": "MX-10",
+      "track": "combined",
+      "question": "What is the credit in EUR for the delayed remainder of order CR-1052? Use the ERP, warehouse, and contract records.",
+      "value": "253.44",
+      "sources": [
+        "RE-3071",
+        "S-2062",
+        "VN-047"
+      ],
+      "order": "CR-1052"
+    },
+    {
+      "id": "BC-11",
+      "track": "bc",
+      "question": "What is the net amount in EUR on invoice RE-3073 for order CR-1053?",
+      "value": "15022.00",
+      "sources": [
+        "RE-3073"
+      ],
+      "order": "CR-1053"
+    },
+    {
+      "id": "SQL-11",
+      "track": "sql",
+      "question": "How many units were on the most recent shipment for order CR-1053?",
+      "value": "74",
+      "sources": [
+        "S-2064"
+      ],
+      "order": "CR-1053"
+    },
+    {
+      "id": "AO-11",
+      "track": "ontology",
+      "question": "How many units were on the most recent shipment for order CR-1053?",
+      "value": "74",
+      "sources": [
+        "S-2064"
+      ],
+      "order": "CR-1053"
+    },
+    {
+      "id": "IN-11",
+      "track": "ingest",
+      "question": "Update the wiki page for order CR-1053. Which batch was blocked according to the correction ticket?",
+      "value": "C-351",
+      "sources": [
+        "INC-125"
+      ],
+      "order": "CR-1053"
+    },
+    {
+      "id": "WI-11",
+      "track": "retrieve",
+      "question": "What credit percentage applies to the delayed portion of order CR-1053 under the contract addendum?",
+      "value": "4",
+      "sources": [
+        "VN-048"
+      ],
+      "order": "CR-1053"
+    },
+    {
+      "id": "MX-11",
+      "track": "combined",
+      "question": "What is the credit in EUR for the delayed remainder of order CR-1053? Use the ERP, warehouse, and contract records.",
+      "value": "600.88",
+      "sources": [
+        "RE-3073",
+        "S-2064",
+        "VN-048"
+      ],
+      "order": "CR-1053"
+    },
+    {
+      "id": "BC-12",
+      "track": "bc",
+      "question": "What is the net amount in EUR on invoice RE-3075 for order CR-1054?",
+      "value": "4182.00",
+      "sources": [
+        "RE-3075"
+      ],
+      "order": "CR-1054"
+    },
+    {
+      "id": "SQL-12",
+      "track": "sql",
+      "question": "How many units were on the most recent shipment for order CR-1054?",
+      "value": "34",
+      "sources": [
+        "S-2066"
+      ],
+      "order": "CR-1054"
+    },
+    {
+      "id": "AO-12",
+      "track": "ontology",
+      "question": "How many units were on the most recent shipment for order CR-1054?",
+      "value": "34",
+      "sources": [
+        "S-2066"
+      ],
+      "order": "CR-1054"
+    },
+    {
+      "id": "IN-12",
+      "track": "ingest",
+      "question": "Update the wiki page for order CR-1054. Which batch was blocked according to the correction ticket?",
+      "value": "C-354",
+      "sources": [
+        "INC-126"
+      ],
+      "order": "CR-1054"
+    },
+    {
+      "id": "WI-12",
+      "track": "retrieve",
+      "question": "What credit percentage applies to the delayed portion of order CR-1054 under the contract addendum?",
+      "value": "3",
+      "sources": [
+        "VN-049"
+      ],
+      "order": "CR-1054"
+    },
+    {
+      "id": "MX-12",
+      "track": "combined",
+      "question": "What is the credit in EUR for the delayed remainder of order CR-1054? Use the ERP, warehouse, and contract records.",
+      "value": "125.46",
+      "sources": [
+        "RE-3075",
+        "S-2066",
+        "VN-049"
+      ],
+      "order": "CR-1054"
+    },
+    {
+      "id": "BC-13",
+      "track": "bc",
+      "question": "What is the net amount in EUR on invoice RE-3077 for order CR-1055?",
+      "value": "294.00",
+      "sources": [
+        "RE-3077"
+      ],
+      "order": "CR-1055"
+    },
+    {
+      "id": "SQL-13",
+      "track": "sql",
+      "question": "How many units were on the most recent shipment for order CR-1055?",
+      "value": "21",
+      "sources": [
+        "S-2068"
+      ],
+      "order": "CR-1055"
+    },
+    {
+      "id": "AO-13",
+      "track": "ontology",
+      "question": "How many units were on the most recent shipment for order CR-1055?",
+      "value": "21",
+      "sources": [
+        "S-2068"
+      ],
+      "order": "CR-1055"
+    },
+    {
+      "id": "IN-13",
+      "track": "ingest",
+      "question": "Update the wiki page for order CR-1055. Which batch was blocked according to the correction ticket?",
+      "value": "C-357",
+      "sources": [
+        "INC-127"
+      ],
+      "order": "CR-1055"
+    },
+    {
+      "id": "WI-13",
+      "track": "retrieve",
+      "question": "What credit percentage applies to the delayed portion of order CR-1055 under the contract addendum?",
+      "value": "5",
+      "sources": [
+        "VN-050"
+      ],
+      "order": "CR-1055"
+    },
+    {
+      "id": "MX-13",
+      "track": "combined",
+      "question": "What is the credit in EUR for the delayed remainder of order CR-1055? Use the ERP, warehouse, and contract records.",
+      "value": "14.70",
+      "sources": [
+        "RE-3077",
+        "S-2068",
+        "VN-050"
+      ],
+      "order": "CR-1055"
+    },
+    {
+      "id": "BC-14",
+      "track": "bc",
+      "question": "What is the net amount in EUR on invoice RE-3079 for order CR-1056?",
+      "value": "7056.00",
+      "sources": [
+        "RE-3079"
+      ],
+      "order": "CR-1056"
+    },
+    {
+      "id": "SQL-14",
+      "track": "sql",
+      "question": "How many units were on the most recent shipment for order CR-1056?",
+      "value": "48",
+      "sources": [
+        "S-2070"
+      ],
+      "order": "CR-1056"
+    },
+    {
+      "id": "AO-14",
+      "track": "ontology",
+      "question": "How many units were on the most recent shipment for order CR-1056?",
+      "value": "48",
+      "sources": [
+        "S-2070"
+      ],
+      "order": "CR-1056"
+    },
+    {
+      "id": "IN-14",
+      "track": "ingest",
+      "question": "Update the wiki page for order CR-1056. Which batch was blocked according to the correction ticket?",
+      "value": "C-360",
+      "sources": [
+        "INC-128"
+      ],
+      "order": "CR-1056"
+    },
+    {
+      "id": "WI-14",
+      "track": "retrieve",
+      "question": "What credit percentage applies to the delayed portion of order CR-1056 under the contract addendum?",
+      "value": "2",
+      "sources": [
+        "VN-051"
+      ],
+      "order": "CR-1056"
+    },
+    {
+      "id": "MX-14",
+      "track": "combined",
+      "question": "What is the credit in EUR for the delayed remainder of order CR-1056? Use the ERP, warehouse, and contract records.",
+      "value": "141.12",
+      "sources": [
+        "RE-3079",
+        "S-2070",
+        "VN-051"
+      ],
+      "order": "CR-1056"
+    },
+    {
+      "id": "BC-15",
+      "track": "bc",
+      "question": "What is the net amount in EUR on invoice RE-3081 for order CR-1057?",
+      "value": "1824.00",
+      "sources": [
+        "RE-3081"
+      ],
+      "order": "CR-1057"
+    },
+    {
+      "id": "SQL-15",
+      "track": "sql",
+      "question": "How many units were on the most recent shipment for order CR-1057?",
+      "value": "57",
+      "sources": [
+        "S-2072"
+      ],
+      "order": "CR-1057"
+    },
+    {
+      "id": "AO-15",
+      "track": "ontology",
+      "question": "How many units were on the most recent shipment for order CR-1057?",
+      "value": "57",
+      "sources": [
+        "S-2072"
+      ],
+      "order": "CR-1057"
+    },
+    {
+      "id": "IN-15",
+      "track": "ingest",
+      "question": "Update the wiki page for order CR-1057. Which batch was blocked according to the correction ticket?",
+      "value": "C-363",
+      "sources": [
+        "INC-129"
+      ],
+      "order": "CR-1057"
+    },
+    {
+      "id": "WI-15",
+      "track": "retrieve",
+      "question": "What credit percentage applies to the delayed portion of order CR-1057 under the contract addendum?",
+      "value": "4",
+      "sources": [
+        "VN-052"
+      ],
+      "order": "CR-1057"
+    },
+    {
+      "id": "MX-15",
+      "track": "combined",
+      "question": "What is the credit in EUR for the delayed remainder of order CR-1057? Use the ERP, warehouse, and contract records.",
+      "value": "72.96",
+      "sources": [
+        "RE-3081",
+        "S-2072",
+        "VN-052"
+      ],
+      "order": "CR-1057"
+    },
+    {
+      "id": "BC-16",
+      "track": "bc",
+      "question": "What is the net amount in EUR on invoice RE-3083 for order CR-1058?",
+      "value": "4590.00",
+      "sources": [
+        "RE-3083"
+      ],
+      "order": "CR-1058"
+    },
+    {
+      "id": "SQL-16",
+      "track": "sql",
+      "question": "How many units were on the most recent shipment for order CR-1058?",
+      "value": "30",
+      "sources": [
+        "S-2074"
+      ],
+      "order": "CR-1058"
+    },
+    {
+      "id": "AO-16",
+      "track": "ontology",
+      "question": "How many units were on the most recent shipment for order CR-1058?",
+      "value": "30",
+      "sources": [
+        "S-2074"
+      ],
+      "order": "CR-1058"
+    },
+    {
+      "id": "IN-16",
+      "track": "ingest",
+      "question": "Update the wiki page for order CR-1058. Which batch was blocked according to the correction ticket?",
+      "value": "C-366",
+      "sources": [
+        "INC-130"
+      ],
+      "order": "CR-1058"
+    },
+    {
+      "id": "WI-16",
+      "track": "retrieve",
+      "question": "What credit percentage applies to the delayed portion of order CR-1058 under the contract addendum?",
+      "value": "3",
+      "sources": [
+        "VN-053"
+      ],
+      "order": "CR-1058"
+    },
+    {
+      "id": "MX-16",
+      "track": "combined",
+      "question": "What is the credit in EUR for the delayed remainder of order CR-1058? Use the ERP, warehouse, and contract records.",
+      "value": "137.70",
+      "sources": [
+        "RE-3083",
+        "S-2074",
+        "VN-053"
+      ],
+      "order": "CR-1058"
+    },
+    {
+      "id": "BC-17",
+      "track": "bc",
+      "question": "What is the net amount in EUR on invoice RE-3085 for order CR-1059?",
+      "value": "12261.00",
+      "sources": [
+        "RE-3085"
+      ],
+      "order": "CR-1059"
+    },
+    {
+      "id": "SQL-17",
+      "track": "sql",
+      "question": "How many units were on the most recent shipment for order CR-1059?",
+      "value": "61",
+      "sources": [
+        "S-2076"
+      ],
+      "order": "CR-1059"
+    },
+    {
+      "id": "AO-17",
+      "track": "ontology",
+      "question": "How many units were on the most recent shipment for order CR-1059?",
+      "value": "61",
+      "sources": [
+        "S-2076"
+      ],
+      "order": "CR-1059"
+    },
+    {
+      "id": "IN-17",
+      "track": "ingest",
+      "question": "Update the wiki page for order CR-1059. Which batch was blocked according to the correction ticket?",
+      "value": "C-369",
+      "sources": [
+        "INC-131"
+      ],
+      "order": "CR-1059"
+    },
+    {
+      "id": "WI-17",
+      "track": "retrieve",
+      "question": "What credit percentage applies to the delayed portion of order CR-1059 under the contract addendum?",
+      "value": "5",
+      "sources": [
+        "VN-054"
+      ],
+      "order": "CR-1059"
+    },
+    {
+      "id": "MX-17",
+      "track": "combined",
+      "question": "What is the credit in EUR for the delayed remainder of order CR-1059? Use the ERP, warehouse, and contract records.",
+      "value": "613.05",
+      "sources": [
+        "RE-3085",
+        "S-2076",
+        "VN-054"
+      ],
+      "order": "CR-1059"
+    },
+    {
+      "id": "BC-18",
+      "track": "bc",
+      "question": "What is the net amount in EUR on invoice RE-3087 for order CR-1060?",
+      "value": "2405.00",
+      "sources": [
+        "RE-3087"
+      ],
+      "order": "CR-1060"
+    },
+    {
+      "id": "SQL-18",
+      "track": "sql",
+      "question": "How many units were on the most recent shipment for order CR-1060?",
+      "value": "13",
+      "sources": [
+        "S-2078"
+      ],
+      "order": "CR-1060"
+    },
+    {
+      "id": "AO-18",
+      "track": "ontology",
+      "question": "How many units were on the most recent shipment for order CR-1060?",
+      "value": "13",
+      "sources": [
+        "S-2078"
+      ],
+      "order": "CR-1060"
+    },
+    {
+      "id": "IN-18",
+      "track": "ingest",
+      "question": "Update the wiki page for order CR-1060. Which batch was blocked according to the correction ticket?",
+      "value": "C-372",
+      "sources": [
+        "INC-132"
+      ],
+      "order": "CR-1060"
+    },
+    {
+      "id": "WI-18",
+      "track": "retrieve",
+      "question": "What credit percentage applies to the delayed portion of order CR-1060 under the contract addendum?",
+      "value": "2",
+      "sources": [
+        "VN-055"
+      ],
+      "order": "CR-1060"
+    },
+    {
+      "id": "MX-18",
+      "track": "combined",
+      "question": "What is the credit in EUR for the delayed remainder of order CR-1060? Use the ERP, warehouse, and contract records.",
+      "value": "48.10",
+      "sources": [
+        "RE-3087",
+        "S-2078",
+        "VN-055"
+      ],
+      "order": "CR-1060"
+    },
+    {
+      "id": "BC-19",
+      "track": "bc",
+      "question": "What is the net amount in EUR on invoice RE-3089 for order CR-1061?",
+      "value": "15985.00",
+      "sources": [
+        "RE-3089"
+      ],
+      "order": "CR-1061"
+    },
+    {
+      "id": "SQL-19",
+      "track": "sql",
+      "question": "How many units were on the most recent shipment for order CR-1061?",
+      "value": "115",
+      "sources": [
+        "S-2080"
+      ],
+      "order": "CR-1061"
+    },
+    {
+      "id": "AO-19",
+      "track": "ontology",
+      "question": "How many units were on the most recent shipment for order CR-1061?",
+      "value": "115",
+      "sources": [
+        "S-2080"
+      ],
+      "order": "CR-1061"
+    },
+    {
+      "id": "IN-19",
+      "track": "ingest",
+      "question": "Update the wiki page for order CR-1061. Which batch was blocked according to the correction ticket?",
+      "value": "C-375",
+      "sources": [
+        "INC-133"
+      ],
+      "order": "CR-1061"
+    },
+    {
+      "id": "WI-19",
+      "track": "retrieve",
+      "question": "What credit percentage applies to the delayed portion of order CR-1061 under the contract addendum?",
+      "value": "4",
+      "sources": [
+        "VN-056"
+      ],
+      "order": "CR-1061"
+    },
+    {
+      "id": "MX-19",
+      "track": "combined",
+      "question": "What is the credit in EUR for the delayed remainder of order CR-1061? Use the ERP, warehouse, and contract records.",
+      "value": "639.40",
+      "sources": [
+        "RE-3089",
+        "S-2080",
+        "VN-056"
+      ],
+      "order": "CR-1061"
+    }
+  ]
+}

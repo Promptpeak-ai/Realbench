@@ -1,0 +1,129 @@
+"""Deterministic synthetic ERP records, warehouse events, and document releases."""
+
+from dataclasses import dataclass
+from datetime import date, timedelta
+from decimal import Decimal
+import random
+
+VERSION = "cronus-v1"
+TRACKS = ("bc", "sql", "ontology", "ingest", "retrieve", "combined")
+LABELS = {
+    "bc": "Business Central / MCP", "sql": "Direct SQL", "ontology": "NVIDIA Auto Ontology",
+    "ingest": "Wiki-Ingest", "retrieve": "Wiki-Retrieve", "combined": "Cross-system",
+}
+TABLES = {
+    "sites": ("id", "name"),
+    "items": ("id", "description"),
+    "lots": ("id", "item_id", "production_date"),
+    "shipments": ("id", "order_ref", "site_id", "shipped_on"),
+    "shipment_lines": ("id", "shipment_id", "lot_id", "quantity"),
+    "inspections": ("id", "lot_id", "observed_mm", "maximum_mm"),
+    "holds": ("id", "inspection_id", "reason", "started_on"),
+    "release_events": ("id", "hold_id", "released_on", "role"),
+    "stock_movements": ("id", "lot_id", "site_id", "quantity", "kind"),
+    "carrier_events": ("id", "shipment_id", "event_type", "event_date"),
+}
+SCHEMA = """
+CREATE TABLE IF NOT EXISTS sites(id text PRIMARY KEY, name text NOT NULL);
+CREATE TABLE IF NOT EXISTS items(id text PRIMARY KEY, description text NOT NULL);
+CREATE TABLE IF NOT EXISTS lots(id text PRIMARY KEY, item_id text REFERENCES items, production_date date);
+CREATE TABLE IF NOT EXISTS shipments(id text PRIMARY KEY, order_ref text, site_id text REFERENCES sites, shipped_on date);
+CREATE TABLE IF NOT EXISTS shipment_lines(id text PRIMARY KEY, shipment_id text REFERENCES shipments, lot_id text REFERENCES lots, quantity integer CHECK(quantity>0));
+CREATE TABLE IF NOT EXISTS inspections(id text PRIMARY KEY, lot_id text REFERENCES lots, observed_mm numeric, maximum_mm numeric);
+CREATE TABLE IF NOT EXISTS holds(id text PRIMARY KEY, inspection_id text REFERENCES inspections, reason text, started_on date);
+CREATE TABLE IF NOT EXISTS release_events(id text PRIMARY KEY, hold_id text REFERENCES holds, released_on date, role text);
+CREATE TABLE IF NOT EXISTS stock_movements(id text PRIMARY KEY, lot_id text REFERENCES lots, site_id text REFERENCES sites, quantity integer, kind text);
+CREATE TABLE IF NOT EXISTS carrier_events(id text PRIMARY KEY, shipment_id text REFERENCES shipments, event_type text, event_date date);
+"""
+
+@dataclass(frozen=True)
+class Case:
+    id: str
+    track: str
+    question: str
+    value: str
+    sources: tuple[str, ...] = ()
+    order: str = ""
+
+def build_corpus():
+    rng = random.Random(1042)
+    rows = {name: [] for name in TABLES}
+    rows["sites"] = [("N", "North"), ("W", "West")]
+    rows["items"] = [(f"A-{index}", name) for index, name in enumerate(
+        ["Pipe coupling", "Seal", "Valve", "Flange", "Pressure gauge"], 274)]
+    erp, docs, cases, metadata, wiki = [], [], [], {}, {}
+    archive = ("SOP-QM-07-v21", "SOP-QM-07-v22")
+    for doc_id, version, effective, role in [
+        (archive[0], "2.1", "2026-01-01", "Warehouse manager"),
+        (archive[1], "2.2", "2026-05-01", "Quality manager"),
+    ]:
+        docs.append(dict(id=doc_id, type="SOP", title="Release a blocked batch", version=version,
+                         effective=effective, release=1 if version == "2.1" else 2, order="",
+                         body=f"From {effective}, the {role} decides after a documented reinspection."))
+    for index in range(250):
+        order = f"CR-{1042 + index}"
+        customer = "Northstar Trading" if index == 0 else f"Industrial customer {index % 37 + 1:02}"
+        item = rows["items"][index % len(rows["items"])][0]
+        qty = 80 if index == 0 else rng.randint(8, 125)
+        initial = 120 if index == 0 else rng.randint(100, 740)
+        price = Decimal(10 if index == 0 else rng.randint(8, 230))
+        percent = [3, 5, 2, 4][index % 4]
+        start = date(2026, 5, 17) + timedelta(days=index % 75)
+        site = "N" if index % 3 == 0 else "W"
+        shipment_ids = (f"S-{2041 + index * 2}", f"S-{2042 + index * 2}")
+        lot_ids = (f"C-{318 + index * 3}", f"C-{319 + index * 3}", f"C-{320 + index * 3}")
+        contract, ticket = f"VN-{37 + index:03}", f"INC-{114 + index}"
+        late_invoice = f"RE-{3051 + index * 2}"
+        for suffix, quantity, net, typ in [
+            (f"AN-{1042 + index}", initial + qty, (initial + qty) * price, "Quote"),
+            (order, initial + qty, (initial + qty) * price, "Order"),
+            (f"RE-{3050 + index * 2}", initial, initial * price, "Invoice"),
+            (late_invoice, qty, qty * price, "Invoice"),
+        ]:
+            erp.append(dict(id=suffix, order=order, type=typ, customer=customer, item=item,
+                            quantity=quantity, net=f"{net:.2f}", currency="EUR"))
+        rows["lots"].extend((lot, item, start - timedelta(days=14)) for lot in lot_ids)
+        for offset, (shipment, lot, quantity) in enumerate(zip(shipment_ids, lot_ids[1:], (initial, qty))):
+            shipped = start + timedelta(days=8 * offset)
+            rows["shipments"].append((shipment, order, site, shipped))
+            rows["shipment_lines"].append((f"L-{shipment}", shipment, lot, quantity))
+            rows["stock_movements"].extend([(f"IN-{shipment}", lot, site, quantity, "receipt"),
+                                             (f"OUT-{shipment}", lot, site, -quantity, "dispatch")])
+            rows["carrier_events"].extend([(f"H-{shipment}", shipment, "handed_over", shipped),
+                                           (f"D-{shipment}", shipment, "delivered", shipped + timedelta(days=1))])
+        rows["inspections"].append((f"Q-{order}", lot_ids[0], Decimal("12.13"), Decimal("12.05")))
+        rows["holds"].append((f"H-{order}", f"Q-{order}", "Dimensional deviation", start + timedelta(days=1)))
+        if index % 2:
+            rows["release_events"].append((f"R-{order}", f"H-{order}", start + timedelta(days=12), "Quality manager"))
+        metadata[order] = dict(shipment=shipment_ids[1], quantity=qty, invoice=late_invoice, credit=f"{qty * price * percent / 100:.2f}", percent=percent)
+        if index >= 50:
+            continue
+        additions = [
+            (contract, "Contract addendum", "Late delivery credit", f"Section 2 · Credit: {percent}% of the affected net amount.", 1),
+            (f"QM-{order}", "Inspection report", f"Dimensional inspection {lot_ids[0]}", f"Measurement: 12.13 mm. Upper limit: 12.05 mm. Batch {lot_ids[0]} blocked.", 1),
+            (f"EM-{order}", "Email", "Missing partial quantity", f"We are still missing {qty} units for {order}. Please confirm the delivery date.", 1),
+            (f"LS-{order}", "Packing slip", "Remaining delivery", f"Shipment {shipment_ids[1]}, {qty} units from batch {lot_ids[2]}.", 1),
+            (ticket, "Ticket", "Remaining delivery correction", f"Correction: Batch {lot_ids[0]} was blocked. The remaining {qty} units shipped under {shipment_ids[1]}.", 2),
+        ]
+        for doc_id, kind, title, body, release in additions:
+            docs.append(dict(id=doc_id, type=kind, title=title, order=order, body=body, release=release,
+                             version="1", effective=start.isoformat()))
+        wiki[order] = dict(summary=f"Order {order} qualifies for a {percent}% late delivery credit. Remaining quantity: {qty} units.",
+                           sources=[contract, ticket])
+        if index >= 20:
+            continue
+        cases.extend([
+            Case(f"BC-{index:02}", "bc", f"What is the net amount in EUR on invoice {late_invoice} for order {order}?",
+                 f"{qty * price:.2f}", (late_invoice,), order),
+            Case(f"SQL-{index:02}", "sql", f"How many units were on the most recent shipment for order {order}?", str(qty), (shipment_ids[1],), order),
+            Case(f"AO-{index:02}", "ontology", f"How many units were on the most recent shipment for order {order}?", str(qty), (shipment_ids[1],), order),
+            Case(f"IN-{index:02}", "ingest", f"Update the wiki page for order {order}. Which batch was blocked according to the correction ticket?",
+                 lot_ids[0], (ticket,), order),
+            Case(f"WI-{index:02}", "retrieve", f"What credit percentage applies to the delayed portion of order {order} under the contract addendum?",
+                 str(percent), (contract,), order),
+            Case(f"MX-{index:02}", "combined", f"What is the credit in EUR for the delayed remainder of order {order}? Use the ERP, warehouse, and contract records.",
+                 metadata[order]["credit"], (late_invoice, shipment_ids[1], contract), order),
+        ])
+    return rows, erp, docs, wiki, metadata, tuple(cases)
+
+ROWS, ERP, DOCS, WIKI, METADATA, CASES = build_corpus()

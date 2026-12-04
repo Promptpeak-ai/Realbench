@@ -1,0 +1,52 @@
+x-app: &app
+  image: realbench:local
+  build: .
+  env_file:
+    - path: .env
+      required: false
+  environment:
+    REALBENCH_STORAGE: /data
+    POSTGRES_URL: postgresql://realbench:realbench@postgres:5432/cronus
+    POSTGRES_READ_URL: postgresql://bench_reader:bench_reader@postgres:5432/cronus
+  volumes:
+    - history:/data
+
+services:
+  postgres:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_DB: cronus
+      POSTGRES_USER: realbench
+      POSTGRES_PASSWORD: realbench
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U realbench -d cronus"]
+      interval: 2s
+      timeout: 3s
+      retries: 20
+    volumes:
+      - warehouse:/var/lib/postgresql/data
+  web:
+    <<: *app
+    command: ["python", "-m", "realbench", "web"]
+    ports:
+      - "127.0.0.1:${REALBENCH_PORT:-8080}:8080"
+    depends_on:
+      postgres:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8080/api/health', timeout=2)"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+  worker:
+    <<: *app
+    command: ["python", "-m", "realbench", "worker"]
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    restart: on-failure
+    depends_on:
+      web:
+        condition: service_healthy
+volumes:
+  history:
+  warehouse:

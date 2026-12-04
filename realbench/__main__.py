@@ -1,0 +1,182 @@
+"""RealBench HTTP API and Compose entry points."""
+
+from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+import json
+from pathlib import Path
+import sys
+from urllib.parse import parse_qs, urlsplit
+from uuid import uuid4
+
+from .corpus import CASES, DOCS, ERP, LABELS, TABLES, VERSION
+from .runner import ATTEMPTS, connect, summarize, work
+from .connectors import Blocked
+from .storage import initialize, journal, read_settings, table_preview, secret_values, SECRET_NAMES
+
+WEB = Path(__file__).resolve().parent.parent / "web"
+PROVIDERS = {"demo", "local", "openai", "anthropic", "openrouter"}
+ASSETS = {"/": ("index.html", "text/html"), "/style.css": ("style.css", "text/css"), "/app.js": ("app.js", "text/javascript")}
+
+def report(run):
+    safe = lambda value: str(value).replace("\n", " ").replace("\r", " ").replace("|", "\\|")
+    lines = ["# RealBench result", "", f"Run: {safe(run['id'])}", f"Model: {safe(run['model'])}",
+             f"Provider: {safe(run['provider'])}", f"Dataset: {safe(run['plan'])}", f"Status: {safe(run['state'])}",
+             f"Processed attempts: {run['done']}/{run['total']}", "",
+             "| Track | Stable cases | Scored cases | Planned cases | Failed attempts | Skipped | Blocked | Errors |",
+             "|---|---:|---:|---:|---:|---:|---:|---:|"]
+    if run["review_provider"]:
+        lines[2:2] = [f"Review model: {safe(run['review_provider'])} / {safe(run['review_model'])}", ""]
+    if run["provider"] == "demo":
+        lines[2:2] = ["**Simulation. These values are illustrative.**", ""]
+    for track in run["summary"]:
+        lines.append("| " + " | ".join(str(track[key]) for key in
+                     ("label", "stable", "eligible", "planned", "fail", "skipped", "blocked", "error")) + " |")
+    lines.extend(["", "## Case results", ""])
+    for row in run["results"]:
+        usage = row["usage"]
+        tokens = sum(item["input"] + item["output"] for item in usage)
+        detail = row.get("detail", row.get("actual", {}))
+        lines.append(f"- **{row['id']} / {row['attempt']}** {row['status']} · {row['seconds']} s · {tokens} tokens. "
+                     f"Expected: {safe(row['expected'])}. Observed: {safe(detail)}")
+        for call in row["tool_calls"]:
+            lines.append(f"  - Tool: {safe(call['tool'])}. Arguments: {safe(call['arguments'])}.")
+    return "\n".join(lines) + "\n"
+
+def get_run(id):
+    with journal() as db:
+        row = db.execute("SELECT * FROM runs WHERE id=?", (id,)).fetchone()
+        if row is None:
+            raise KeyError(id)
+        results = [json.loads(item[0]) for item in db.execute(
+            "SELECT payload FROM results WHERE run_id=? ORDER BY rowid", (id,))]
+    run = {key: row[key] for key in row.keys() if key != "settings"}
+    settings = json.loads(row["settings"])
+    run.update(results=results, done=len(results), summary=summarize(results),
+               review_provider=settings.get("review_provider", ""), review_model=settings.get("review_model", ""))
+    return run
+
+def public_settings(settings):
+    credentials = secret_values()
+    return {**settings, "credentials": {name: bool(credentials.get(name)) for name in SECRET_NAMES}}
+
+class Handler(BaseHTTPRequestHandler):
+    def send(self, data, status=200, mime="application/json", headers=None):
+        body = json.dumps(data, default=str).encode() if mime == "application/json" else data
+        self.send_response(status)
+        self.send_header("Content-Type", mime + "; charset=utf-8")
+        self.send_header("Content-Length", str(len(body)))
+        self.send_header("X-Content-Type-Options", "nosniff")
+        self.send_header("Cache-Control", "no-store")
+        for key, value in (headers or {}).items():
+            self.send_header(key, value)
+        self.end_headers()
+        self.wfile.write(body)
+
+    def do_GET(self):
+        parts = urlsplit(self.path)
+        path, query = parts.path, parse_qs(parts.query)
+        try:
+            if path in ASSETS:
+                name, mime = ASSETS[path]
+                return self.send((WEB / name).read_bytes(), mime=mime)
+            if path == "/api/health":
+                return self.send({"status": "ok"})
+            if path == "/api/meta":
+                return self.send({"version": VERSION, "cases": len(CASES), "tracks": LABELS, "attempts": ATTEMPTS})
+            if path == "/api/settings":
+                with journal() as db:
+                    return self.send(public_settings(read_settings(db)))
+            if path == "/api/runs":
+                with journal() as db:
+                    return self.send([dict(row) for row in db.execute(
+                        "SELECT id, created, finished, state, provider, model, plan, total FROM runs ORDER BY created DESC, rowid DESC")])
+            if path.startswith("/api/runs/"):
+                ending = path.removeprefix("/api/runs/").split("/")
+                row = get_run(ending[0])
+                if ending[1:] == ["report.md"]:
+                    return self.send(report(row).encode(), mime="text/markdown",
+                                     headers={"Content-Disposition": f'attachment; filename="realbench-{row["id"]}.md"'})
+                if len(ending) == 1:
+                    return self.send(row)
+            if path == "/api/data":
+                return self.send({"version": VERSION, "tables": list(TABLES), "documents": DOCS, "erp": ERP})
+            if path.startswith("/api/data/sql/"):
+                return self.send(table_preview(path.rsplit("/", 1)[-1], max(0, int(query.get("offset", ["0"])[0]))))
+        except KeyError:
+            return self.send({"error": "Not found"}, 404)
+        except ValueError:
+            return self.send({"error": "Invalid request"}, 400)
+        return self.send({"error": "Not found"}, 404)
+
+    def do_POST(self):
+        try:
+            length = int(self.headers.get("Content-Length", "0"))
+            if not 0 < length < 65536 or self.headers.get_content_type() != "application/json":
+                return self.send({"error": "A JSON request body is required"}, 400)
+            data = json.loads(self.rfile.read(length))
+            if not isinstance(data, dict):
+                raise ValueError("Expected an object")
+            if self.path == "/api/runs":
+                provider, model = data.get("provider"), data.get("model", "")
+                if provider not in PROVIDERS or not isinstance(model, str) or not 1 <= len(model.strip()) <= 160:
+                    raise ValueError("A supported provider and a model identifier are required")
+                id = uuid4().hex[:12]
+                with journal() as db:
+                    db.execute("INSERT INTO runs (id,state,provider,model,plan,total,settings) VALUES (?,?,?,?,?,?,?)",
+                               (id, "queued", provider, model.strip(), VERSION, len(CASES)*ATTEMPTS, json.dumps(read_settings(db))))
+                return self.send({"id": id}, 201)
+            if self.path == "/api/settings":
+                with journal() as db:
+                    settings = read_settings(db)
+                    for kind in ("bc", "ao"):
+                        for field in ("enabled", "url", "tools"):
+                            key = f"{kind}_{field}"
+                            if key not in data:
+                                continue
+                            value = data[key]
+                            if field == "enabled" and type(value) is not bool:
+                                raise ValueError(f"{key} must be a boolean")
+                            if field != "enabled" and (not isinstance(value, str) or len(value) > 1600):
+                                raise ValueError(f"Invalid {key}")
+                            if field == "url" and value:
+                                url = urlsplit(value)
+                                if url.scheme not in {"http", "https"} or not url.hostname or url.username or url.password or url.fragment:
+                                    raise ValueError(f"{key} requires a valid HTTP(S) URL without embedded credentials")
+                            settings[key] = value
+                    provider = data.get("review_provider", settings["review_provider"])
+                    review_model = data.get("review_model", settings["review_model"])
+                    if not isinstance(provider, str) or provider not in (PROVIDERS - {"demo"}) | {""}:
+                        raise ValueError("Invalid review provider")
+                    if not isinstance(review_model, str) or len(review_model) > 160 or (provider and not review_model.strip()):
+                        raise ValueError("Enter the reviewer model identifier")
+                    settings.update(review_provider=provider, review_model=review_model.strip())
+                    credentials = data.get("credentials", {})
+                    if not isinstance(credentials, dict):
+                        raise ValueError("Invalid credential request")
+                    secret_values(credentials)
+                    db.execute("INSERT INTO settings (key,value) VALUES ('integrations',?) "
+                               "ON CONFLICT(key) DO UPDATE SET value=excluded.value", (json.dumps(settings),))
+                return self.send(public_settings(settings))
+            if self.path == "/api/integrations/check":
+                kind = data.get("integration")
+                if kind not in {"bc", "ao"}:
+                    raise ValueError("Choose Business Central or Auto Ontology")
+                with journal() as db:
+                    settings = read_settings(db)
+                return self.send({"tools": connect(kind, settings, secret_values()).tools()})
+        except (ValueError, TypeError) as exc:
+            return self.send({"error": str(exc)}, 400)
+        except Blocked as exc:
+            return self.send({"error": str(exc)}, 422)
+        self.send({"error": "Not found"}, 404)
+
+def main():
+    if len(sys.argv) != 2 or sys.argv[1] not in {"web", "worker"}:
+        raise SystemExit("Usage: python -m realbench [web|worker]")
+    if sys.argv[1] == "worker":
+        work()
+        return
+    initialize()
+    ThreadingHTTPServer(("0.0.0.0", 8080), Handler).serve_forever()
+
+if __name__ == "__main__":
+    main()
