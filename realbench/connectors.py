@@ -4,6 +4,7 @@ import json
 import os
 import re
 from urllib.error import HTTPError, URLError
+from urllib.parse import urlencode
 from urllib.request import HTTPRedirectHandler, Request, build_opener
 
 class Blocked(RuntimeError):
@@ -27,19 +28,7 @@ def request(url, payload=None, headers=None, timeout=55):
     except (URLError, TimeoutError) as exc:
         raise Blocked("Upstream connection failed or timed out") from exc
 
-def model_completion(provider, model, prompt, credentials, max_tokens=1300):
-    if provider == "anthropic":
-        key = credentials.get("ANTHROPIC_API_KEY")
-        if not key:
-            raise Blocked("ANTHROPIC_API_KEY is missing")
-        _, raw = request("https://api.anthropic.com/v1/messages",
-                         {"model": model, "max_tokens": max_tokens, "messages": [{"role": "user", "content": prompt}]},
-                         {"x-api-key": key, "anthropic-version": "2023-06-01"})
-        reply = json.loads(raw)
-        output = "".join(part.get("text", "") for part in reply["content"] if part["type"] == "text")
-        usage = reply.get("usage", {})
-        return output, {"input": usage.get("input_tokens", 0), "output": usage.get("output_tokens", 0),
-                        "served_model": reply.get("model", model)}
+def compatible_endpoint(provider, credentials):
     endpoints = {
         "openai": ("https://api.openai.com/v1", "OPENAI_API_KEY"),
         "openrouter": ("https://openrouter.ai/api/v1", "OPENROUTER_API_KEY"),
@@ -49,14 +38,87 @@ def model_completion(provider, model, prompt, credentials, max_tokens=1300):
     key = credentials.get(key_name)
     if provider != "local" and not key:
         raise Blocked(f"{key_name} is missing")
+    return base.rstrip("/"), {"Authorization": f"Bearer {key}"} if key else {}
+
+
+def routing_upstream():
+    upstream = os.getenv("OPENROUTER_UPSTREAM")
+    if not upstream:
+        raise Blocked("Set OPENROUTER_UPSTREAM for reproducible routing")
+    return upstream
+
+
+def anthropic_headers(credentials):
+    key = credentials.get("ANTHROPIC_API_KEY")
+    if not key:
+        raise Blocked("ANTHROPIC_API_KEY is missing")
+    return {"x-api-key": key, "anthropic-version": "2023-06-01"}
+
+
+def list_models(provider, credentials):
+    """Return display labels and identifiers for the configured inference route."""
+    if provider == "demo":
+        return [{"id": "realbench-demo", "label": "RealBench demo"}]
+    if provider == "anthropic":
+        cursor = ""
+        rows = []
+        for _ in range(10):
+            params = {"limit": 100}
+            if cursor:
+                params["after_id"] = cursor
+            page = json.loads(request("https://api.anthropic.com/v1/models?" + urlencode(params),
+                                      headers=anthropic_headers(credentials), timeout=12)[1])
+            rows.extend(page["data"])
+            next_cursor = page.get("last_id")
+            if not page.get("has_more") or not next_cursor or next_cursor == cursor:
+                break
+            cursor = next_cursor
+    else:
+        base, headers = compatible_endpoint(provider, credentials)
+        suffix = "/models"
+        if provider == "openrouter":
+            suffix += "?" + urlencode({"providers": routing_upstream(), "input_modalities": "text",
+                                        "output_modalities": "text"})
+        rows = json.loads(request(base + suffix, headers=headers, timeout=12)[1])["data"]
+
+    if not isinstance(rows, list):
+        raise Blocked("The provider returned an invalid model catalog")
+    identifiers = {}
+    for row in rows:
+        model_id = row.get("id")
+        if not isinstance(model_id, str) or not model_id or len(model_id) > 160:
+            continue
+        if provider == "openai" and not model_id.startswith(("gpt-", "chatgpt-", "o1", "o3", "o4", "ft:gpt-")):
+            continue
+        if provider in {"openai", "openrouter"} and re.search(
+            r"(?:-image|-realtime|-audio|-transcri|-tts|-search|-research|-codex|-moderation|-pro(?:$|[-:])|:batch$)",
+            model_id,
+        ):
+            continue
+        if provider == "local" and re.search(r"embed|rerank", model_id, re.IGNORECASE):
+            continue
+        name = row.get("display_name") or row.get("name")
+        label = f"{name} · {model_id}" if isinstance(name, str) and name != model_id else model_id
+        identifiers[model_id] = {"id": model_id, "label": label}
+    return sorted(identifiers.values(), key=lambda row: row["id"].casefold())
+
+
+def model_completion(provider, model, prompt, credentials, max_tokens=1300):
+    if provider == "anthropic":
+        _, raw = request("https://api.anthropic.com/v1/messages",
+                         {"model": model, "max_tokens": max_tokens, "messages": [{"role": "user", "content": prompt}]},
+                         anthropic_headers(credentials))
+        reply = json.loads(raw)
+        output = "".join(part.get("text", "") for part in reply["content"] if part["type"] == "text")
+        usage = reply.get("usage", {})
+        return output, {"input": usage.get("input_tokens", 0), "output": usage.get("output_tokens", 0),
+                        "served_model": reply.get("model", model)}
+    base, headers = compatible_endpoint(provider, credentials)
     payload = {"model": model, "messages": [{"role": "user", "content": prompt}]}
     if provider == "openrouter":
-        upstream = os.getenv("OPENROUTER_UPSTREAM")
-        if not upstream:
-            raise Blocked("Set OPENROUTER_UPSTREAM for reproducible routing")
+        upstream = routing_upstream()
         payload["provider"] = {"order": [upstream], "only": [upstream], "allow_fallbacks": False}
-    _, raw = request(base.rstrip("/") + "/chat/completions", payload,
-                     {"Authorization": f"Bearer {key}"} if key else {})
+    _, raw = request(base + "/chat/completions", payload, headers)
     reply = json.loads(raw)
     usage = reply.get("usage") or {}
     return reply["choices"][0]["message"]["content"] or "", {

@@ -18,6 +18,7 @@ def api(path, body=None):
 
 meta = api("meta")
 assert meta["cases"] == 120
+assert api("models?provider=demo")["models"] == [{"id": "realbench-demo", "label": "RealBench demo"}]
 configured_before = api("settings")["credentials"]["OPENAI_API_KEY"]
 settings = api("settings", {"bc_enabled": False, "review_provider": "local", "review_model": "judge-fixture",
                             "credentials": {"OPENAI_API_KEY": "fixture-local-test-value"}})

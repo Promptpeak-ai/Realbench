@@ -10,7 +10,7 @@ from uuid import uuid4
 
 from .corpus import CASES, DOCS, ERP, LABELS, TABLES, VERSION
 from .runner import ATTEMPTS, connect, summarize, work
-from .connectors import Blocked
+from .connectors import Blocked, list_models
 from . import provision
 from .storage import initialize, journal, read_settings, table_preview, secret_values, SECRET_NAMES
 
@@ -102,6 +102,17 @@ class Handler(BaseHTTPRequestHandler):
                 return self.send({"status": "ok"})
             if path == "/api/meta":
                 return self.send({"version": VERSION, "cases": len(CASES), "tracks": LABELS, "attempts": ATTEMPTS, "preview": PREVIEW})
+            if path == "/api/models":
+                provider = query.get("provider", [""])[0]
+                if provider not in PROVIDERS:
+                    raise ValueError("Invalid model provider")
+                if PREVIEW and provider != "demo":
+                    return self.send({"error": "Only demo models are available in this preview"}, 403)
+                try:
+                    models = list_models(provider, {} if provider == "demo" else secret_values())
+                except (KeyError, TypeError, ValueError, AttributeError):
+                    raise Blocked("The provider returned an invalid model catalog") from None
+                return self.send({"models": models})
             if path == "/api/infrastructure":
                 return self.send(provision.status())
             if path == "/api/settings":
@@ -126,6 +137,8 @@ class Handler(BaseHTTPRequestHandler):
                 return self.send({"version": VERSION, "tables": list(TABLES), "documents": DOCS, "erp": ERP})
             if path.startswith("/api/data/sql/"):
                 return self.send(table_preview(path.rsplit("/", 1)[-1], max(0, int(query.get("offset", ["0"])[0]))))
+        except Blocked as exc:
+            return self.send({"error": str(exc)}, 422)
         except KeyError:
             return self.send({"error": "Not found"}, 404)
         except ValueError:

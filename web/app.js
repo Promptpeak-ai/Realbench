@@ -43,13 +43,47 @@ function setRun(id) {
   sessionStorage.setItem("realbench-run", id);
 }
 
+function modelDropdown(provider, select, status, savedModel = "") {
+  let loadId = 0;
+  async function load(preferred = "") {
+    const currentLoad = ++loadId;
+    const providerId = provider.value;
+    select.replaceChildren(new Option(providerId ? "Loading models…" : "Deterministic checks only", ""));
+    select.disabled = true;
+    select.required = Boolean(providerId);
+    select.dispatchEvent(new Event("change"));
+    status.textContent = "";
+    if (!providerId) return;
+    let message = "";
+    let models = [];
+    try {
+      ({ models } = await api("models?provider=" + encodeURIComponent(providerId)));
+    } catch (failure) {
+      message = failure.message;
+    }
+    if (currentLoad !== loadId || !select.isConnected) return;
+    if (preferred && !models.some(model => model.id === preferred)) {
+      models = [{ id: preferred, label: preferred + " · saved selection" }, ...models];
+    }
+    select.replaceChildren(new Option(models.length ? "Select a model" : "No models available", ""),
+      ...models.map(model => new Option(model.label, model.id)));
+    select.disabled = models.length === 0;
+    select.value = preferred || (providerId === "demo" ? "realbench-demo" : "");
+    select.dispatchEvent(new Event("change"));
+    status.textContent = message || (models.length ? "" : "This provider returned no compatible models.");
+  }
+  provider.addEventListener("change", () => { load(); });
+  return load(savedModel);
+}
+
 function start() {
   main.innerHTML = heading("New model run", "Choose a provider and model, then run the full CRONUS test plan.") + `
     <div class="grid"><form class="panel" id="start-form"><h2>Model configuration</h2>
       <label>Provider<select name="provider"><option value="demo">Demo simulation</option><option value="local">Local model</option>
       <option value="openrouter">OpenRouter</option><option value="anthropic">Anthropic</option><option value="openai">OpenAI</option></select></label>
-      <label>Model identifier<input name="model" value="realbench-demo" maxlength="160" required></label>
-      <button class="btn" type="submit">Start benchmark →</button><p id="notice" role="alert"></p>
+      <label>Model<select name="model" required disabled aria-describedby="model-status"></select></label>
+      <p class="muted" id="model-status" role="status"></p>
+      <button class="btn" type="submit" disabled>Start benchmark →</button><p id="notice" role="alert"></p>
     </form><section class="panel dark"><h2>CRONUS standard plan</h2>
       <p class="muted">${meta.cases} cases · ${meta.attempts} attempts per case</p>
       <ul class="lines">${Object.values(meta.tracks).map(track => `<li>${e(track)}</li>`).join("")}</ul>
@@ -59,17 +93,24 @@ function start() {
     document.querySelector("#notice").textContent = "Private preview · demo runs only";
     [...form.elements.provider.options].forEach(option => { option.disabled = option.value !== "demo"; });
   }
-  form.elements.provider.onchange = () => { form.elements.model.value = form.elements.provider.value === "demo" ? "realbench-demo" : ""; };
+  const model = form.elements.model;
+  const provider = form.elements.provider;
+  const button = form.querySelector("button");
+  let submitting = false;
+  function updateButton() { button.disabled = submitting || !model.value; }
+  model.addEventListener("change", updateButton);
+  modelDropdown(provider, model, document.querySelector("#model-status"));
   form.onsubmit = async event => {
     event.preventDefault();
-    const button = form.querySelector("button");
-    button.disabled = true;
+    if (submitting || !model.value) return;
+    submitting = true;
+    updateButton();
     try {
       const row = await api("runs", Object.fromEntries(new FormData(form)));
       setRun(row.id);
       location.hash = "live/" + row.id;
     } catch (failure) { error(failure.message); }
-    finally { button.disabled = false; }
+    finally { submitting = false; updateButton(); }
   };
 }
 
@@ -237,10 +278,15 @@ async function integrations(token) {
       <label>Review provider<select name="review_provider">${[["", "Deterministic checks"], ["local", "Local model"], ["openai", "OpenAI"],
         ["anthropic", "Anthropic"], ["openrouter", "OpenRouter"]].map(([value, name]) =>
           `<option value="${value}" ${settings.review_provider === value ? "selected" : ""}>${name}</option>`).join("")}</select></label>
-      <label>Review model identifier<input name="review_model" maxlength="160" value="${e(settings.review_model)}"></label>
+      <label>Review model<select name="review_model" disabled aria-describedby="review-model-status"></select></label>
+      <p class="muted" id="review-model-status" role="status"></p>
       <p class="muted">The selected model adds an evidence review to deterministic scoring on live runs.</p>
     </section></div><section class="panel"><h2>Bundled model runtime and ontology</h2>
-      <label>Ollama model to install<input id="ollama-name" placeholder="qwen3:4b"></label>
+      <label>Ollama model to install<select id="ollama-name">
+      <option value="qwen3:4b">Qwen3 4B · qwen3:4b</option>
+      <option value="qwen2.5:1.5b">Qwen2.5 1.5B · qwen2.5:1.5b</option>
+      <option value="llama3.2:3b">Llama 3.2 3B · llama3.2:3b</option>
+      <option value="gemma3:4b">Gemma 3 4B · gemma3:4b</option></select></label>
       <div class="settings-actions"><button type="button" class="btn secondary" id="pull-model">Install local model</button>
       <button type="button" class="btn secondary" id="prepare-ontology">Prepare embedding model</button>
       <button type="button" class="btn secondary" id="refresh-infra">Refresh status</button></div>
@@ -248,6 +294,8 @@ async function integrations(token) {
       <p id="infra-status" class="notice" role="status"></p></section><div class="settings-actions"><button class="btn" type="submit">Save integration settings</button></div>
     <p id="notice" class="notice" role="status">Disabling Business Central skips the Business Central and combined tracks on live runs.</p></form>`;
   const form = document.querySelector("#integrations");
+  modelDropdown(form.elements.review_provider, form.elements.review_model,
+    document.querySelector("#review-model-status"), settings.review_model);
   function infrastructureStatus(value) {
     document.querySelector("#infra-status").textContent = [
       value.ontology?.unreachable ? "NVIDIA service is starting or unreachable." : "The benchmark builds an isolated ontology during each live run.",
@@ -282,6 +330,15 @@ async function integrations(token) {
   form.onsubmit = async event => {
     event.preventDefault();
     const values = Object.fromEntries(new FormData(form));
+    values.review_model = form.elements.review_model.value;
+    const reviewerChanged = values.review_provider !== settings.review_provider;
+    if (values.review_provider && !values.review_model) {
+      if (reviewerChanged) {
+        error("Select a review model, or keep deterministic checks enabled.");
+        return;
+      }
+      values.review_model = settings.review_model;
+    }
     for (const key of ["bc", "ao"]) values[key + "_enabled"] = form.elements[key + "_enabled"].checked;
     values.credentials = Object.fromEntries([...form.querySelectorAll("[data-credential]")].filter(input => input.value)
       .map(input => [input.dataset.credential, input.value]));
