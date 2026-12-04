@@ -39,6 +39,17 @@ class CatalogTests(unittest.TestCase):
         self.assertIn("after_id=claude-a", call.call_args.args[0])
         self.assertEqual([model["id"] for model in models], ["claude-a", "claude-b"])
 
+    def test_models_are_newest_first_and_undated_last(self):
+        rows = [{"id": "gpt-4.1-mini", "created": 1744588800},
+                {"id": "gpt-6-luna", "created": 1792800000},
+                {"id": "gpt-5.4-no-date"}]
+        with patch("realbench.connectors.request", return_value=self.respond(rows)):
+            models = list_models("openai", {"OPENAI_API_KEY": "test-key"})
+        self.assertEqual([model["id"] for model in models],
+                         ["gpt-6-luna", "gpt-4.1-mini", "gpt-5.4-no-date"])
+        self.assertEqual(models[1]["release_date"], "2025-04-14")
+        self.assertNotIn("release_date", models[2])
+
     def test_demo_and_missing_key_do_not_call_providers(self):
         with patch("realbench.connectors.request") as call:
             self.assertEqual(list_models("demo", {})[0]["id"], "realbench-demo")

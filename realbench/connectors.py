@@ -1,5 +1,6 @@
 """Provider calls and scoped Streamable HTTP MCP clients."""
 
+from datetime import date, datetime, timezone
 import json
 import os
 import re
@@ -55,10 +56,31 @@ def anthropic_headers(credentials):
     return {"x-api-key": key, "anthropic-version": "2023-06-01"}
 
 
+# Known upstream announcements for the models in our bundled installer.
+LOCAL_RELEASE_DATES = {"qwen3:4b": "2025-04-29", "gemma3:4b": "2025-03-12",
+                       "llama3.2:3b": "2024-09-25", "qwen2.5:1.5b": "2024-09-19"}
+
+
+def model_date(provider, row):
+    value = row.get("release_date")
+    if not value and provider == "local":
+        return LOCAL_RELEASE_DATES.get(row["id"])
+    if not value:
+        value = row.get("created") or row.get("created_at")
+    try:
+        if type(value) is int and value > 0:
+            return datetime.fromtimestamp(value, timezone.utc).date().isoformat()
+        if isinstance(value, str):
+            return date.fromisoformat(value[:10]).isoformat()
+    except (ValueError, OverflowError, OSError):
+        pass
+    return None
+
+
 def list_models(provider, credentials):
     """Return display labels and identifiers for the configured inference route."""
     if provider == "demo":
-        return [{"id": "realbench-demo", "label": "RealBench demo"}]
+        return [{"id": "realbench-demo", "label": "Built-in example benchmark"}]
     if provider == "anthropic":
         cursor = ""
         rows = []
@@ -99,8 +121,14 @@ def list_models(provider, credentials):
             continue
         name = row.get("display_name") or row.get("name")
         label = f"{name} · {model_id}" if isinstance(name, str) and name != model_id else model_id
-        identifiers[model_id] = {"id": model_id, "label": label}
-    return sorted(identifiers.values(), key=lambda row: row["id"].casefold())
+        entry = {"id": model_id, "label": label}
+        reported_date = model_date(provider, row)
+        if reported_date:
+            entry["release_date"] = reported_date
+            entry["label"] += f" · {reported_date}"
+        identifiers[model_id] = entry
+    alphabetical = sorted(identifiers.values(), key=lambda row: row["id"].casefold())
+    return sorted(alphabetical, key=lambda row: row.get("release_date", ""), reverse=True)
 
 
 def model_completion(provider, model, prompt, credentials, max_tokens=1300):

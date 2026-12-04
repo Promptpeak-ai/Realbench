@@ -20,7 +20,7 @@ def api(path, body=None):
 meta = api("meta")
 assert meta["cases"] == 120
 assert meta["scoring"] == "llm-judge-v1"
-assert api("models?provider=demo")["models"] == [{"id": "realbench-demo", "label": "RealBench demo"}]
+assert api("models?provider=demo")["models"] == [{"id": "realbench-demo", "label": "Built-in example benchmark"}]
 if "local" in meta["configured_providers"]:
     try:
         api("runs", {"provider": "local", "model": "candidate-without-judge"})
