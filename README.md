@@ -8,7 +8,7 @@ RealBench measures how language models handle everyday business work. The CRONUS
 docker compose up --build
 ```
 
-Open [http://localhost:8080](http://localhost:8080). Select **Demo simulation** to check the interface without accounts or API keys. Demo scores are synthetic. Compose starts the web app, benchmark worker, PostgreSQL, the bundled wiki workflow, Ollama, and NVIDIA Auto Ontology with its catalog and ingestion service. SQLite stores jobs, attempts, and reports across container restarts. Completed and interrupted runs remain visible in Run history. Compose binds the interface to loopback by default.
+Open [http://localhost:8080](http://localhost:8080). Select **Demo simulation** to check the interface without accounts or API keys. Demo scores are synthetic. Compose starts the web app, benchmark worker, PostgreSQL, the bundled wiki workflow, Ollama, and NVIDIA Auto Ontology with its catalog and ingestion pipeline. SQLite stores jobs, attempts, and reports across container restarts. Completed and interrupted runs remain visible in Run history. Compose binds the interface to loopback by default.
 
 ## Run a model
 

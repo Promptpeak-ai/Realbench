@@ -69,6 +69,23 @@ def compile_catalog(payload):
     llm_invoke.safe_invoke_text = lambda _client, text: complete(text)
     llm_invoke.invoke_text = lambda _client, text: complete(text)
 
+    from auto_ontology.utils.embedding import embed_texts, get_embed_params
+    from auto_ontology.vdb.postgres import PostgresVDB
+
+    # The upstream default is 2048 dimensions. Detect the configured fixed
+    # embedding model's actual shape before creating this run's pgvector tables.
+    sample = embed_texts(["CRONUS warehouse schema"], get_embed_params(), "passage")[0]
+    if not sample:
+        raise Blocked("The fixed embedding model returned no vector")
+    dimensions = len(sample)
+    vendor_init = PostgresVDB.__init__
+
+    def initialize_vectors(self, **kwargs):
+        kwargs.setdefault("vector_size", dimensions)
+        vendor_init(self, **kwargs)
+
+    PostgresVDB.__init__ = initialize_vectors
+
     from auto_ontology.connectors.registry import create_connector
     from auto_ontology.dal import terms as vendor_terms
     from auto_ontology.ingestion_service.ingest import run_ingest
@@ -96,7 +113,7 @@ def compile_catalog(payload):
     return {"state": "ready", "ingest_seconds": round(ingested - started, 2),
             "compile_seconds": round(monotonic() - ingested, 2), "table_visits": visits, "terms": exported,
             "model_calls": len(calls), "model_errors": len(failures),
-            "embedding_model": os.getenv("EMBED_MODEL", ""),
+            "embedding_model": os.getenv("EMBED_MODEL", ""), "embedding_dimensions": dimensions,
             "input_tokens": sum(call["input"] for call in calls), "output_tokens": sum(call["output"] for call in calls)}
 
 if __name__ == "__main__":

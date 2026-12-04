@@ -23,11 +23,11 @@ def set_status(state, detail):
 def status():
     with _LOCK:
         result = dict(_TASK)
-    base = os.getenv("REALBENCH_ONTOLOGY_BASE")
+    base = os.getenv("REALBENCH_COMPILER_URL")
     result["bundled"] = bool(base)
     if base:
         try:
-            result["ontology"] = json.loads(request(base + "/api/semantic-compilation/status", timeout=4)[1])
+            result["ontology"] = json.loads(request(base + "/health", timeout=4)[1])
         except Blocked:
             result["ontology"] = {"unreachable": True}
     return result

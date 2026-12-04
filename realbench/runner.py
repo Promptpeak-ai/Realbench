@@ -7,7 +7,7 @@ import os
 import re
 import time
 
-from .connectors import BuiltinOntology, Blocked, InvalidAnswer, MCP, RunOntology, model_completion, parse_object, request
+from .connectors import Blocked, InvalidAnswer, MCP, RunOntology, model_completion, parse_object, request
 from .corpus import CASES, DOCS, ERP, LABELS, METADATA, TABLES, TRACKS, WIKI
 from .storage import journal, query_warehouse, secret_values
 from . import provision
@@ -29,8 +29,6 @@ def find_documents(query, limit=8):
 def connect(kind, settings, credentials):
     if not settings[f"{kind}_enabled"]:
         raise Blocked(f"{kind.upper()} integration is disabled")
-    if kind == "ao" and not settings["ao_url"] and os.getenv("REALBENCH_ONTOLOGY_BASE"):
-        return BuiltinOntology()
     allowlist = [name.strip() for name in settings[f"{kind}_tools"].split(",") if name.strip()]
     return MCP(settings[f"{kind}_url"], credentials.get(f"{kind.upper()}_MCP_TOKEN"), allowlist)
 

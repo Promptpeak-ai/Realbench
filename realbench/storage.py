@@ -105,7 +105,7 @@ def table_preview(name, offset):
 def read_settings(db):
     value = db.execute("SELECT value FROM settings WHERE key='integrations'").fetchone()
     defaults = {"bc_enabled": bool(os.getenv("BC_MCP_URL")), "bc_url": os.getenv("BC_MCP_URL", ""),
-                "bc_tools": os.getenv("BC_MCP_TOOLS", ""), "ao_enabled": bool(os.getenv("AO_MCP_URL") or os.getenv("REALBENCH_ONTOLOGY_BASE")),
+                "bc_tools": os.getenv("BC_MCP_TOOLS", ""), "ao_enabled": bool(os.getenv("REALBENCH_COMPILER_URL")),
                 "ao_url": os.getenv("AO_MCP_URL", ""),
                 "ao_tools": os.getenv("AO_MCP_TOOLS", "search_terms,describe_table,get_term_columns"),
                 "review_provider": "", "review_model": ""}

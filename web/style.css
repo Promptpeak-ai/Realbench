@@ -72,8 +72,10 @@ tr:last-child td { border-bottom: 0 }
 @media (max-width: 880px) { .shell { grid-template-columns: 176px minmax(0, 1fr) } .grid { grid-template-columns: 1fr } }
 @media (max-width: 620px) {
   .shell { display: block } aside { min-height: auto; padding: 13px }
-  .brand { padding: 0 6px 12px } nav { display: flex; overflow: auto }
-  nav a { white-space: nowrap; padding: 8px; font-size: 12px } nav a span, .aside-foot { display: none }
+  .brand { padding: 0 6px 12px }
+  nav { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4px }
+  nav a { white-space: normal; min-height: 44px; padding: 6px; justify-content: center; text-align: center; font-size: 12px }
+  nav a span, .aside-foot { display: none }
   main { padding: 20px 14px 40px } .metrics { grid-template-columns: 1fr 1fr }
 }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition: none !important } }
