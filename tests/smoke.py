@@ -41,6 +41,11 @@ assert "fixture-local-test-value" not in json.dumps(settings)
 settings = api("settings", {"credentials": {"OPENAI_API_KEY": None}})
 assert settings["credentials"]["OPENAI_API_KEY"] is configured_before
 assert "review_provider" not in settings and "review_model" not in settings
+api("settings", {"bc_url": "https://example.com/mcp", "bc_tools": ""})
+assert "bc" not in api("meta")["tracks"]
+api("settings", {"bc_tools": "list_sales_orders"})
+assert {"bc", "combined"} <= set(api("meta")["tracks"])
+api("settings", {"bc_url": "", "bc_tools": ""})
 api("settings", {"default_judge_provider": "local", "default_judge_model": "fixture-judge"})
 meta = api("meta")
 assert meta["default_judge_model"] == "fixture-judge"

@@ -19,7 +19,7 @@ Open [http://localhost:8080](http://localhost:8080). Compose starts the web app,
 
 ## Business Central MCP
 
-Business Central is optional. The ERP and cross-system areas appear in the run plan when Business Central is enabled and has a URL. Enable it and provide a Streamable HTTP MCP URL, a comma-separated allowlist of its read-only tool names, and a bearer token if the server requires one. Use **Check saved connection** to initialize MCP and confirm the advertised tool names and input schemas. The app does not write to the MCP server or perform interactive OAuth. Use a valid bearer token or an authenticated MCP gateway when needed.
+Business Central is optional. The ERP and cross-system areas appear in the run plan when Business Central is enabled and has a URL and a read-only tool allowlist. Enable it and provide a Streamable HTTP MCP URL, a comma-separated allowlist of its read-only tool names, and a bearer token if the server requires one. Use **Check saved connection** to initialize MCP and confirm the advertised tool names and input schemas. The app does not write to the MCP server or perform interactive OAuth. Use a valid bearer token or an authenticated MCP gateway when needed.
 
 | Capability the cases expect | Tool behavior |
 | --- | --- |

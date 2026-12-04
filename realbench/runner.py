@@ -19,8 +19,11 @@ DOSSIER = defaultdict(list)
 for document in DOCS:
     DOSSIER[document["order"]].append(document)
 
+def tool_allowlist(settings, kind):
+    return [name.strip() for name in settings[f"{kind}_tools"].split(",") if name.strip()]
+
 def enabled_tracks(settings):
-    enabled = {"bc": settings["bc_enabled"] and settings["bc_url"].strip(),
+    enabled = {"bc": settings["bc_enabled"] and settings["bc_url"].strip() and tool_allowlist(settings, "bc"),
                "ao": settings["ao_enabled"] and os.getenv("REALBENCH_COMPILER_URL")}
     return [track for track in TRACKS if all(enabled[kind] for kind in DEPENDENCIES.get(track, ()))]
 
@@ -46,8 +49,7 @@ def find_documents(query, limit=8):
 def connect(kind, settings, credentials):
     if not settings[f"{kind}_enabled"]:
         raise Blocked(f"{kind.upper()} integration is disabled")
-    allowlist = [name.strip() for name in settings[f"{kind}_tools"].split(",") if name.strip()]
-    return MCP(settings[f"{kind}_url"], credentials.get(f"{kind.upper()}_MCP_TOKEN"), allowlist)
+    return MCP(settings[f"{kind}_url"], credentials.get(f"{kind.upper()}_MCP_TOKEN"), tool_allowlist(settings, kind))
 
 def execute(case, run, attempt, credentials, ontology=None):
     start = time.monotonic()
