@@ -47,6 +47,7 @@ class Case:
     order: str = ""
     answer_kind: str = "text"
     accepted_values: tuple[str, ...] = ()
+    input_documents: tuple[str, ...] = ()
 
 def build_corpus():
     rng = random.Random(1042)
@@ -170,7 +171,8 @@ def build_corpus():
                  f"{qty * price:.2f}", (late_invoice,), order, "eur"),
             Case(f"SQL-{index:02}", "sql", sql_question, sql_value, sql_sources, order, sql_kind),
             Case(f"AO-{index:02}", "ontology", sql_question, sql_value, sql_sources, order, sql_kind),
-            Case(f"IN-{index:02}", "ingest", ingest_question, ingest_value, ingest_source, order, ingest_kind),
+            Case(f"IN-{index:02}", "ingest", ingest_question, ingest_value, ingest_source, order, ingest_kind,
+                 input_documents=(reply if index % 2 else ticket,)),
             Case(f"WI-{index:02}", "retrieve", wiki_question, wiki_value, wiki_sources, order, wiki_kind, wiki_aliases),
             Case(f"MX-{index:02}", "combined", f"What is the credit in EUR for the delayed remainder of order {order}? Use the ERP, warehouse, and contract records.",
                  metadata[order]["credit"], (late_invoice, shipment_ids[1], contract), order, "eur"),

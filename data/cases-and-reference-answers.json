@@ -47,7 +47,10 @@
       ],
       "order": "CR-1042",
       "answer_kind": "id",
-      "accepted_values": []
+      "accepted_values": [],
+      "input_documents": [
+        "INC-114"
+      ]
     },
     {
       "id": "WI-00",
@@ -123,7 +126,10 @@
       ],
       "order": "CR-1043",
       "answer_kind": "date",
-      "accepted_values": []
+      "accepted_values": [],
+      "input_documents": [
+        "EM-CR-1043-R1"
+      ]
     },
     {
       "id": "WI-01",
@@ -200,7 +206,10 @@
       ],
       "order": "CR-1044",
       "answer_kind": "id",
-      "accepted_values": []
+      "accepted_values": [],
+      "input_documents": [
+        "INC-116"
+      ]
     },
     {
       "id": "WI-02",
@@ -277,7 +286,10 @@
       ],
       "order": "CR-1045",
       "answer_kind": "date",
-      "accepted_values": []
+      "accepted_values": [],
+      "input_documents": [
+        "EM-CR-1045-R1"
+      ]
     },
     {
       "id": "WI-03",
@@ -351,7 +363,10 @@
       ],
       "order": "CR-1046",
       "answer_kind": "id",
-      "accepted_values": []
+      "accepted_values": [],
+      "input_documents": [
+        "INC-118"
+      ]
     },
     {
       "id": "WI-04",
@@ -427,7 +442,10 @@
       ],
       "order": "CR-1047",
       "answer_kind": "date",
-      "accepted_values": []
+      "accepted_values": [],
+      "input_documents": [
+        "EM-CR-1047-R1"
+      ]
     },
     {
       "id": "WI-05",
@@ -501,7 +519,10 @@
       ],
       "order": "CR-1048",
       "answer_kind": "id",
-      "accepted_values": []
+      "accepted_values": [],
+      "input_documents": [
+        "INC-120"
+      ]
     },
     {
       "id": "WI-06",
@@ -578,7 +599,10 @@
       ],
       "order": "CR-1049",
       "answer_kind": "date",
-      "accepted_values": []
+      "accepted_values": [],
+      "input_documents": [
+        "EM-CR-1049-R1"
+      ]
     },
     {
       "id": "WI-07",
@@ -655,7 +679,10 @@
       ],
       "order": "CR-1050",
       "answer_kind": "id",
-      "accepted_values": []
+      "accepted_values": [],
+      "input_documents": [
+        "INC-122"
+      ]
     },
     {
       "id": "WI-08",
@@ -731,7 +758,10 @@
       ],
       "order": "CR-1051",
       "answer_kind": "date",
-      "accepted_values": []
+      "accepted_values": [],
+      "input_documents": [
+        "EM-CR-1051-R1"
+      ]
     },
     {
       "id": "WI-09",
@@ -805,7 +835,10 @@
       ],
       "order": "CR-1052",
       "answer_kind": "id",
-      "accepted_values": []
+      "accepted_values": [],
+      "input_documents": [
+        "INC-124"
+      ]
     },
     {
       "id": "WI-10",
@@ -879,7 +912,10 @@
       ],
       "order": "CR-1053",
       "answer_kind": "date",
-      "accepted_values": []
+      "accepted_values": [],
+      "input_documents": [
+        "EM-CR-1053-R1"
+      ]
     },
     {
       "id": "WI-11",
@@ -956,7 +992,10 @@
       ],
       "order": "CR-1054",
       "answer_kind": "id",
-      "accepted_values": []
+      "accepted_values": [],
+      "input_documents": [
+        "INC-126"
+      ]
     },
     {
       "id": "WI-12",
@@ -1035,7 +1074,10 @@
       ],
       "order": "CR-1055",
       "answer_kind": "date",
-      "accepted_values": []
+      "accepted_values": [],
+      "input_documents": [
+        "EM-CR-1055-R1"
+      ]
     },
     {
       "id": "WI-13",
@@ -1109,7 +1151,10 @@
       ],
       "order": "CR-1056",
       "answer_kind": "id",
-      "accepted_values": []
+      "accepted_values": [],
+      "input_documents": [
+        "INC-128"
+      ]
     },
     {
       "id": "WI-14",
@@ -1183,7 +1228,10 @@
       ],
       "order": "CR-1057",
       "answer_kind": "date",
-      "accepted_values": []
+      "accepted_values": [],
+      "input_documents": [
+        "EM-CR-1057-R1"
+      ]
     },
     {
       "id": "WI-15",
@@ -1257,7 +1305,10 @@
       ],
       "order": "CR-1058",
       "answer_kind": "id",
-      "accepted_values": []
+      "accepted_values": [],
+      "input_documents": [
+        "INC-130"
+      ]
     },
     {
       "id": "WI-16",
@@ -1336,7 +1387,10 @@
       ],
       "order": "CR-1059",
       "answer_kind": "date",
-      "accepted_values": []
+      "accepted_values": [],
+      "input_documents": [
+        "EM-CR-1059-R1"
+      ]
     },
     {
       "id": "WI-17",
@@ -1413,7 +1467,10 @@
       ],
       "order": "CR-1060",
       "answer_kind": "id",
-      "accepted_values": []
+      "accepted_values": [],
+      "input_documents": [
+        "INC-132"
+      ]
     },
     {
       "id": "WI-18",
@@ -1487,7 +1544,10 @@
       ],
       "order": "CR-1061",
       "answer_kind": "date",
-      "accepted_values": []
+      "accepted_values": [],
+      "input_documents": [
+        "EM-CR-1061-R1"
+      ]
     },
     {
       "id": "WI-19",

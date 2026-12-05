@@ -16,7 +16,7 @@ jobs:
       - id: smoke
         run: python3 tests/smoke.py
       - name: Confirm bounded parallel execution
-        run: docker compose exec -T web python -c "import json,urllib.request; peak=json.load(urllib.request.urlopen('http://fixture-provider:8089/activity'))['peak']; assert 2 <= peak <= 4, peak; print(f'Observed {peak} simultaneous requests')"
+        run: docker compose exec -T web python -c "import json,urllib.request; peak=json.load(urllib.request.urlopen('http://fixture-provider:8089/activity'))['peak']; assert 2 <= peak <= 8, peak; print(f'Observed {peak} simultaneous requests across both processes')"
       - name: Confirm SQLite persists across a restart
         run: |
           docker compose restart web

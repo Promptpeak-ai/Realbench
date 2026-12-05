@@ -7,6 +7,12 @@ import sys
 
 from .corpus import CASES, DOCS, ERP, ROWS, TABLES, VERSION, WIKI
 
+def case_record(case):
+    record = asdict(case)
+    if not case.input_documents:
+        del record["input_documents"]
+    return record
+
 def export(destination):
     root = Path(destination)
     root.mkdir(exist_ok=True, parents=True)
@@ -15,7 +21,7 @@ def export(destination):
         "business-central": ERP,
         "documents": DOCS,
         "wiki-pages": WIKI,
-        "cases-and-reference-answers": [asdict(case) for case in CASES],
+        "cases-and-reference-answers": [case_record(case) for case in CASES],
     }
     for name, artifact in bundles.items():
         (root / f"{name}.json").write_text(json.dumps(

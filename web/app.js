@@ -10,10 +10,12 @@ let sqlName = "shipments";
 let sqlOffset = 0;
 const e = value => String(value ?? "—").replace(/[&<>"']/g, char => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[char]));
 const badge = (value, css = "") => `<span class="tag ${css}">${e(value)}</span>`;
-const states = { completed: "ok", running: "active", queued: "warn", interrupted: "bad",
+const states = { completed: "ok", running: "active", queued: "warn", evaluating: "active", interrupted: "bad",
   pass: "ok", fail: "bad", blocked: "warn", skipped: "", error: "bad", pending: "", unavailable: "" };
 const stateBadge = value => badge(value, states[value] || "");
-const phases = { preparing: "Preparing input", candidate: "Waiting for candidate", tool: "Running a tool", judge: "Waiting for judge" };
+const phases = { preparing: "Preparing input", candidate: "Waiting for candidate", tool: "Running a tool",
+  judge: "Waiting for judge", observer_queue: "Awaiting observation", observer: "Observer reviewing" };
+const liveStates = ["queued", "running", "evaluating"];
 const caseFilters = new Map();
 
 async function api(path, body) {
@@ -177,7 +179,7 @@ function caseExplorer(run, origin) {
       <label>Test area<select name="track"><option value="">All areas</option>
         ${run.summary.map(track => `<option value="${e(track.track)}">${e(track.label)}</option>`).join("")}</select></label>
       <label>Attempt status<select name="status"><option value="">All statuses</option>
-        ${["running", "pending", "pass", "fail", "error", "blocked", "skipped", "unavailable"].map(status =>
+        ${["running", "pending", "evaluating", "pass", "fail", "error", "blocked", "skipped", "unavailable"].map(status =>
           `<option value="${status}">${e(status === "unavailable" ? "No result" : status)}</option>`).join("")}</select></label>
     </div><p class="muted case-count"></p><ul class="case-rows"></ul>`;
   const filters = panel.querySelector(".case-filters");
@@ -208,7 +210,7 @@ function caseExplorer(run, origin) {
       return `<li><div class="case-task"><strong class="mono">${e(first.id)}</strong>
         <span>${e(first.question || "Test case")}</span></div>
         <div class="attempt-links">${group.map(attempt => {
-          const label = phases[attempt.phase] && attempt.status === "running" ? phases[attempt.phase]
+          const label = phases[attempt.phase] && liveStates.includes(attempt.status) ? phases[attempt.phase]
             : attempt.status === "unavailable" ? "No result" : attempt.status;
           return `<a href="${e(attemptLink(run.id, first.id, attempt.attempt, origin))}" class="attempt-link"
             aria-label="${e(first.id)} attempt ${attempt.attempt}: ${e(label)}">
@@ -257,7 +259,7 @@ async function attemptDetail(token, runId, caseId, number, origin) {
         const actualValue = actual.value ?? actual.raw_answer ?? actual.protocol_note ??
           (Object.keys(actual).length ? actual : "Awaiting an answer.");
         const answerAvailable = ["pending", "running"].includes(row.status);
-        const status = row.status === "running" ? (phases[row.phase] || "Running") :
+        const status = liveStates.includes(row.status) ? (phases[row.phase] || row.status) :
           row.status === "unavailable" ? "No result" : row.status;
         const traces = row.tool_calls || [];
         main.innerHTML = heading(row.id + " · Attempt " + row.attempt, `${row.track_label} · ${row.model} · ${runId}`) + `
@@ -275,16 +277,20 @@ async function attemptDetail(token, runId, caseId, number, origin) {
               <p class="answer-value">${e(displayValue(expectedValue))}</p>${sourceList(expected.sources)}
               ${expected.accepted_values?.length ? `<p class="muted">Accepted variants: ${e(expected.accepted_values.join(", "))}</p>` : ""}</section>
             <section class="panel answer-card observed"><h2>Actual result</h2>
-              <p class="answer-value">${e(displayValue(row.actual ? actualValue : answerAvailable ? "Awaiting an answer." : "No candidate answer recorded."))}</p>
-              ${sourceList(actual.sources)}${actual.wiki_page ? `<details id="wiki-page" class="fold"><summary>Generated wiki page</summary><pre class="preview">${e(actual.wiki_page)}</pre></details>` : ""}</section>
+              <p class="answer-value">${e(displayValue(row.wiki_revision ? "Wiki revision " + row.wiki_revision :
+                row.actual ? actualValue : answerAvailable ? "Awaiting an answer." : "No candidate answer recorded."))}</p>
+              ${sourceList(actual.sources)}${actual.wiki_page ? `<details id="wiki-page" class="fold"><summary>${row.wiki_revision ? "Saved wiki page" : "Generated wiki page"}</summary><pre class="preview">${e(actual.wiki_page)}</pre></details>` : ""}
+              ${row.wiki_before ? `<details id="wiki-before" class="fold"><summary>Previous revision</summary><pre class="preview">${e(row.wiki_before)}</pre></details>` : ""}</section>
           </div>
+          ${row.execution_status ? `<p class="report-meta">Execution ${stateBadge(row.execution_status)} · Observer ${stateBadge(row.observer_status)}</p>` : ""}
           ${row.judge || row.review || row.detail || row.score_checks ? `<section class="panel top-gap verdict-panel"><h2>Evaluation</h2>
             <p>${e(row.judge?.reason || row.review?.reason || row.detail || "Recorded checks")}</p>
             ${row.judge || row.review ? `<p class="muted">${e((row.judge || row.review).model)}</p>` : ""}
             ${row.score_checks ? `<ul class="source-list">${Object.entries(row.score_checks).map(([name, ok]) =>
               `<li>${e(name)}: ${ok ? "pass" : "fail"}</li>`).join("")}</ul>` : ""}</section>` : ""}
           <section class="panel top-gap attempt-evidence"><h2>Execution details</h2>
-            ${typeof row.seconds === "number" ? `<p class="mono muted">${e(row.seconds)} s · ${traces.length} tool calls</p>` : ""}
+            ${typeof row.seconds === "number" ? `<p class="mono muted">${e(row.seconds)} s execution · ${traces.length} tool calls
+              ${typeof row.observer_seconds === "number" ? `· ${e(row.observer_seconds)} s observation` : ""}</p>` : ""}
             <details id="model-input" class="fold"><summary>Candidate input · first request</summary>
               ${row.input ? `<pre class="preview">${e(row.input)}</pre>` : '<p class="muted">No request captured for this attempt.</p>'}</details>
             ${traces.map((call, index) => `<details id="tool-${index}" class="fold"><summary>${index + 1}. ${e(call.tool)}</summary>
@@ -300,7 +306,7 @@ async function attemptDetail(token, runId, caseId, number, origin) {
       }
       const notice = main.querySelector("#notice");
       if (notice) notice.hidden = true;
-      if (row.status === "pending" || row.status === "running") tick = setTimeout(refresh, 1250);
+      if (row.status === "pending" || liveStates.includes(row.status)) tick = setTimeout(refresh, 1250);
     } catch (failure) {
       if (token !== sequence) return;
       error(failure.message);
@@ -321,13 +327,13 @@ async function live(token, id) {
   if (token !== sequence) return;
   setRun(run.id);
   const percent = Math.floor(run.done / run.total * 100);
-  const finished = !["queued", "running"].includes(run.state);
+  const finished = !liveStates.includes(run.state);
   let board = main.querySelector("#live-board");
   if (board?.dataset.run !== run.id) {
     main.innerHTML = heading("Live progress", `${run.model} · ${run.provider} · ${run.id}`) + `
       <div class="grid live-grid" id="live-board" data-run="${e(run.id)}">
         <section class="panel dark live-overview"><div class="hero-progress">
-          <div><p class="eyebrow">Attempts processed</p><div class="big" id="live-percent"></div></div>
+          <div><p class="eyebrow">Attempts finalized</p><div class="big" id="live-percent"></div></div>
           <span id="live-status" role="status"></span></div>
           <progress id="live-total" max="${run.total}" aria-label="Processed attempts"></progress>
           <p class="muted" id="live-count"></p>
@@ -346,7 +352,7 @@ async function live(token, id) {
   const status = board.querySelector("#live-status");
   if (status.textContent !== run.state) status.innerHTML = stateBadge(run.state);
   board.querySelector("#live-total").value = run.done;
-  board.querySelector("#live-count").textContent = `${run.done} of ${run.total} attempts${run.parallelism ? ` · ${run.parallelism} parallel workers` : ""}`;
+  board.querySelector("#live-count").textContent = `Executed ${run.execution_done ?? run.done} of ${run.total} · Finalized ${run.done} · Observer pending ${run.observer_pending ?? 0}`;
   const ontology = board.querySelector("#live-ontology");
   ontology.hidden = !run.ontology;
   if (run.ontology) ontology.textContent = `Ontology ${run.ontology.state} · ${run.ontology.detail || "Candidate snapshot recorded"}`;
@@ -383,7 +389,7 @@ async function history(token) {
     const matches = rows.filter(run => [run.model, run.provider, run.state, run.id, run.judge_model].join(" ").toLowerCase().includes(query));
     main.querySelector("#no-runs").hidden = Boolean(matches.length);
     main.querySelector(".history-list").innerHTML = matches.map(run => `
-      <li><a href="#${["running", "queued"].includes(run.state) ? "live" : "report"}/${e(run.id)}">
+      <li><a href="#${liveStates.includes(run.state) ? "live" : "report"}/${e(run.id)}">
         <div class="history-model"><strong>${e(run.model)}</strong><span>${e(providerLabels[run.provider] || run.provider)} · ${e(run.id)}</span></div>
         <span class="history-date mono">${e(run.created)} UTC</span>
         ${stateBadge(run.state)}<span class="history-arrow" aria-hidden="true">→</span>

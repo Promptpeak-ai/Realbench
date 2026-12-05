@@ -20,7 +20,7 @@ def api(path, body=None):
 meta = api("meta")
 assert set(meta["tracks"]) == {"sql", "ontology", "ingest", "retrieve"}
 assert meta["cases"] == 80
-assert meta["scoring"] == "llm-judge-v1"
+assert meta["scoring"] == "observer-v2"
 assert "local" in meta["configured_providers"]
 assert "demo" not in meta["configured_providers"]
 assert {model["id"] for model in api("models?provider=local")["models"]} == {"fixture-candidate", "fixture-judge"}
@@ -58,26 +58,33 @@ assert api("data/sql/shipment_lines")["total"] == 500
 id = api("runs", {"provider": "local", "model": "fixture-candidate",
                   "judge_provider": "local", "judge_model": "fixture-judge"})["id"]
 running = None
+observing = None
 for _ in range(600):
     run = api("runs/" + id + "?detail=summary&attempts=1")
     assert len(run["attempts"]) == run["total"]
     if not running:
         running = next((attempt for attempt in run["attempts"] if attempt["status"] == "running"), None)
+    if not observing:
+        observing = next((attempt for attempt in run["attempts"] if attempt["status"] == "evaluating"), None)
     if run["state"] == "completed":
         break
     time.sleep(0.1)
 assert run["state"] == "completed", run["state"]
 assert running and running["phase"] in {"preparing", "candidate", "judge"}
+assert observing and observing["phase"] in {"observer", "observer_queue"}
 assert "results" not in run
 run = api("runs/" + id)
 attempt = api(f"runs/{id}/attempts/IN-00/1")
 assert attempt["status"] == "pass"
 assert attempt["question"] in attempt["input"]
-assert attempt["expected"]["value"] and attempt["actual"]["value"] == "Fixture answer"
+assert attempt["expected"]["value"] and attempt["actual"]["wiki_page"] == "# Fixture wiki\n\nSaved from the candidate."
+assert attempt["wiki_revision"] == 1 and attempt["wiki_before"]
+assert (attempt["execution_status"], attempt["observer_status"]) == ("executed", "completed")
 assert attempt["judge"]["reason"] == "Fixture verdict"
 assert run["scoring"] == meta["scoring"]
 assert (run["judge_provider"], run["judge_model"]) == ("local", "fixture-judge")
 assert run["done"] == run["total"] == meta["cases"] * meta["attempts"]
+assert run["execution_done"] == run["total"] and run["observer_pending"] == 0
 assert {area["track"] for area in run["summary"]} == set(meta["tracks"])
 for area in run["summary"]:
     assert area["stable"] == area["eligible"] == 20

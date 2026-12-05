@@ -37,9 +37,11 @@ class FixtureProvider(BaseHTTPRequestHandler):
         request = json.loads(self.rfile.read(int(self.headers["Content-Length"])))
         model = request["model"]
         if model == "fixture-judge":
-            answer = {"pass": True, "reason": "Fixture verdict"}
+            answer = json.dumps({"pass": True, "reason": "Fixture verdict"})
         elif model == "fixture-candidate":
-            answer = {"value": "Fixture answer", "sources": []}
+            prompt = request["messages"][0]["content"]
+            answer = "# Fixture wiki\n\nSaved from the candidate." if prompt.startswith("You are editing a business wiki.") \
+                else json.dumps({"value": "Fixture answer", "sources": []})
         else:
             self.send_error(400)
             return
@@ -52,7 +54,7 @@ class FixtureProvider(BaseHTTPRequestHandler):
         finally:
             with cls.lock:
                 cls.active -= 1
-        self.reply({"model": model, "choices": [{"message": {"content": json.dumps(answer)}}]})
+        self.reply({"model": model, "choices": [{"message": {"content": answer}}]})
 
 
 if __name__ == "__main__":

@@ -42,7 +42,15 @@ def journal():
         db.execute("PRAGMA foreign_keys=ON")
         yield db
 
-def initialize():
+def close_evaluated_run(db, run_id):
+    db.execute("""
+        UPDATE runs SET state='completed', finished=CURRENT_TIMESTAMP
+        WHERE id=? AND state='evaluating' AND NOT EXISTS (
+          SELECT 1 FROM observations WHERE run_id=runs.id
+        )
+    """, (run_id,))
+
+def initialize_journal():
     with journal() as db:
         db.execute("PRAGMA journal_mode=WAL")
         db.executescript("""
@@ -59,11 +67,25 @@ def initialize():
               run_id TEXT NOT NULL REFERENCES runs(id), case_id TEXT NOT NULL, attempt INTEGER NOT NULL,
               payload TEXT NOT NULL, PRIMARY KEY (run_id, case_id, attempt)
             );
+            CREATE TABLE IF NOT EXISTS wiki_revisions (
+              run_id TEXT NOT NULL REFERENCES runs(id), case_id TEXT NOT NULL, attempt INTEGER NOT NULL,
+              revision INTEGER NOT NULL, markdown TEXT NOT NULL,
+              PRIMARY KEY (run_id, case_id, attempt, revision)
+            );
+            CREATE TABLE IF NOT EXISTS observations (
+              run_id TEXT NOT NULL REFERENCES runs(id), case_id TEXT NOT NULL, attempt INTEGER NOT NULL,
+              state TEXT NOT NULL DEFAULT 'queued', payload TEXT NOT NULL,
+              PRIMARY KEY (run_id, case_id, attempt)
+            );
+            CREATE INDEX IF NOT EXISTS observations_ready ON observations(state);
             CREATE TABLE IF NOT EXISTS ontology_builds (
               run_id TEXT PRIMARY KEY REFERENCES runs(id), payload TEXT NOT NULL
             );
             CREATE TABLE IF NOT EXISTS settings (key TEXT PRIMARY KEY, value TEXT NOT NULL);
         """)
+
+def initialize():
+    initialize_journal()
     with psycopg.connect(os.environ["POSTGRES_URL"]) as connection:
         connection.execute("SELECT pg_advisory_xact_lock(6041042)")
         connection.execute("CREATE TABLE IF NOT EXISTS bench_version(version text PRIMARY KEY)")

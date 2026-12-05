@@ -1,0 +1,69 @@
+"""Observer reads committed step evidence and persists a separate verdict."""
+
+import json
+from pathlib import Path
+from tempfile import TemporaryDirectory
+import unittest
+from unittest.mock import patch
+
+from realbench.corpus import CASES
+from realbench.observer import claim, evaluate, process
+from realbench.runner import attempt_record, record_attempt
+from realbench.storage import initialize_journal, journal
+
+
+class ObserverTests(unittest.TestCase):
+    def setUp(self):
+        self.settings = {"judge_provider": "local", "judge_model": "judge"}
+        self.usage = {"input": 1, "output": 1}
+
+    def test_written_revision_is_observed_even_after_a_newer_revision(self):
+        case = next(case for case in CASES if case.id == "IN-01")
+        run = {"id": "run", "provider": "local", "model": "candidate", "settings": json.dumps(self.settings)}
+        page = "# Delivery notes\n\nDispatch confirmed the date [EM-CR-1043-R1]."
+        key = (run["id"], case.id, 1)
+        with TemporaryDirectory() as temporary, patch("realbench.storage.ROOT", Path(temporary)):
+            initialize_journal()
+            with journal() as db:
+                db.execute("INSERT INTO runs (id,state,provider,model,plan,total,settings) VALUES (?,?,?,?,?,?,?)",
+                           ("run", "evaluating", "local", "candidate", "cronus-v2", 1, run["settings"]))
+            with patch("realbench.runner.model_completion", return_value=(page, self.usage)):
+                record_attempt(case, run, 1, {})
+            with journal() as db:
+                db.execute("INSERT INTO wiki_revisions VALUES (?,?,?,?,?)", (*key, 2, "Later change"))
+                self.assertEqual(db.execute("SELECT COUNT(*) FROM results").fetchone()[0], 0)
+            item = claim()
+            with patch("realbench.observer.model_completion",
+                       return_value=('{"pass":true,"reason":"The saved correction is cited."}', self.usage)) as model:
+                process(item)
+            prompt = model.call_args.args[2]
+            self.assertIn("saved_page", prompt)
+            self.assertIn("Dispatch confirmed the date", prompt)
+            self.assertNotIn("Later change", prompt)
+            with journal() as db:
+                result = json.loads(db.execute("SELECT payload FROM results").fetchone()[0])
+                self.assertEqual(db.execute("SELECT state FROM runs").fetchone()[0], "completed")
+                self.assertEqual(db.execute("SELECT COUNT(*) FROM observations").fetchone()[0], 0)
+            self.assertEqual(result["actual"]["wiki_page"], page)
+            self.assertEqual((result["execution_status"], result["observer_status"]), ("executed", "completed"))
+            self.assertEqual(result["wiki_revision"], 1)
+
+    def test_invalid_judge_is_a_separate_error_after_candidate_execution(self):
+        case = next(case for case in CASES if case.track == "retrieve")
+        step = {**attempt_record(case, 1), "status": "executed", "actual": {"raw_answer": "A reply"},
+                "usage": [], "tool_calls": []}
+        with patch("realbench.observer.model_completion", return_value=('{"pass":"true"}', self.usage)):
+            result = evaluate(step, self.settings, {}, ("run", case.id, 1))
+        self.assertEqual((result["status"], result["execution_status"], result["observer_status"]),
+                         ("error", "executed", "error"))
+        self.assertEqual(result["actual"], step["actual"])
+
+    def test_missing_revision_is_an_error_without_a_judge_call(self):
+        case = next(case for case in CASES if case.track == "ingest")
+        with TemporaryDirectory() as temporary, patch("realbench.storage.ROOT", Path(temporary)):
+            initialize_journal()
+            with patch("realbench.observer.model_completion") as model:
+                result = evaluate({**attempt_record(case, 1), "status": "executed", "wiki_revision": 1},
+                                  self.settings, {}, ("run", case.id, 1))
+            self.assertEqual(result["observer_status"], "error")
+            model.assert_not_called()

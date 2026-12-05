@@ -18,3 +18,6 @@ services:
   worker:
     environment:
       LOCAL_BASE_URL: http://fixture-provider:8089/v1
+  observer:
+    environment:
+      LOCAL_BASE_URL: http://fixture-provider:8089/v1

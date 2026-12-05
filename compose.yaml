@@ -102,6 +102,15 @@ services:
     depends_on:
       web:
         condition: service_healthy
+  observer:
+    <<: *app
+    command: ["python", "-m", "realbench", "observer"]
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    restart: on-failure
+    depends_on:
+      web:
+        condition: service_healthy
 volumes:
   history:
   warehouse:

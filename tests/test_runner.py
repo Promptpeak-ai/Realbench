@@ -22,29 +22,20 @@ class RunnerTests(unittest.TestCase):
                 self.assertEqual(result["status"], "skipped")
                 model.assert_not_called()
 
-    def test_judge_alone_scores_the_candidate(self):
+    def test_candidate_execution_is_separate_from_judging(self):
         case = self.by_track["sql"]
         usage = {"input": 1, "output": 1}
         candidate_tool = {"tool": "warehouse_sql", "arguments": {"sql": "SELECT quantity, shipment_id"}}
         candidate_answer = {"value": "eighty units", "sources": [case.sources[0]]}
-        for verdict in (True, False):
-            replies = [(json.dumps(obj), usage) for obj in
-                       (candidate_tool, candidate_answer, {"pass": verdict, "reason": "Judged the trace"})]
-            with patch("realbench.runner.model_completion", side_effect=replies) as model, \
-                 patch("realbench.runner.query_warehouse", return_value={"rows": [[80, case.sources[0]]]}):
-                result = execute(case, self.run, 1, {})
-            self.assertEqual(result["status"], "pass" if verdict else "fail")
-            self.assertEqual([call.args[1] for call in model.call_args_list], ["candidate", "candidate", "judge"])
-            self.assertIn("eighty units", model.call_args.args[2])
-            self.assertNotIn("score_checks", result)
-
-    def test_malformed_judge_is_an_error_not_an_incorrect_candidate(self):
-        usage = {"input": 1, "output": 1}
-        replies = [("The shipment contained eighty units.", usage), ('{"pass":"true"}', usage)]
-        with patch("realbench.runner.model_completion", side_effect=replies):
-            result = execute(self.by_track["sql"], self.run, 1, {})
-        self.assertEqual(result["status"], "error")
-        self.assertIn("eighty units", result["actual"]["raw_answer"])
+        replies = [(json.dumps(obj), usage) for obj in (candidate_tool, candidate_answer)]
+        with patch("realbench.runner.model_completion", side_effect=replies) as model, \
+             patch("realbench.runner.query_warehouse", return_value={"rows": [[80, case.sources[0]]]}):
+            result = execute(case, self.run, 1, {})
+        self.assertEqual(result["status"], "executed")
+        self.assertEqual(result["actual"], candidate_answer)
+        self.assertEqual([call.args[1] for call in model.call_args_list], ["candidate", "candidate"])
+        self.assertNotIn("expected", result)
+        self.assertNotIn("judge", result)
 
     def test_reference_search_returns_matching_order(self):
         matches = find_documents("What credit applies to CR-1042?")

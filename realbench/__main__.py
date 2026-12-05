@@ -9,10 +9,11 @@ from urllib.parse import parse_qs, urlsplit
 from uuid import uuid4
 
 from .corpus import DOCS, ERP, LABELS, TABLES, TRACKS, VERSION
-from .runner import ATTEMPTS, attempt_record, connect, enabled_tracks, parallelism, planned_cases, summarize, work
+from .runner import ATTEMPTS, attempt_record, connect, enabled_tracks, parallelism, planned_cases, reference_for, summarize, work
 from .scoring import LEGACY_SCORING, SCORING_VERSION
 from .connectors import Blocked, list_models
 from . import provision
+from . import observer
 from .storage import initialize, journal, read_settings, table_preview, secret_values, SECRET_NAMES
 
 PREVIEW = os.getenv("REALBENCH_PREVIEW") == "1"
@@ -73,6 +74,10 @@ def report(run):
         detail = row.get("detail", row.get("actual", {}))
         lines.append(f"- **{row['id']} / {row['attempt']}** {row['status']} · {row['seconds']} s · {tokens} tokens. "
                      f"Expected: {safe(row['expected'])}. Observed: {safe(detail)}")
+        if "observer_status" in row:
+            lines.append(f"  - Execution: {safe(row['execution_status'])}. Observer: {safe(row['observer_status'])}.")
+        if "wiki_revision" in row:
+            lines.append(f"  - Wiki revision: {row['wiki_revision']}.")
         checks = row.get("score_checks")
         if checks:
             lines.append("  - Checks: " + ", ".join(f"{key}={'pass' if value else 'fail'}" for key, value in checks.items()))
@@ -100,15 +105,19 @@ def get_run(id, summary_only=False, include_attempts=False):
             f"SELECT {fields} FROM results WHERE run_id=? ORDER BY case_id, attempt", (id,))]
         artifact = db.execute("SELECT payload FROM ontology_builds WHERE run_id=?", (id,)).fetchone()
         activity = {}
+        pending_count = db.execute("SELECT COUNT(*) FROM observations WHERE run_id=?", (id,)).fetchone()[0]
         if include_attempts:
             activity = {(item[0], item[1]): item[2] for item in db.execute(
                 "SELECT case_id, attempt, json_extract(payload, '$.phase') FROM attempt_activity WHERE run_id=?", (id,))}
+            pending_keys = {(item[0], item[1]): item[2] for item in db.execute(
+                "SELECT case_id, attempt, state FROM observations WHERE run_id=?", (id,))}
     run = {key: row[key] for key in row.keys() if key != "settings"}
     settings = json.loads(row["settings"])
     ontology = json.loads(artifact[0]) if artifact else None
     if summary_only and ontology:
         ontology = {key: ontology.get(key) for key in ("state", "detail")}
-    run.update(done=len(results), summary=summarize(results, settings.get("track_plan", TRACKS)),
+    run.update(done=len(results), execution_done=len(results) + pending_count, observer_pending=pending_count,
+               summary=summarize(results, settings.get("track_plan", TRACKS)),
                scoring=settings.get("scoring", LEGACY_SCORING),
                parallelism=settings.get("parallelism"),
                judge_provider=settings.get("judge_provider", ""), judge_model=settings.get("judge_model", ""),
@@ -123,6 +132,8 @@ def get_run(id, summary_only=False, include_attempts=False):
                 for number in range(1, ATTEMPTS + 1):
                     phase = activity.get((case.id, number))
                     state = ("running" if phase else "pending") if row["state"] in {"running", "queued"} else "unavailable"
+                    if (observer_state := pending_keys.get((case.id, number))):
+                        state, phase = "evaluating", "observer" if observer_state == "running" else "observer_queue"
                     states[case.id, number] = dict(id=case.id, track=case.track, question=case.question,
                                                    attempt=number, status=state, phase=phase)
         for result in results:
@@ -139,10 +150,21 @@ def get_attempt(id, case_id, number):
             raise KeyError(id)
         key = (id, case_id, number)
         result = db.execute("SELECT payload FROM results WHERE run_id=? AND case_id=? AND attempt=?", key).fetchone()
-        draft = db.execute("SELECT payload FROM attempt_activity WHERE run_id=? AND case_id=? AND attempt=?", key).fetchone() if not result else None
+        evaluation = db.execute("SELECT payload,state FROM observations WHERE run_id=? AND case_id=? AND attempt=?", key).fetchone() if not result else None
+        draft = db.execute("SELECT payload FROM attempt_activity WHERE run_id=? AND case_id=? AND attempt=?", key).fetchone() if not result and not evaluation else None
+        if evaluation:
+            snapshot = json.loads(evaluation["payload"])
+            if (revision := snapshot.get("wiki_revision")) is not None:
+                page = db.execute("SELECT markdown FROM wiki_revisions WHERE run_id=? AND case_id=? AND attempt=? AND revision=?",
+                                  (*key, revision)).fetchone()
+                if page:
+                    snapshot["actual"] = {"wiki_page": page[0]}
     live = run["state"] in {"running", "queued"}
     if result:
         attempt = json.loads(result[0])
+    elif evaluation:
+        attempt = {**snapshot, "execution_status": snapshot["status"], "observer_status": evaluation["state"],
+                   "status": "evaluating", "phase": "observer" if evaluation["state"] == "running" else "observer_queue"}
     elif draft:
         attempt = {**json.loads(draft[0]), "status": "running" if live else "unavailable"}
     else:
@@ -152,6 +174,8 @@ def get_attempt(id, case_id, number):
         if not case or not 1 <= number <= ATTEMPTS:
             raise KeyError(case_id)
         attempt = {**attempt_record(case, number), "status": "pending" if live else "unavailable"}
+    if "expected" not in attempt and run["plan"] == VERSION and case_id in observer.CASES_BY_ID:
+        attempt["expected"] = reference_for(observer.CASES_BY_ID[case_id])
     return {**attempt, "run_state": run["state"], "provider": run["provider"], "model": run["model"],
             "track_label": LABELS.get(attempt["track"], attempt["track"])}
 
@@ -326,10 +350,13 @@ class Handler(BaseHTTPRequestHandler):
         self.send({"error": "Not found"}, 404)
 
 def main():
-    if len(sys.argv) != 2 or sys.argv[1] not in {"web", "worker"}:
-        raise SystemExit("Usage: python -m realbench [web|worker]")
+    if len(sys.argv) != 2 or sys.argv[1] not in {"web", "worker", "observer"}:
+        raise SystemExit("Usage: python -m realbench [web|worker|observer]")
     if sys.argv[1] == "worker":
         work()
+        return
+    if sys.argv[1] == "observer":
+        observer.work()
         return
     initialize()
     host = os.getenv("REALBENCH_HOST", "0.0.0.0")
