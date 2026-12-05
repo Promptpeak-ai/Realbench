@@ -2,6 +2,7 @@
 
 from collections import defaultdict
 from concurrent.futures import ThreadPoolExecutor, as_completed
+from hashlib import sha256
 import json
 import os
 import re
@@ -9,7 +10,9 @@ import time
 
 from .connectors import Blocked, InvalidAnswer, MCP, RunOntology, model_completion, parse_object, request
 from .corpus import CASES, DOCS, LABELS, TABLES, TRACKS, VERSION, WIKI
-from .scoring import ANSWER_FORMATS, PREVIOUS_OBSERVER_SCORING, SCORING_VERSION
+from .scoring import (
+    ANSWER_FORMATS, CRITERIA_SCORING, PREVIOUS_OBSERVER_SCORING, SCORING_VERSION, expectation_prompt,
+)
 from .storage import close_evaluated_run, journal, query_warehouse, secret_values
 from . import provision
 
@@ -63,6 +66,38 @@ def wiki_input(case):
     previous_page = "\n".join(f"- {doc['body']} [{doc['id']}]" for doc in baseline)
     documents = [doc for doc in DOSSIER[case.order] if doc["id"] in case.input_documents]
     return previous_page, documents
+
+def prepare_expectation(case, settings, credentials):
+    reference = reference_for(case)
+    inputs = {"case_id": case.id, "track": case.track, "task": case.question, "reference_facts": reference}
+    if case.track == "ingest":
+        inputs["previous_page"], inputs["incoming_documents"] = wiki_input(case)
+    else:
+        inputs["source_documents"] = [doc for doc in DOCS if doc["id"] in case.sources]
+        if case.order in WIKI and case.track in {"retrieve", "combined"}:
+            inputs["wiki_context"] = WIKI[case.order]
+    signature = sha256(json.dumps([VERSION, SCORING_VERSION, inputs], sort_keys=True).encode()).hexdigest()
+    with journal() as db:
+        row = db.execute("SELECT payload FROM case_expectations WHERE signature=?", (signature,)).fetchone()
+    if row:
+        return {**json.loads(row[0]), "reused": True}
+
+    author = {"provider": settings["judge_provider"], "model": settings["judge_model"]}
+    started = time.monotonic()
+    raw, usage = model_completion(author["provider"], author["model"], expectation_prompt(inputs), credentials)
+    response = parse_object(raw)
+    if any(not isinstance(response.get(field), str) or not response[field].strip() for field in ("analysis", "outcome")):
+        raise InvalidAnswer("The Observer did not provide a usable case analysis and expected outcome")
+    frozen = {"expected": {**reference, "outcome": response["outcome"].strip()},
+              "preparation": {"analysis": response["analysis"].strip(), "inputs": inputs, **author,
+                              "seconds": round(time.monotonic() - started, 3), "usage": usage}}
+    with journal() as db:
+        cursor = db.execute("INSERT OR IGNORE INTO case_expectations VALUES (?,?)", (signature, json.dumps(frozen)))
+        if not cursor.rowcount:
+            row = db.execute("SELECT payload FROM case_expectations WHERE signature=?", (signature,)).fetchone()
+            return {**json.loads(row[0]), "reused": True}
+    return {**frozen, "reused": False}
+
 
 def execute(case, run, attempt, credentials, ontology=None, observe=None):
     start = time.monotonic()
@@ -238,16 +273,17 @@ def build_ontology(run, credentials):
     save_build(run_id, artifact)
     return artifact
 
-def record_attempt(case, run, attempt, credentials, ontology=None):
+def record_attempt(case, run, attempt, credentials, ontology=None, prepared=None):
     key = (run["id"], case.id, attempt)
 
     def observe(payload):
         with journal() as db:
             db.execute("INSERT INTO attempt_activity VALUES (?,?,?,?) "
                        "ON CONFLICT(run_id,case_id,attempt) DO UPDATE SET payload=excluded.payload",
-                       (*key, json.dumps(payload)))
+                       (*key, json.dumps({**payload, **(prepared or {})})))
 
     result = execute(case, run, attempt, credentials, ontology, observe=observe)
+    result.update(prepared or {})
     with journal() as db:
         if result["status"] == "executed" and case.track == "ingest":
             before, _ = wiki_input(case)
@@ -260,23 +296,57 @@ def record_attempt(case, run, attempt, credentials, ontology=None):
         db.execute("DELETE FROM attempt_activity WHERE run_id=? AND case_id=? AND attempt=?", key)
 
 
+def run_case(case, run, settings, credentials, ontology=None):
+    records = [attempt_record(case, attempt) for attempt in range(1, ATTEMPTS + 1)]
+    with journal() as db:
+        db.executemany("INSERT INTO attempt_activity VALUES (?,?,?,?)", [
+            (run["id"], case.id, row["attempt"], json.dumps({**row, "phase": "expectation"}))
+            for row in records
+        ])
+    try:
+        prepared = prepare_expectation(case, settings, credentials)
+    except (Blocked, ValueError, KeyError, TypeError) as exc:
+        with journal() as db:
+            db.executemany("INSERT INTO results VALUES (?,?,?,?)", [
+                (run["id"], case.id, row["attempt"], json.dumps({
+                    **row, "status": "error", "execution_status": "skipped", "observer_status": "skipped",
+                    "preparation_error": str(exc), "detail": str(exc), "expected": reference_for(case),
+                    "seconds": 0, "usage": [], "tool_calls": [],
+                })) for row in records
+            ])
+            db.execute("DELETE FROM attempt_activity WHERE run_id=? AND case_id=?", (run["id"], case.id))
+        return
+    with journal() as db:
+        db.executemany("UPDATE attempt_activity SET payload=? WHERE run_id=? AND case_id=? AND attempt=?", [
+            (json.dumps({**row, **prepared, "phase": "expected_ready"}), run["id"], case.id, row["attempt"])
+            for row in records
+        ])
+    for row in records:
+        record_attempt(case, run, row["attempt"], credentials, ontology, prepared)
+
+
 def run_plan(run, settings, credentials):
     cases = planned_cases(settings.get("track_plan", TRACKS))
     with ThreadPoolExecutor(max_workers=settings.get("parallelism", parallelism())) as pool:
         ontology_cases = [case for case in cases if case.track == "ontology"]
         build = pool.submit(build_ontology, run, credentials) if ontology_cases and settings["ao_enabled"] else None
         pending = []
+
+        def enqueue(case, ontology=None):
+            if settings.get("scoring") == SCORING_VERSION:
+                pending.append(pool.submit(run_case, case, run, settings, credentials, ontology))
+            else:
+                for attempt in range(1, ATTEMPTS + 1):
+                    pending.append(pool.submit(record_attempt, case, run, attempt, credentials, ontology))
+
         try:
             for case in cases:
-                if build and case.track == "ontology":
-                    continue
-                for attempt in range(1, ATTEMPTS + 1):
-                    pending.append(pool.submit(record_attempt, case, run, attempt, credentials))
+                if not build or case.track != "ontology":
+                    enqueue(case)
             if build:
                 ontology = build.result()
                 for case in ontology_cases:
-                    for attempt in range(1, ATTEMPTS + 1):
-                        pending.append(pool.submit(record_attempt, case, run, attempt, credentials, ontology))
+                    enqueue(case, ontology)
             for task in as_completed(pending):
                 task.result()
         except Exception:
@@ -301,7 +371,7 @@ def work():
             credentials = secret_values()
             settings = json.loads(run["settings"])
             if (run["provider"] == "demo" or run["plan"] != VERSION
-                    or settings.get("scoring") not in {SCORING_VERSION, PREVIOUS_OBSERVER_SCORING}):
+                    or settings.get("scoring") not in {SCORING_VERSION, CRITERIA_SCORING, PREVIOUS_OBSERVER_SCORING}):
                 with journal() as db:
                     db.execute("UPDATE runs SET state='interrupted', finished=CURRENT_TIMESTAMP WHERE id=?", (run["id"],))
                 continue

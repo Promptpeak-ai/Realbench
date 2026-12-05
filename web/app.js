@@ -14,7 +14,7 @@ const states = { completed: "ok", running: "active", queued: "warn", evaluating:
   pass: "ok", fail: "bad", blocked: "warn", skipped: "", error: "bad", pending: "", unavailable: "" };
 const stateBadge = value => badge(value, states[value] || "");
 const phases = { preparing: "Preparing input", candidate: "Waiting for candidate", tool: "Running a tool",
-  judge: "Waiting for judge", observer_queue: "Awaiting observation", observer: "Observer reviewing" };
+  expectation: "Preparing expected result", expected_ready: "Expected result ready", judge: "Waiting for judge", observer_queue: "Awaiting observation", observer: "Observer reviewing" };
 const liveStates = ["queued", "running", "evaluating"];
 const caseFilters = new Map();
 
@@ -255,7 +255,9 @@ async function attemptDetail(token, runId, caseId, number, origin) {
         snapshot = next;
         const expected = row.expected || {};
         const actual = row.actual || {};
-        const expectedValue = expected.value ?? expected;
+        const expectedValue = row.preparation_error ? null : expected.outcome ?? expected.value ??
+          (typeof row.expected === "string" ? row.expected : null);
+        const preparation = row.preparation;
         const actualValue = actual.value ?? actual.raw_answer ?? actual.protocol_note ??
           (Object.keys(actual).length ? actual : "Awaiting an answer.");
         const answerAvailable = ["pending", "running"].includes(row.status);
@@ -270,37 +272,47 @@ async function attemptDetail(token, runId, caseId, number, origin) {
                 ${i === row.attempt ? 'aria-current="page"' : ""}>Attempt ${i}</a>`;
             }).join("")}</nav>
           </div>
-          <article class="panel attempt-task"><div class="section-head"><h2>Task</h2>${badge(status, states[row.status] || "")}</div>
-            <p>${e(row.question)}</p>${row.current_tool ? `<p class="mono muted">${e(row.current_tool)}</p>` : ""}</article>
-          <div class="answer-grid">
-            <section class="panel answer-card"><h2>Expected result</h2>
-              <p class="answer-value">${e(displayValue(expectedValue))}</p>${sourceList(expected.sources)}
-              ${expected.accepted_values?.length ? `<p class="muted">Accepted variants: ${e(expected.accepted_values.join(", "))}</p>` : ""}</section>
-            <section class="panel answer-card observed"><h2>Actual result</h2>
-              <p class="answer-value">${e(displayValue(row.wiki_revision ? "Wiki revision " + row.wiki_revision :
-                row.actual ? actualValue : answerAvailable ? "Awaiting an answer." : "No candidate answer recorded."))}</p>
-              ${sourceList(actual.sources)}${actual.wiki_page ? `<details id="wiki-page" class="fold"><summary>${row.wiki_revision ? "Saved wiki page" : "Generated wiki page"}</summary><pre class="preview">${e(actual.wiki_page)}</pre></details>` : ""}
-              ${row.wiki_before ? `<details id="wiki-before" class="fold"><summary>Previous revision</summary><pre class="preview">${e(row.wiki_before)}</pre></details>` : ""}</section>
-          </div>
-          ${row.execution_status ? `<p class="report-meta">Execution ${stateBadge(row.execution_status)} · Observer ${stateBadge(row.observer_status)}</p>` : ""}
-          ${row.judge || row.review || row.detail || row.score_checks ? `<section class="panel top-gap verdict-panel"><h2>Evaluation</h2>
-            <p>${e(row.judge?.reason || row.review?.reason || row.detail || "Recorded checks")}</p>
-            ${row.judge || row.review ? `<p class="muted">${e((row.judge || row.review).model)}</p>` : ""}
-            ${row.judge?.checks ? `<details id="judge-criteria" class="fold"><summary>Observer criteria</summary><ul>${Object.entries(row.judge.checks).map(([name, check]) =>
-              `<li><strong>${e(name)} · ${check.pass === null ? "unverified" : check.pass ? "pass" : "fail"}</strong>
-                <p>${e(check.reason)}</p>${check.evidence ? `<blockquote>${e(check.evidence)}</blockquote>` : ""}</li>`).join("")}</ul></details>` : ""}
-            ${row.score_checks ? `<ul class="source-list">${Object.entries(row.score_checks).map(([name, ok]) =>
-              `<li>${e(name)}: ${ok ? "pass" : "fail"}</li>`).join("")}</ul>` : ""}</section>` : ""}
-          <section class="panel top-gap attempt-evidence"><h2>Execution details</h2>
-            ${typeof row.seconds === "number" ? `<p class="mono muted">${e(row.seconds)} s execution · ${traces.length} tool calls
-              ${typeof row.observer_seconds === "number" ? `· ${e(row.observer_seconds)} s observation` : ""}</p>` : ""}
-            <details id="model-input" class="fold"><summary>Candidate input · first request</summary>
-              ${row.input ? `<pre class="preview">${e(row.input)}</pre>` : '<p class="muted">No request captured for this attempt.</p>'}</details>
-            ${traces.map((call, index) => `<details id="tool-${index}" class="fold"><summary>${index + 1}. ${e(call.tool)}</summary>
-              <h3>Arguments</h3><pre class="preview">${e(displayValue(call.arguments))}</pre>
-              <h3>Tool response</h3><pre class="preview">${e(displayValue(call.result))}</pre></details>`).join("")}
-            ${row.usage?.length ? `<details id="model-usage" class="fold"><summary>Model usage</summary><pre class="preview">${e(displayValue(row.usage))}</pre></details>` : ""}
-          </section><p id="notice" class="notice" role="status" hidden></p>`;
+          <article class="panel attempt-task"><div class="section-head"><h2>Case progress</h2>${badge(status, states[row.status] || "")}</div>
+            <details id="case-analysis" class="fold"><summary id="case-analysis-toggle">1. Case analysis</summary>
+              <p>${e(row.question)}</p>
+              ${preparation ? `<p>${e(preparation.analysis)}</p>
+                <details id="reference-inputs" class="fold"><summary id="reference-inputs-toggle">Observer input and source data</summary>
+                  <pre class="preview">${e(displayValue(preparation.inputs))}</pre></details>`
+                : `<p class="muted">${e(row.preparation_error || (liveStates.includes(row.status) || row.status === "pending"
+                  ? "Waiting for Observer analysis." : "No separate case analysis was recorded."))}</p>`}
+            </details>
+            <details id="expected-result" class="fold"><summary id="expected-result-toggle">2. Expected result</summary>
+              <p class="answer-value">${e(displayValue(expectedValue ?? (row.preparation_error ? "Preparation failed." : "Awaiting the expected result.")))}</p>
+              ${sourceList(expected.sources)}
+              ${expected.accepted_values?.length ? `<p class="muted">Accepted variants: ${e(expected.accepted_values.join(", "))}</p>` : ""}
+              ${preparation ? `<p class="muted">${row.reused ? "Reused reference" : "Prepared before execution"} · ${e(preparation.model)}</p>` : ""}
+            </details>
+            <details id="test-execution" class="fold"><summary id="test-execution-toggle">3. Test execution</summary>
+              <p class="answer-value">${!actual.wiki_page ? e(displayValue(row.actual ? actualValue :
+                answerAvailable ? "Awaiting an answer." : "No candidate answer recorded.")) : e("Saved wiki revision " + (row.wiki_revision ?? ""))}</p>
+              ${sourceList(actual.sources)}
+              ${actual.wiki_page ? `<details id="wiki-page" class="fold"><summary>Saved wiki page</summary><pre class="preview">${e(actual.wiki_page)}</pre></details>` : ""}
+              ${row.wiki_before ? `<details id="wiki-before" class="fold"><summary>Previous revision</summary><pre class="preview">${e(row.wiki_before)}</pre></details>` : ""}
+              ${typeof row.seconds === "number" ? `<p class="mono muted">${e(row.seconds)} s execution · ${traces.length} tool calls</p>` : ""}
+              ${row.current_tool ? `<p class="mono muted">${e(row.current_tool)}</p>` : ""}
+              <details id="model-input" class="fold"><summary>Candidate input · first request</summary>
+                ${row.input ? `<pre class="preview">${e(row.input)}</pre>` : '<p class="muted">No request captured for this attempt.</p>'}</details>
+              ${traces.map((call, index) => `<details id="tool-${index}" class="fold"><summary>${index + 1}. ${e(call.tool)}</summary>
+                <h3>Arguments</h3><pre class="preview">${e(displayValue(call.arguments))}</pre>
+                <h3>Tool response</h3><pre class="preview">${e(displayValue(call.result))}</pre></details>`).join("")}
+            </details>
+            <details id="comparison" class="fold"><summary id="comparison-toggle">4. Comparison and verdict</summary>
+              ${row.execution_status ? `<p class="report-meta">Execution ${stateBadge(row.execution_status)} · Observer ${stateBadge(row.observer_status)}</p>` : ""}
+              <p>${e(row.judge?.reason || row.review?.reason || row.detail || (row.score_checks ? "Recorded checks" : "Awaiting comparison."))}</p>
+              ${row.judge || row.review ? `<p class="muted">${e((row.judge || row.review).model)}</p>` : ""}
+              ${row.judge?.checks ? `<details id="judge-criteria" class="fold"><summary>Observer criteria</summary><ul>${Object.entries(row.judge.checks).map(([name, check]) =>
+                `<li><strong>${e(name)} · ${check.pass === null ? "unverified" : check.pass ? "pass" : "fail"}</strong>
+                  <p>${e(check.reason)}</p>${check.evidence ? `<blockquote>${e(check.evidence)}</blockquote>` : ""}</li>`).join("")}</ul></details>` : ""}
+              ${row.score_checks ? `<ul class="source-list">${Object.entries(row.score_checks).map(([name, ok]) =>
+                `<li>${e(name)}: ${ok ? "pass" : "fail"}</li>`).join("")}</ul>` : ""}
+              ${row.usage?.length ? `<details id="model-usage" class="fold"><summary>Model usage</summary><pre class="preview">${e(displayValue(row.usage))}</pre></details>` : ""}
+            </details>
+          </article><p id="notice" class="notice" role="status" hidden></p>`;
         for (const id of open) {
           const detail = document.getElementById(id);
           if (detail) detail.open = true;

@@ -59,6 +59,9 @@ def initialize_journal():
               finished TEXT, state TEXT NOT NULL, provider TEXT NOT NULL, model TEXT NOT NULL,
               plan TEXT NOT NULL, total INTEGER NOT NULL, settings TEXT NOT NULL
             );
+            CREATE TABLE IF NOT EXISTS case_expectations (
+              signature TEXT PRIMARY KEY, payload TEXT NOT NULL
+            );
             CREATE TABLE IF NOT EXISTS results (
               run_id TEXT NOT NULL REFERENCES runs(id), case_id TEXT NOT NULL, attempt INTEGER NOT NULL,
               payload TEXT NOT NULL, PRIMARY KEY (run_id, case_id, attempt)

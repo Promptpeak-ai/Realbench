@@ -39,14 +39,19 @@ class FixtureProvider(BaseHTTPRequestHandler):
         prompt = request["messages"][0]["content"]
         if model == "fixture-judge":
             payload = json.loads(prompt.split("\n", 1)[1])
-            checks = {}
-            for key, instruction in payload["criteria"].items():
-                passing = "starting_page" in payload
-                quote = [next(reversed(payload["observed_output"]))] if passing else []
-                if passing and instruction.startswith("Audit the exact assertion at "):
-                    quote = [instruction.split(" at ", 1)[1].split(" ", 1)[0]]
-                checks[key] = {"pass": passing, "reason": "Fixture criterion.", "evidence": quote}
-            answer = json.dumps({"checks": checks})
+            if prompt.startswith("Prepare the expected business result"):
+                facts = payload["reference_facts"]
+                answer = json.dumps({"analysis": f"Reference source: {', '.join(facts['sources'])}.",
+                                     "outcome": f"Expected: {facts['value']}."})
+            else:
+                checks = {}
+                for key, instruction in payload["criteria"].items():
+                    passing = "starting_page" in payload
+                    quote = [next(reversed(payload["observed_output"]))] if passing else []
+                    if passing and instruction.startswith("Audit the exact assertion at "):
+                        quote = [instruction.split(" at ", 1)[1].split(" ", 1)[0]]
+                    checks[key] = {"pass": passing, "reason": "Fixture criterion.", "evidence": quote}
+                answer = json.dumps({"checks": checks})
         elif model == "fixture-candidate":
             if prompt.startswith("You are editing a business wiki."):
                 previous, new = prompt.split("Starting page:\n", 1)[1].split("\n\nNew document ", 1)

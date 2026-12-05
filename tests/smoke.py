@@ -20,7 +20,7 @@ def api(path, body=None):
 meta = api("meta")
 assert set(meta["tracks"]) == {"sql", "ontology", "ingest", "retrieve"}
 assert meta["cases"] == 80
-assert meta["scoring"] == "observer-v3"
+assert meta["scoring"] == "observer-v4"
 assert "local" in meta["configured_providers"]
 assert "demo" not in meta["configured_providers"]
 assert {model["id"] for model in api("models?provider=local")["models"]} == {"fixture-candidate", "fixture-judge"}
@@ -58,19 +58,22 @@ assert api("data/sql/shipment_lines")["total"] == 500
 id = api("runs", {"provider": "local", "model": "fixture-candidate",
                   "judge_provider": "local", "judge_model": "fixture-judge"})["id"]
 running = None
+preparing = None
 observing = None
 for _ in range(600):
     run = api("runs/" + id + "?detail=summary&attempts=1")
     assert len(run["attempts"]) == run["total"]
+    if not preparing:
+        preparing = next((attempt for attempt in run["attempts"] if attempt["phase"] == "expectation"), None)
     if not running:
-        running = next((attempt for attempt in run["attempts"] if attempt["status"] == "running"), None)
+        running = next((attempt for attempt in run["attempts"] if attempt["phase"] == "candidate"), None)
     if not observing:
         observing = next((attempt for attempt in run["attempts"] if attempt["status"] == "evaluating"), None)
     if run["state"] == "completed":
         break
     time.sleep(0.1)
 assert run["state"] == "completed", run["state"]
-assert running and running["phase"] in {"preparing", "candidate", "judge"}
+assert preparing and running
 assert observing and observing["phase"] in {"observer", "observer_queue"}
 assert "results" not in run
 run = api("runs/" + id)
@@ -80,7 +83,11 @@ assert attempt["question"] in attempt["input"]
 assert attempt["expected"]["value"] and "[INC-114]" in attempt["actual"]["wiki_page"]
 assert attempt["wiki_revision"] == 1 and attempt["wiki_before"]
 assert (attempt["execution_status"], attempt["observer_status"]) == ("executed", "completed")
-assert attempt["judge"]["checks"]["source:INC-114"]["pass"] is True
+assert attempt["judge"]["pass"] is True
+assert attempt["preparation"]["analysis"] == "Reference source: INC-114."
+assert attempt["expected"]["outcome"] == "Expected: C-318."
+assert attempt["expected"] == api(f"runs/{id}/attempts/IN-00/2")["expected"]
+assert attempt["expected"]["outcome"] not in attempt["input"]
 assert run["scoring"] == meta["scoring"]
 assert (run["judge_provider"], run["judge_model"]) == ("local", "fixture-judge")
 assert run["done"] == run["total"] == meta["cases"] * meta["attempts"]
@@ -91,11 +98,11 @@ for area in run["summary"]:
     assert area["stable"] == (20 if area["track"] == "ingest" else 0)
 for result in run["results"]:
     if result["status"] == "pass":
-        assert all(check["pass"] for check in result["judge"]["checks"].values())
+        assert result["judge"]["pass"]
         assert result["usage"][-1]["role"] == "judge"
         assert "score_checks" not in result
 report = read("/api/runs/" + id + "/report.md")
-assert b"Judge: local / fixture-judge" in report and b"preserve:1" in report
+assert b"Judge: local / fixture-judge" in report and b"Case analysis" in report
 assert any(row["id"] == id for row in api("runs"))
 if os.getenv("GITHUB_OUTPUT"):
     with open(os.environ["GITHUB_OUTPUT"], "a") as output:

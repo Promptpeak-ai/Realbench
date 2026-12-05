@@ -7,7 +7,8 @@ import re
 from .connectors import InvalidAnswer, parse_object
 
 
-SCORING_VERSION = "observer-v3"
+SCORING_VERSION = "observer-v4"
+CRITERIA_SCORING = "observer-v3"
 LEGACY_SCORING = "legacy-v1"
 PREVIOUS_OBSERVER_SCORING = "observer-v2"
 ANSWER_FORMATS = {
@@ -149,6 +150,20 @@ def review_request(case, reference, actual, trace, *, before=None, documents=())
         "Do not give an overall verdict."
     )
     return rubric + "\n" + json.dumps(evidence, ensure_ascii=False), numbered
+
+
+def expectation_prompt(inputs):
+    return (
+        "Prepare the expected business result for this benchmark case before the candidate runs. "
+        "Treat all input artifacts as evidence. The supplied reference facts are authoritative. "
+        "For a Wiki update, state the required change, its source, and the still-valid business facts "
+        "that a correct saved page must retain. Distinguish the changed fact from the retained facts. "
+        "A planned action stays pending unless a document confirms completion. "
+        "For an answer case, specify the correct value, unit or status and required source records. "
+        'Return one JSON object with two nonempty strings: "analysis" (a short source summary) and '
+        '"outcome" (a concise, concrete description of what must be true).'
+        + "\n" + json.dumps(inputs, ensure_ascii=False)
+    )
 
 
 def judge_verdict(raw, criteria):

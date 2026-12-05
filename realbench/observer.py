@@ -8,7 +8,7 @@ from .connectors import Blocked, InvalidAnswer, model_completion
 from .corpus import CASES
 from .runner import parallelism, reference_for, wiki_input
 from .scoring import (
-    PREVIOUS_OBSERVER_SCORING, judge_verdict, review_request,
+    PREVIOUS_OBSERVER_SCORING, SCORING_VERSION, judge_verdict, review_request,
     v2_judge_prompt, v2_judge_verdict, v2_wiki_judge_prompt,
 )
 from .storage import close_evaluated_run, journal, secret_values
@@ -31,27 +31,28 @@ def stored_wiki(key, revision):
 def evaluate(step, settings, credentials, key):
     result = dict(step)
     case = CASES_BY_ID[result["id"]]
-    reference = result["expected"] = reference_for(case)
+    reference = result.setdefault("expected", reference_for(case))
     result["execution_status"] = result["status"]
     if result["status"] != "executed":
         result["observer_status"] = "skipped"
         return result
     started = time.monotonic()
-    v2 = settings.get("scoring") == PREVIOUS_OBSERVER_SCORING
+    scoring = settings.get("scoring")
+    v2 = scoring == PREVIOUS_OBSERVER_SCORING
+    v4 = scoring == SCORING_VERSION
     try:
+        before, documents = None, ()
         if case.track == "ingest":
             before, page = stored_wiki(key, result["wiki_revision"])
-            _, documents = wiki_input(case)
+            documents = (result["preparation"]["inputs"]["incoming_documents"] if v4 else wiki_input(case)[1])
             result.update(actual={"wiki_page": page}, wiki_before=before)
-            if v2:
-                prompt = v2_wiki_judge_prompt(case, reference, before, page, documents)
-            else:
-                prompt, criteria = review_request(case, reference, result["actual"], [],
-                                                  before=before, documents=documents)
+        if v2 and before is not None:
+            prompt = v2_wiki_judge_prompt(case, reference, before, page, documents)
         elif v2:
             prompt = v2_judge_prompt(case, reference, result["actual"], result["tool_calls"], [])
         else:
-            prompt, criteria = review_request(case, reference, result["actual"], result["tool_calls"])
+            prompt, criteria = review_request(case, reference, result["actual"], result["tool_calls"],
+                                              before=before, documents=documents)
         provider, model = settings["judge_provider"], settings["judge_model"]
         raw, usage = model_completion(provider, model, prompt, credentials, max_tokens=1300 if v2 else 2600)
         result["usage"] = [*result["usage"], {**usage, "role": "judge"}]

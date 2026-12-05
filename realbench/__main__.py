@@ -74,6 +74,9 @@ def report(run):
         detail = row.get("detail", row.get("actual", {}))
         lines.append(f"- **{row['id']} / {row['attempt']}** {row['status']} · {row['seconds']} s · {tokens} tokens. "
                      f"Expected: {safe(row['expected'])}. Observed: {safe(detail)}")
+        if preparation := row.get("preparation"):
+            lines.append(f"  - Case analysis ({safe(preparation['provider'])}/{safe(preparation['model'])}): "
+                         f"{safe(preparation['analysis'])}")
         if "observer_status" in row:
             lines.append(f"  - Execution: {safe(row['execution_status'])}. Observer: {safe(row['observer_status'])}.")
         if "wiki_revision" in row:
@@ -178,7 +181,8 @@ def get_attempt(id, case_id, number):
         if not case or not 1 <= number <= ATTEMPTS:
             raise KeyError(case_id)
         attempt = {**attempt_record(case, number), "status": "pending" if live else "unavailable"}
-    if "expected" not in attempt and run["plan"] == VERSION and case_id in observer.CASES_BY_ID:
+    if ("expected" not in attempt and run["plan"] == VERSION
+            and json.loads(run["settings"]).get("scoring") != SCORING_VERSION and case_id in observer.CASES_BY_ID):
         attempt["expected"] = reference_for(observer.CASES_BY_ID[case_id])
     return {**attempt, "run_state": run["state"], "provider": run["provider"], "model": run["model"],
             "track_label": LABELS.get(attempt["track"], attempt["track"])}
