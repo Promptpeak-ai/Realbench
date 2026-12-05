@@ -21,6 +21,12 @@ class ObserverTests(unittest.TestCase):
         case = next(case for case in CASES if case.id == "IN-01")
         run = {"id": "run", "provider": "local", "model": "candidate", "settings": json.dumps(self.settings)}
         page = "# Delivery notes\n\nDispatch confirmed the date [EM-CR-1043-R1]."
+
+        def judge(provider, model, prompt, credentials, **kwargs):
+            payload = json.loads(prompt.split("\n", 1)[1])
+            checks = {key: {"pass": False, "reason": "Test verdict.", "evidence": []}
+                      for key in payload["criteria"]}
+            return json.dumps({"checks": checks}), self.usage
         key = (run["id"], case.id, 1)
         with TemporaryDirectory() as temporary, patch("realbench.storage.ROOT", Path(temporary)):
             initialize_journal()
@@ -34,10 +40,11 @@ class ObserverTests(unittest.TestCase):
                 self.assertEqual(db.execute("SELECT COUNT(*) FROM results").fetchone()[0], 0)
             item = claim()
             with patch("realbench.observer.model_completion",
-                       return_value=('{"pass":true,"reason":"The saved correction is cited."}', self.usage)) as model:
+                       side_effect=judge) as model:
                 process(item)
             prompt = model.call_args.args[2]
-            self.assertIn("saved_page", prompt)
+            self.assertIn("Dispatch confirmed the date [EM-CR-1043-R1].",
+                          json.loads(prompt.split("\n", 1)[1])["observed_output"].values())
             self.assertIn("Dispatch confirmed the date", prompt)
             self.assertNotIn("Later change", prompt)
             with journal() as db:
@@ -47,6 +54,7 @@ class ObserverTests(unittest.TestCase):
             self.assertEqual(result["actual"]["wiki_page"], page)
             self.assertEqual((result["execution_status"], result["observer_status"]), ("executed", "completed"))
             self.assertEqual(result["wiki_revision"], 1)
+            self.assertIn("changes", result["judge"]["checks"])
 
     def test_invalid_judge_is_a_separate_error_after_candidate_execution(self):
         case = next(case for case in CASES if case.track == "retrieve")
@@ -67,3 +75,14 @@ class ObserverTests(unittest.TestCase):
                                   self.settings, {}, ("run", case.id, 1))
             self.assertEqual(result["observer_status"], "error")
             model.assert_not_called()
+
+    def test_existing_v2_observation_uses_original_contract(self):
+        case = next(case for case in CASES if case.track == "retrieve")
+        step = {**attempt_record(case, 1), "status": "executed", "actual": {"raw_answer": "A reply"},
+                "usage": [], "tool_calls": []}
+        settings = {**self.settings, "scoring": "observer-v2"}
+        with patch("realbench.observer.model_completion",
+                   return_value=('{"pass":true,"reason":"Historical verdict."}', self.usage)):
+            result = evaluate(step, settings, {}, ("run", case.id, 1))
+        self.assertEqual(result["status"], "pass")
+        self.assertNotIn("checks", result["judge"])

@@ -286,6 +286,9 @@ async function attemptDetail(token, runId, caseId, number, origin) {
           ${row.judge || row.review || row.detail || row.score_checks ? `<section class="panel top-gap verdict-panel"><h2>Evaluation</h2>
             <p>${e(row.judge?.reason || row.review?.reason || row.detail || "Recorded checks")}</p>
             ${row.judge || row.review ? `<p class="muted">${e((row.judge || row.review).model)}</p>` : ""}
+            ${row.judge?.checks ? `<details id="judge-criteria" class="fold"><summary>Observer criteria</summary><ul>${Object.entries(row.judge.checks).map(([name, check]) =>
+              `<li><strong>${e(name)} · ${check.pass === null ? "unverified" : check.pass ? "pass" : "fail"}</strong>
+                <p>${e(check.reason)}</p>${check.evidence ? `<blockquote>${e(check.evidence)}</blockquote>` : ""}</li>`).join("")}</ul></details>` : ""}
             ${row.score_checks ? `<ul class="source-list">${Object.entries(row.score_checks).map(([name, ok]) =>
               `<li>${e(name)}: ${ok ? "pass" : "fail"}</li>`).join("")}</ul>` : ""}</section>` : ""}
           <section class="panel top-gap attempt-evidence"><h2>Execution details</h2>

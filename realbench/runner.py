@@ -9,7 +9,7 @@ import time
 
 from .connectors import Blocked, InvalidAnswer, MCP, RunOntology, model_completion, parse_object, request
 from .corpus import CASES, DOCS, LABELS, TABLES, TRACKS, VERSION, WIKI
-from .scoring import ANSWER_FORMATS, SCORING_VERSION
+from .scoring import ANSWER_FORMATS, PREVIOUS_OBSERVER_SCORING, SCORING_VERSION
 from .storage import close_evaluated_run, journal, query_warehouse, secret_values
 from . import provision
 
@@ -300,7 +300,8 @@ def work():
         try:
             credentials = secret_values()
             settings = json.loads(run["settings"])
-            if run["provider"] == "demo" or settings.get("scoring") != SCORING_VERSION or run["plan"] != VERSION:
+            if (run["provider"] == "demo" or run["plan"] != VERSION
+                    or settings.get("scoring") not in {SCORING_VERSION, PREVIOUS_OBSERVER_SCORING}):
                 with journal() as db:
                     db.execute("UPDATE runs SET state='interrupted', finished=CURRENT_TIMESTAMP WHERE id=?", (run["id"],))
                 continue

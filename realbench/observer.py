@@ -7,7 +7,10 @@ import time
 from .connectors import Blocked, InvalidAnswer, model_completion
 from .corpus import CASES
 from .runner import parallelism, reference_for, wiki_input
-from .scoring import judge_prompt, judge_verdict, wiki_judge_prompt
+from .scoring import (
+    PREVIOUS_OBSERVER_SCORING, judge_verdict, review_request,
+    v2_judge_prompt, v2_judge_verdict, v2_wiki_judge_prompt,
+)
 from .storage import close_evaluated_run, journal, secret_values
 
 CASES_BY_ID = {case.id: case for case in CASES}
@@ -34,18 +37,25 @@ def evaluate(step, settings, credentials, key):
         result["observer_status"] = "skipped"
         return result
     started = time.monotonic()
+    v2 = settings.get("scoring") == PREVIOUS_OBSERVER_SCORING
     try:
         if case.track == "ingest":
             before, page = stored_wiki(key, result["wiki_revision"])
             _, documents = wiki_input(case)
             result.update(actual={"wiki_page": page}, wiki_before=before)
-            prompt = wiki_judge_prompt(case, reference, before, page, documents)
+            if v2:
+                prompt = v2_wiki_judge_prompt(case, reference, before, page, documents)
+            else:
+                prompt, criteria = review_request(case, reference, result["actual"], [],
+                                                  before=before, documents=documents)
+        elif v2:
+            prompt = v2_judge_prompt(case, reference, result["actual"], result["tool_calls"], [])
         else:
-            prompt = judge_prompt(case, reference, result["actual"], result["tool_calls"], [])
+            prompt, criteria = review_request(case, reference, result["actual"], result["tool_calls"])
         provider, model = settings["judge_provider"], settings["judge_model"]
-        raw, usage = model_completion(provider, model, prompt, credentials)
+        raw, usage = model_completion(provider, model, prompt, credentials, max_tokens=1300 if v2 else 2600)
         result["usage"] = [*result["usage"], {**usage, "role": "judge"}]
-        verdict = judge_verdict(raw)
+        verdict = v2_judge_verdict(raw) if v2 else judge_verdict(raw, criteria)
         result.update(status="pass" if verdict["pass"] else "fail", observer_status="completed",
                       judge={"provider": provider, "model": model, **verdict})
     except (Blocked, InvalidAnswer) as exc:

@@ -85,6 +85,10 @@ def report(run):
         if judge:
             lines.append(f"  - Judge ({safe(judge['provider'])}/{safe(judge['model'])}): "
                          f"{'pass' if judge['pass'] else 'fail'}. {safe(judge['reason'])}")
+            for name, criterion in judge.get("checks", {}).items():
+                status = {True: "pass", False: "fail", None: "unverified"}[criterion["pass"]]
+                quote = f" Evidence: {safe(criterion['evidence'])}" if criterion["evidence"] else ""
+                lines.append(f"    - {safe(name)} · {status}. {safe(criterion['reason'])}{quote}")
         review = row.get("review")
         if review:
             lines.append(f"  - Historical review ({safe(review['provider'])}/{safe(review['model'])}): "

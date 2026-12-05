@@ -20,7 +20,7 @@ def api(path, body=None):
 meta = api("meta")
 assert set(meta["tracks"]) == {"sql", "ontology", "ingest", "retrieve"}
 assert meta["cases"] == 80
-assert meta["scoring"] == "observer-v2"
+assert meta["scoring"] == "observer-v3"
 assert "local" in meta["configured_providers"]
 assert "demo" not in meta["configured_providers"]
 assert {model["id"] for model in api("models?provider=local")["models"]} == {"fixture-candidate", "fixture-judge"}
@@ -77,23 +77,25 @@ run = api("runs/" + id)
 attempt = api(f"runs/{id}/attempts/IN-00/1")
 assert attempt["status"] == "pass"
 assert attempt["question"] in attempt["input"]
-assert attempt["expected"]["value"] and attempt["actual"]["wiki_page"] == "# Fixture wiki\n\nSaved from the candidate."
+assert attempt["expected"]["value"] and "[INC-114]" in attempt["actual"]["wiki_page"]
 assert attempt["wiki_revision"] == 1 and attempt["wiki_before"]
 assert (attempt["execution_status"], attempt["observer_status"]) == ("executed", "completed")
-assert attempt["judge"]["reason"] == "Fixture verdict"
+assert attempt["judge"]["checks"]["source:INC-114"]["pass"] is True
 assert run["scoring"] == meta["scoring"]
 assert (run["judge_provider"], run["judge_model"]) == ("local", "fixture-judge")
 assert run["done"] == run["total"] == meta["cases"] * meta["attempts"]
 assert run["execution_done"] == run["total"] and run["observer_pending"] == 0
 assert {area["track"] for area in run["summary"]} == set(meta["tracks"])
 for area in run["summary"]:
-    assert area["stable"] == area["eligible"] == 20
+    assert area["eligible"] == 20
+    assert area["stable"] == (20 if area["track"] == "ingest" else 0)
 for result in run["results"]:
     if result["status"] == "pass":
-        assert result["judge"]["reason"] == "Fixture verdict"
+        assert all(check["pass"] for check in result["judge"]["checks"].values())
         assert result["usage"][-1]["role"] == "judge"
         assert "score_checks" not in result
-assert b"Judge: local / fixture-judge" in read("/api/runs/" + id + "/report.md")
+report = read("/api/runs/" + id + "/report.md")
+assert b"Judge: local / fixture-judge" in report and b"preserve:1" in report
 assert any(row["id"] == id for row in api("runs"))
 if os.getenv("GITHUB_OUTPUT"):
     with open(os.environ["GITHUB_OUTPUT"], "a") as output:

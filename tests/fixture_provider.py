@@ -36,12 +36,25 @@ class FixtureProvider(BaseHTTPRequestHandler):
             return
         request = json.loads(self.rfile.read(int(self.headers["Content-Length"])))
         model = request["model"]
+        prompt = request["messages"][0]["content"]
         if model == "fixture-judge":
-            answer = json.dumps({"pass": True, "reason": "Fixture verdict"})
+            payload = json.loads(prompt.split("\n", 1)[1])
+            checks = {}
+            for key, instruction in payload["criteria"].items():
+                passing = "starting_page" in payload
+                quote = [next(reversed(payload["observed_output"]))] if passing else []
+                if passing and instruction.startswith("Audit the exact assertion at "):
+                    quote = [instruction.split(" at ", 1)[1].split(" ", 1)[0]]
+                checks[key] = {"pass": passing, "reason": "Fixture criterion.", "evidence": quote}
+            answer = json.dumps({"checks": checks})
         elif model == "fixture-candidate":
-            prompt = request["messages"][0]["content"]
-            answer = "# Fixture wiki\n\nSaved from the candidate." if prompt.startswith("You are editing a business wiki.") \
-                else json.dumps({"value": "Fixture answer", "sources": []})
+            if prompt.startswith("You are editing a business wiki."):
+                previous, new = prompt.split("Starting page:\n", 1)[1].split("\n\nNew document ", 1)
+                source, content = new.split(" · ", 1)
+                body = content.split("\n", 1)[1]
+                answer = f"{previous}\n\n{body} [{source}]"
+            else:
+                answer = json.dumps({"value": "Fixture answer", "sources": []})
         else:
             self.send_error(400)
             return
