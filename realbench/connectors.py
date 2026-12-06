@@ -42,13 +42,6 @@ def compatible_endpoint(provider, credentials):
     return base.rstrip("/"), {"Authorization": f"Bearer {key}"} if key else {}
 
 
-def routing_upstream():
-    upstream = os.getenv("OPENROUTER_UPSTREAM")
-    if not upstream:
-        raise Blocked("Set OPENROUTER_UPSTREAM for reproducible routing")
-    return upstream
-
-
 def anthropic_headers(credentials):
     key = credentials.get("ANTHROPIC_API_KEY")
     if not key:
@@ -97,8 +90,10 @@ def list_models(provider, credentials):
         base, headers = compatible_endpoint(provider, credentials)
         suffix = "/models"
         if provider == "openrouter":
-            suffix += "?" + urlencode({"providers": routing_upstream(), "input_modalities": "text",
-                                        "output_modalities": "text"})
+            filters = {"input_modalities": "text", "output_modalities": "text"}
+            if upstream := os.getenv("OPENROUTER_UPSTREAM"):
+                filters["providers"] = upstream
+            suffix += "?" + urlencode(filters)
         rows = json.loads(request(base + suffix, headers=headers, timeout=12)[1])["data"]
 
     if not isinstance(rows, list):
@@ -156,11 +151,22 @@ def model_turn(provider, model, messages, credentials, *, tools=(), max_tokens=2
             for tool in tools
         ]
     if provider == "openrouter":
-        upstream = routing_upstream()
-        payload["provider"] = {"order": [upstream], "only": [upstream], "allow_fallbacks": False}
+        routing = {}
+        if upstream := os.getenv("OPENROUTER_UPSTREAM"):
+            routing.update(order=[upstream], only=[upstream], allow_fallbacks=False)
         if tools:
-            payload["provider"]["require_parameters"] = True
-    _, raw = request(base + "/chat/completions", payload, headers)
+            routing["require_parameters"] = True
+        if routing:
+            payload["provider"] = routing
+    try:
+        _, raw = request(base + "/chat/completions", payload, headers)
+    except Blocked as exc:
+        cause = exc.__cause__
+        if tools and provider == "openrouter" and isinstance(cause, HTTPError) and cause.code == 404:
+            error_body = cause.read(4096).lower()
+            if b"no endpoints found that support tool use" in error_body:
+                raise Blocked("OpenRouter has no compatible endpoint for native tool calling on this model") from exc
+        raise
     reply = json.loads(raw)
     usage = reply.get("usage") or {}
     return reply["choices"][0]["message"], {

@@ -31,6 +31,15 @@ class CatalogTests(unittest.TestCase):
         self.assertEqual(models, [{"id": "openai/gpt-4.1-mini",
                                    "label": "GPT-4.1 Mini · openai/gpt-4.1-mini"}])
 
+    @patch.dict("os.environ", {"OPENROUTER_UPSTREAM": ""})
+    def test_router_catalog_needs_no_upstream_setting(self):
+        rows = [{"id": "vendor/new-model"}]
+        with patch("realbench.connectors.request", return_value=self.respond(rows)) as call:
+            models = list_models("openrouter", {"OPENROUTER_API_KEY": "test-key"})
+        params = parse_qs(urlsplit(call.call_args.args[0]).query)
+        self.assertNotIn("providers", params)
+        self.assertEqual(models[0]["id"], "vendor/new-model")
+
     def test_anthropic_follows_model_catalog_pagination(self):
         first = self.respond([{"id": "claude-a", "display_name": "A"}], has_more=True, last_id="claude-a")
         second = self.respond([{"id": "claude-b", "display_name": "B"}], has_more=False)

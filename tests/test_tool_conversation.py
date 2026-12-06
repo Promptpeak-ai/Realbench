@@ -1,11 +1,13 @@
 """Verify native tool requests and continuation messages for each provider API."""
 
 from copy import deepcopy
+from io import BytesIO
 import json
 import unittest
 from unittest.mock import patch
+from urllib.error import HTTPError
 
-from realbench.connectors import ToolConversation, text_tool
+from realbench.connectors import Blocked, ToolConversation, text_tool
 
 
 class ToolConversationTests(unittest.TestCase):
@@ -20,6 +22,21 @@ class ToolConversationTests(unittest.TestCase):
 
     def test_anthropic_matches_results_to_each_call(self):
         self.check_provider("anthropic")
+
+    @patch.dict("os.environ", {"OPENROUTER_UPSTREAM": ""})
+    def test_openrouter_without_a_pin_requires_tool_support(self):
+        conversation = ToolConversation("openrouter", "vendor/new-model", "Look up a record",
+                                        {"OPENROUTER_API_KEY": "test-key"}, [self.tool])
+        error = HTTPError("https://openrouter.ai/api/v1/chat/completions", 404, "", None,
+                          BytesIO(b'{"error":{"message":"No endpoints found that support tool use."}}'))
+
+        def send(url, payload, headers):
+            self.assertEqual(payload["provider"], {"require_parameters": True})
+            raise Blocked("Upstream HTTP 404") from error
+
+        with patch("realbench.connectors.request", side_effect=send):
+            with self.assertRaisesRegex(Blocked, "no compatible endpoint for native tool calling"):
+                conversation.complete()
 
     def check_provider(self, provider):
         sent = []

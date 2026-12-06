@@ -56,6 +56,10 @@ def report(run):
     for track in run["summary"]:
         lines.append("| " + " | ".join(str(track[key]) for key in
                      ("label", "stable", "eligible", "planned", "fail", "skipped", "blocked", "error")) + " |")
+    upstreams = sorted({item["upstream"] for row in run["results"] for item in row["usage"]
+                        if item.get("upstream") and item.get("role") != "judge"})
+    if upstreams:
+        lines[2:2] = [f"Candidate inference providers: {safe(', '.join(upstreams))}", ""]
     build = run.get("ontology")
     if build:
         coverage = build.get("coverage", {})
