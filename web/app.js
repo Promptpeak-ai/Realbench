@@ -27,7 +27,7 @@ async function api(path, body) {
 }
 
 function heading(title, description) {
-  return `<header class="page-heading"><div class="mast"><span>CRONUS</span><span class="mono">${e(meta.version)}</span></div>
+  return `<header class="page-heading"><div class="mast"><span class="mono">${e(meta.version)}</span></div>
     <h1>${e(title)}</h1><p class="lead">${e(description)}</p></header>`;
 }
 
@@ -240,6 +240,62 @@ function sourceList(values) {
     ? `<ul class="source-list" aria-label="Source IDs">${values.map(value => `<li>${e(value)}</li>`).join("")}</ul>` : "";
 }
 
+function attemptStages(row, title) {
+  const expected = row.expected || {};
+  const actual = row.actual || {};
+  const expectedValue = row.preparation_error ? null : expected.outcome ?? expected.value ??
+    (typeof row.expected === "string" ? row.expected : null);
+  const preparation = row.preparation;
+  const actualValue = actual.value ?? actual.raw_answer ?? actual.protocol_note ??
+    (Object.keys(actual).length ? actual : "Awaiting an answer.");
+  const answerAvailable = ["pending", "running"].includes(row.status);
+  const status = liveStates.includes(row.status) ? (phases[row.phase] || row.status) :
+    row.status === "unavailable" ? "No result" : row.status;
+  const traces = row.tool_calls || [];
+  return `<article class="panel attempt-task"><div class="section-head"><h2 tabindex="-1">${e(title)}</h2>${badge(status, states[row.status] || "")}</div>
+    <details id="case-analysis" class="fold"><summary id="case-analysis-toggle">1. Case analysis</summary>
+      <p>${e(row.question)}</p>
+      ${preparation ? `<p>${e(preparation.analysis)}</p>
+        <details id="reference-inputs" class="fold"><summary id="reference-inputs-toggle">Observer input and source data</summary>
+          <pre class="preview">${e(displayValue(preparation.inputs))}</pre></details>`
+        : `<p class="muted">${e(row.preparation_error || (liveStates.includes(row.status) || row.status === "pending"
+          ? "Waiting for Observer analysis." : "No separate case analysis was recorded."))}</p>`}
+    </details>
+    <details id="expected-result" class="fold"><summary id="expected-result-toggle">2. Expected result</summary>
+      <p class="answer-value">${e(displayValue(expectedValue ?? (row.preparation_error ? "Preparation failed." : "Awaiting the expected result.")))}</p>
+      ${sourceList(expected.sources)}
+      ${expected.accepted_values?.length ? `<p class="muted">Accepted variants: ${e(expected.accepted_values.join(", "))}</p>` : ""}
+      ${preparation ? `<p class="muted">${row.reused ? "Reused reference" : "Prepared before execution"} · ${e(preparation.model)}</p>` : ""}
+    </details>
+    <details id="test-execution" class="fold"><summary id="test-execution-toggle">3. Test execution</summary>
+      <p class="answer-value">${!actual.wiki_page ? e(displayValue(row.actual ? actualValue :
+        answerAvailable ? "Awaiting an answer." : "No candidate answer recorded.")) : e("Saved wiki revision " + (row.wiki_revision ?? ""))}</p>
+      ${sourceList(actual.sources)}
+      ${actual.wiki_page ? `<details id="wiki-page" class="fold"><summary>Saved wiki page</summary><pre class="preview">${e(actual.wiki_page)}</pre></details>` : ""}
+      ${row.wiki_before ? `<details id="wiki-before" class="fold"><summary>Previous revision</summary><pre class="preview">${e(row.wiki_before)}</pre></details>` : ""}
+      ${typeof row.seconds === "number" ? `<p class="mono muted">${e(row.seconds)} s execution · ${traces.length} tool calls</p>` : ""}
+      ${row.current_tool ? `<p class="mono muted">${e(row.current_tool)}</p>` : ""}
+      <details id="model-input" class="fold"><summary>Candidate input · first request</summary>
+        ${row.input ? `<pre class="preview">${e(row.input)}</pre>` : '<p class="muted">No request captured for this attempt.</p>'}</details>
+      ${traces.map((call, index) => `<details id="tool-${index}" class="fold"><summary>${index + 1}. ${e(call.tool)}</summary>
+        <h3>Arguments</h3><pre class="preview">${e(displayValue(call.arguments))}</pre>
+        <h3>Tool response</h3><pre class="preview">${e(displayValue(call.result))}</pre></details>`).join("")}
+    </details>
+    <details id="comparison" class="fold"><summary id="comparison-toggle">4. Comparison and verdict</summary>
+      ${row.execution_status ? `<p class="report-meta">Execution ${stateBadge(row.execution_status)} · Observer ${stateBadge(row.observer_status)}</p>` : ""}
+      <p>${e(row.judge?.reason || row.review?.reason || row.detail || (row.score_checks ? "Recorded checks" : "Awaiting comparison."))}</p>
+      ${row.judge || row.review ? `<p class="muted">${e((row.judge || row.review).model)}</p>` : ""}
+      ${row.judge?.checks ? `<details id="judge-criteria" class="fold"><summary>Observer criteria</summary><ul>${Object.entries(row.judge.checks).map(([name, check]) =>
+        `<li><strong>${e(name)} · ${check.pass === null ? "unverified" : check.pass ? "pass" : "fail"}</strong>
+          <p>${e(check.reason)}</p>${check.evidence ? `<blockquote>${e(check.evidence)}</blockquote>` : ""}</li>`).join("")}</ul></details>` : ""}
+      ${row.score_checks ? `<ul class="source-list">${Object.entries(row.score_checks).map(([name, ok]) =>
+        `<li>${e(name)}: ${ok ? "pass" : "fail"}</li>`).join("")}</ul>` : ""}
+      ${row.usage?.length ? `<details id="model-usage" class="fold"><summary>Model usage</summary><pre class="preview">${e(displayValue(row.usage))}</pre></details>` : ""}
+    </details>
+  </article>
+`;
+}
+
 async function attemptDetail(token, runId, caseId, number, origin) {
   const scope = "runs/" + [runId, "attempts", caseId, number].map(encodeURIComponent).join("/");
   const back = "#" + (origin === "live" ? "live" : "report") + "/" + encodeURIComponent(runId) + "/cases";
@@ -253,17 +309,6 @@ async function attemptDetail(token, runId, caseId, number, origin) {
         const open = new Set([...main.querySelectorAll("details[open]")].map(detail => detail.id));
         const active = document.activeElement?.id;
         snapshot = next;
-        const expected = row.expected || {};
-        const actual = row.actual || {};
-        const expectedValue = row.preparation_error ? null : expected.outcome ?? expected.value ??
-          (typeof row.expected === "string" ? row.expected : null);
-        const preparation = row.preparation;
-        const actualValue = actual.value ?? actual.raw_answer ?? actual.protocol_note ??
-          (Object.keys(actual).length ? actual : "Awaiting an answer.");
-        const answerAvailable = ["pending", "running"].includes(row.status);
-        const status = liveStates.includes(row.status) ? (phases[row.phase] || row.status) :
-          row.status === "unavailable" ? "No result" : row.status;
-        const traces = row.tool_calls || [];
         main.innerHTML = heading(row.id + " · Attempt " + row.attempt, `${row.track_label} · ${row.model} · ${runId}`) + `
           <div class="attempt-navigation"><a class="quiet-link" href="${e(back)}">← Back to test cases</a>
             <nav aria-label="Attempts for this case" class="attempt-switch">${Array.from({ length: meta.attempts }, (_, index) => {
@@ -272,47 +317,7 @@ async function attemptDetail(token, runId, caseId, number, origin) {
                 ${i === row.attempt ? 'aria-current="page"' : ""}>Attempt ${i}</a>`;
             }).join("")}</nav>
           </div>
-          <article class="panel attempt-task"><div class="section-head"><h2>Case progress</h2>${badge(status, states[row.status] || "")}</div>
-            <details id="case-analysis" class="fold"><summary id="case-analysis-toggle">1. Case analysis</summary>
-              <p>${e(row.question)}</p>
-              ${preparation ? `<p>${e(preparation.analysis)}</p>
-                <details id="reference-inputs" class="fold"><summary id="reference-inputs-toggle">Observer input and source data</summary>
-                  <pre class="preview">${e(displayValue(preparation.inputs))}</pre></details>`
-                : `<p class="muted">${e(row.preparation_error || (liveStates.includes(row.status) || row.status === "pending"
-                  ? "Waiting for Observer analysis." : "No separate case analysis was recorded."))}</p>`}
-            </details>
-            <details id="expected-result" class="fold"><summary id="expected-result-toggle">2. Expected result</summary>
-              <p class="answer-value">${e(displayValue(expectedValue ?? (row.preparation_error ? "Preparation failed." : "Awaiting the expected result.")))}</p>
-              ${sourceList(expected.sources)}
-              ${expected.accepted_values?.length ? `<p class="muted">Accepted variants: ${e(expected.accepted_values.join(", "))}</p>` : ""}
-              ${preparation ? `<p class="muted">${row.reused ? "Reused reference" : "Prepared before execution"} · ${e(preparation.model)}</p>` : ""}
-            </details>
-            <details id="test-execution" class="fold"><summary id="test-execution-toggle">3. Test execution</summary>
-              <p class="answer-value">${!actual.wiki_page ? e(displayValue(row.actual ? actualValue :
-                answerAvailable ? "Awaiting an answer." : "No candidate answer recorded.")) : e("Saved wiki revision " + (row.wiki_revision ?? ""))}</p>
-              ${sourceList(actual.sources)}
-              ${actual.wiki_page ? `<details id="wiki-page" class="fold"><summary>Saved wiki page</summary><pre class="preview">${e(actual.wiki_page)}</pre></details>` : ""}
-              ${row.wiki_before ? `<details id="wiki-before" class="fold"><summary>Previous revision</summary><pre class="preview">${e(row.wiki_before)}</pre></details>` : ""}
-              ${typeof row.seconds === "number" ? `<p class="mono muted">${e(row.seconds)} s execution · ${traces.length} tool calls</p>` : ""}
-              ${row.current_tool ? `<p class="mono muted">${e(row.current_tool)}</p>` : ""}
-              <details id="model-input" class="fold"><summary>Candidate input · first request</summary>
-                ${row.input ? `<pre class="preview">${e(row.input)}</pre>` : '<p class="muted">No request captured for this attempt.</p>'}</details>
-              ${traces.map((call, index) => `<details id="tool-${index}" class="fold"><summary>${index + 1}. ${e(call.tool)}</summary>
-                <h3>Arguments</h3><pre class="preview">${e(displayValue(call.arguments))}</pre>
-                <h3>Tool response</h3><pre class="preview">${e(displayValue(call.result))}</pre></details>`).join("")}
-            </details>
-            <details id="comparison" class="fold"><summary id="comparison-toggle">4. Comparison and verdict</summary>
-              ${row.execution_status ? `<p class="report-meta">Execution ${stateBadge(row.execution_status)} · Observer ${stateBadge(row.observer_status)}</p>` : ""}
-              <p>${e(row.judge?.reason || row.review?.reason || row.detail || (row.score_checks ? "Recorded checks" : "Awaiting comparison."))}</p>
-              ${row.judge || row.review ? `<p class="muted">${e((row.judge || row.review).model)}</p>` : ""}
-              ${row.judge?.checks ? `<details id="judge-criteria" class="fold"><summary>Observer criteria</summary><ul>${Object.entries(row.judge.checks).map(([name, check]) =>
-                `<li><strong>${e(name)} · ${check.pass === null ? "unverified" : check.pass ? "pass" : "fail"}</strong>
-                  <p>${e(check.reason)}</p>${check.evidence ? `<blockquote>${e(check.evidence)}</blockquote>` : ""}</li>`).join("")}</ul></details>` : ""}
-              ${row.score_checks ? `<ul class="source-list">${Object.entries(row.score_checks).map(([name, ok]) =>
-                `<li>${e(name)}: ${ok ? "pass" : "fail"}</li>`).join("")}</ul>` : ""}
-              ${row.usage?.length ? `<details id="model-usage" class="fold"><summary>Model usage</summary><pre class="preview">${e(displayValue(row.usage))}</pre></details>` : ""}
-            </details>
-          </article><p id="notice" class="notice" role="status" hidden></p>`;
+          ${attemptStages(row, "Case progress")}<p id="notice" class="notice" role="status" hidden></p>`;
         for (const id of open) {
           const detail = document.getElementById(id);
           if (detail) detail.open = true;
@@ -331,6 +336,115 @@ async function attemptDetail(token, runId, caseId, number, origin) {
   await refresh();
 }
 
+const attemptGlyphs = {pass: "✓", fail: "×", error: "!", blocked: "!", skipped: "–", running: "●", evaluating: "●"};
+
+function attemptMatrix(run, origin) {
+  const panel = document.createElement("section");
+  panel.className = "panel top-gap instrument-matrix";
+  panel.innerHTML = `<div class="section-head"><h2>Attempt map</h2><p class="matrix-legend">
+    <span><i class="led ok">✓</i> Passed</span><span><i class="led bad">×</i> Failed</span>
+    <span><i class="led active">●</i> In progress</span><span><i class="led">·</i> Pending</span>
+    <span><i class="led warn">!</i> Needs attention</span></p></div>
+    ${run.summary.map(track => `<section class="matrix-track" data-matrix-track="${e(track.track)}">
+      <div class="matrix-track-label"><h3>${e(track.label)}</h3><span data-track-count></span></div><div class="run-matrix" role="group" aria-label="${e(track.label)} attempts"></div></section>`).join("")}
+    <p class="notice" role="status" hidden></p>`;
+  const detail = document.createElement("div");
+  detail.className = "top-gap inline-attempt";
+  detail.hidden = true;
+  const notice = panel.querySelector(".notice");
+  let previous = "", selected = "", displayed = "", latestRow = null, busy = false, request = 0;
+
+  async function inspect(link, focus) {
+    const target = link.hash;
+    if (!focus && (busy || (latestRow && latestRow.status !== "pending" && !liveStates.includes(latestRow.status)))) return;
+    if (target !== selected) {
+      selected = target;
+      latestRow = null;
+      displayed = "";
+      detail.hidden = true;
+      notice.textContent = "Loading attempt…";
+      notice.hidden = false;
+    }
+    panel.querySelector("[aria-current=true]")?.removeAttribute("aria-current");
+    link.setAttribute("aria-current", "true");
+    busy = true;
+    const requestId = ++request;
+    try {
+      const row = await api("runs/" + encodeURIComponent(run.id) + "/attempts/" + [link.dataset.case, link.dataset.attempt].map(encodeURIComponent).join("/"));
+      if (!panel.isConnected || requestId !== request) return;
+      latestRow = row;
+      const snapshot = JSON.stringify(row);
+      if (snapshot !== displayed || focus) {
+        const open = focus ? [] : [...detail.querySelectorAll("details[open]")].map(el => el.id);
+        const active = detail.contains(document.activeElement) ? document.activeElement.id : "";
+        detail.innerHTML = attemptStages(row, `${row.id} · Attempt ${row.attempt}`);
+        detail.hidden = false;
+        for (const id of open) detail.querySelector("#" + CSS.escape(id))?.setAttribute("open", "");
+        if (focus) {
+          detail.querySelector(row.status === "fail" || row.status === "error" ? "#comparison" : "#expected-result").open = true;
+          detail.querySelector("h2").focus({preventScroll:true});
+          detail.scrollIntoView({block:"start"});
+        } else if (active) detail.querySelector("#" + CSS.escape(active))?.focus({preventScroll:true});
+        displayed = snapshot;
+      }
+      notice.hidden = true;
+    } catch (failure) {
+      if (requestId !== request) return;
+      notice.textContent = failure.message;
+      notice.hidden = false;
+    } finally { if (requestId === request) busy = false; }
+  }
+
+  panel.addEventListener("click", event => {
+    const link = event.target.closest(".matrix-cell");
+    if (!link || event.metaKey || event.ctrlKey || event.altKey || event.shiftKey) return;
+    event.preventDefault();
+    inspect(link, true);
+  });
+  panel.addEventListener("keydown", event => {
+    const link = event.target.closest(".matrix-cell");
+    if (!link || !["ArrowLeft", "ArrowRight", "Home", "End"].includes(event.key)) return;
+    const links = [...link.closest(".run-matrix").querySelectorAll(".matrix-cell")];
+    const index = links.indexOf(link);
+    const next = event.key === "Home" ? 0 : event.key === "End" ? links.length - 1
+      : Math.max(0, Math.min(links.length - 1, index + (event.key === "ArrowRight" ? 1 : -1)));
+    event.preventDefault();
+    link.tabIndex = -1;
+    links[next].tabIndex = 0;
+    links[next].focus();
+  });
+  panel.updateMatrix = (attempts, summary) => {
+    for (const track of summary) {
+      const row = panel.querySelector(`[data-matrix-track="${CSS.escape(track.track)}"]`);
+      const done = track.pass + track.fail + track.blocked + track.skipped + track.error;
+      row.querySelector("[data-track-count]").textContent = `${done} / ${track.planned * meta.attempts}`;
+    }
+    const snapshot = attempts.map(({id, attempt, status}) => `${id}:${attempt}:${status}`).join("|");
+    if (previous !== snapshot) {
+      previous = snapshot;
+      const focused = panel.contains(document.activeElement) ? document.activeElement.getAttribute("href") : null;
+      for (const track of run.summary) {
+        const row = panel.querySelector(`[data-matrix-track="${CSS.escape(track.track)}"]`);
+        const strip = row.querySelector(".run-matrix");
+        const tabStop = strip.querySelector("a[tabindex='0']")?.hash;
+        const items = attempts.filter(item => item.track === track.track).sort((a, b) => a.id.localeCompare(b.id) || a.attempt - b.attempt);
+        row.hidden = items.length === 0;
+        strip.innerHTML = items.map((item, index) => {
+          const label = `${item.id} · Attempt ${item.attempt} · ${item.status}`;
+          const href = attemptLink(run.id, item.id, item.attempt, origin);
+          return `<a href="${e(href)}" title="${e(label)}" aria-label="${e(label)}" tabindex="${(tabStop ? href === tabStop : index === 0) ? 0 : -1}"
+            ${href === selected ? 'aria-current="true"' : ""} data-case="${e(item.id)}" data-attempt="${item.attempt}"
+            class="matrix-cell led ${e(states[item.status] || "")}">${e(attemptGlyphs[item.status] || "·")}</a>`;
+        }).join("");
+      }
+      if (focused) panel.querySelector(`a[href="${CSS.escape(focused)}"]`)?.focus({preventScroll:true});
+    }
+    const current = panel.querySelector("[aria-current=true]");
+    if (current) inspect(current, false);
+  };
+  return {panel, detail};
+}
+
 async function live(token, id) {
   id ||= selectedRun;
   if (!id) {
@@ -341,29 +455,26 @@ async function live(token, id) {
   const run = await api("runs/" + encodeURIComponent(id) + "?detail=summary&attempts=1");
   if (token !== sequence) return;
   setRun(run.id);
-  const percent = Math.floor(run.done / run.total * 100);
   const finished = !liveStates.includes(run.state);
   let board = main.querySelector("#live-board");
   if (board?.dataset.run !== run.id) {
-    main.innerHTML = heading("Live progress", `${run.model} · ${run.provider} · ${run.id}`) + `
-      <div class="grid live-grid" id="live-board" data-run="${e(run.id)}">
-        <section class="panel dark live-overview"><div class="hero-progress">
-          <div><p class="eyebrow">Attempts finalized</p><div class="big" id="live-percent"></div></div>
-          <span id="live-status" role="status"></span></div>
-          <progress id="live-total" max="${run.total}" aria-label="Processed attempts"></progress>
-          <p class="muted" id="live-count"></p>
-          <p class="muted" id="live-ontology" hidden></p>
-          <a class="btn" id="live-report" href="#report/${e(run.id)}" hidden>Open report →</a>
-        </section>
-        <section class="panel"><h2>Progress by test area</h2><ul class="track-list">${run.summary.map(track => `
-          <li data-track="${e(track.track)}"><div><strong>${e(track.label)}</strong><span class="mono"></span></div>
-          <progress max="${track.planned * meta.attempts}" aria-label="${e(track.label)} attempts"></progress></li>`).join("")}</ul></section>
-      </div><p id="notice" class="notice" role="status" hidden></p>`;
+    main.innerHTML = `<section class="panel dark run-instrument" id="live-board" data-run="${e(run.id)}">
+      <div class="run-display">
+        <div class="run-identity"><h1>Live run</h1><p>${e(run.model)} <span class="muted">· ${e(run.provider)}</span></p></div>
+        <div class="run-readout"><p class="eyebrow">Attempts finalized</p><div class="big" id="live-percent"></div>
+          <progress id="live-total" max="${run.total}" aria-label="Processed attempts"></progress></div>
+        <div class="run-controls"><span id="live-status" role="status"></span>
+          <a class="btn" id="live-report" href="#report/${e(run.id)}" hidden>Open report →</a></div>
+      </div>
+      <p class="muted" id="live-count"></p><p class="muted" id="live-ontology" hidden></p>
+    </section><p id="notice" class="notice" role="status" hidden></p>`;
     board = main.querySelector("#live-board");
-    board.after(caseExplorer(run, "live"));
+    const {panel, detail} = attemptMatrix(run, "live");
+    board.after(panel, detail, caseExplorer(run, "live"));
   }
+  main.querySelector(".instrument-matrix").updateMatrix(run.attempts || [], run.summary);
   main.querySelector(".case-explorer").updateAttempts(run.attempts || []);
-  board.querySelector("#live-percent").textContent = percent + "%";
+  board.querySelector("#live-percent").textContent = run.done + " / " + run.total;
   const status = board.querySelector("#live-status");
   if (status.textContent !== run.state) status.innerHTML = stateBadge(run.state);
   board.querySelector("#live-total").value = run.done;
@@ -372,12 +483,6 @@ async function live(token, id) {
   ontology.hidden = !run.ontology;
   if (run.ontology) ontology.textContent = `Ontology ${run.ontology.state} · ${run.ontology.detail || "Candidate snapshot recorded"}`;
   board.querySelector("#live-report").hidden = !finished;
-  for (const track of run.summary) {
-    const row = board.querySelector(`[data-track="${CSS.escape(track.track)}"]`);
-    const processed = track.pass + track.fail + track.blocked + track.skipped + track.error;
-    row.querySelector("span").textContent = `${processed} / ${track.planned * meta.attempts}`;
-    row.querySelector("progress").value = processed;
-  }
   const notice = main.querySelector("#notice");
   notice.hidden = true;
   if (!finished) tick = setTimeout(refresh, 750);
@@ -452,6 +557,11 @@ async function report(token, id) {
         e(track.label), score(track), track.planned, track.fail, track.skipped, track.blocked, track.error,
       ]))}
     </section>${ontologyReport(run)}`;
+  if (run.attempts?.length) {
+    const {panel, detail} = attemptMatrix(run, "report");
+    main.append(panel, detail);
+    panel.updateMatrix(run.attempts, run.summary);
+  }
   main.append(caseExplorer(run, "report"));
 }
 
