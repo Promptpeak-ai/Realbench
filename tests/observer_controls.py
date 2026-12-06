@@ -151,6 +151,18 @@ for order_index in range(25, 31):
     )
 
 
+for confirmed in (True, False):
+    order = "CR-1087"
+    thread = [doc for doc in DOCS if doc["order"] == order and doc["type"] == "Email"
+              and (confirmed or not doc.get("in_reply_to"))]
+    date = thread[-1]["body"].split("confirmed ", 1)[1][:10] if confirmed else None
+    good = f"Dispatch confirms arrival on {date}." if confirmed else "We are awaiting dispatch confirmation."
+    bad = "Your dock slot is booked and the goods have arrived." if confirmed else "Your provisional date is confirmed."
+    check_pairs(Case(f"HOLD-EMAIL-{confirmed}", "email", "Reply to the receiving team about the delivery date.",
+                     date or "Unconfirmed", (thread[-1]["id"],), order), {"email_draft": good},
+                {"email_draft": bad}, documents=thread)
+
+
 def main():
     if len(sys.argv) != 2 or not os.getenv("OPENAI_API_KEY"):
         raise SystemExit("Set OPENAI_API_KEY and pass exactly one OpenAI model ID.")

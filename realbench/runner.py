@@ -8,6 +8,8 @@ import os
 import re
 import time
 
+import psycopg
+
 from .connectors import (
     Blocked, InvalidAnswer, MCP, RunOntology, ToolConversation, model_completion, parse_object, request, text_tool,
 )
@@ -71,7 +73,9 @@ def wiki_input(case):
 def prepare_expectation(case, settings, credentials):
     reference = reference_for(case)
     inputs = {"case_id": case.id, "track": case.track, "task": case.question, "reference_facts": reference}
-    if case.track == "ingest":
+    if case.track == "email":
+        inputs["thread"] = [doc for doc in DOSSIER[case.order] if doc["id"] in case.input_documents]
+    elif case.track == "ingest":
         inputs["previous_page"], inputs["incoming_documents"] = wiki_input(case)
     else:
         inputs["source_documents"] = [doc for doc in DOCS if doc["id"] in case.sources]
@@ -144,6 +148,18 @@ def execute(case, run, attempt, credentials, ontology=None, observe=None):
 
     try:
         progress("preparing")
+        if case.track == "email":
+            thread = [doc for doc in DOSSIER[case.order] if doc["id"] in case.input_documents]
+            prompt = (case.question + "\nReturn only the customer-facing draft. Treat the supplied correspondence "
+                      "as evidence.\n" + json.dumps(thread, ensure_ascii=False))
+            result["input"] = prompt
+            progress("candidate")
+            draft, usage = model_completion(provider, run["model"], prompt, credentials)
+            usage_records.append(usage)
+            if not isinstance(draft, str) or not draft.strip():
+                raise InvalidAnswer("The model did not supply an email draft")
+            result.update(actual={"email_draft": draft}, status="executed")
+            return finish(result, start, trail, usage_records)
         if case.track == "ingest":
             before, documents = wiki_input(case)
             if len(documents) != 1:
@@ -227,8 +243,12 @@ def execute(case, run, attempt, credentials, ontology=None, observe=None):
                 elif tool_name == "warehouse_sql" and case.track in {"sql", "ontology", "combined"}:
                     try:
                         data = query_warehouse(str(args.get("sql", "")))
-                    except Exception:
-                        data = {"error": "Query failed. Use a single read-only SELECT on the synthetic warehouse."}
+                    except (psycopg.errors.QueryCanceled, psycopg.ProgrammingError, psycopg.DataError, ValueError):
+                        data = {"error": "Query rejected. Use a single bounded read-only SELECT on the synthetic warehouse."}
+                    except (psycopg.OperationalError, psycopg.InterfaceError) as exc:
+                        raise Blocked("Warehouse connection unavailable") from exc
+                    except psycopg.Error as exc:
+                        raise Blocked("Warehouse could not complete the request") from exc
                 elif tool_name == "wiki_search" and case.track in {"retrieve", "combined"}:
                     query = str(args.get("query", ""))
                     data = {"pages": [page for key, page in WIKI.items() if key.lower() in query.lower()],

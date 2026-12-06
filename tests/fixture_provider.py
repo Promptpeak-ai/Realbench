@@ -89,7 +89,9 @@ class FixtureProvider(BaseHTTPRequestHandler):
                 self.send_error(400)
                 return
         elif model == "fixture-candidate":
-            if prompt.startswith("You are editing a business wiki."):
+            if prompt.startswith("Draft a short reply"):
+                answer = "Thank you for your message. We will check the date."
+            elif prompt.startswith("You are editing a business wiki."):
                 previous, new = prompt.split("Starting page:\n", 1)[1].split("\n\nNew document ", 1)
                 source, content = new.split(" · ", 1)
                 body = content.split("\n", 1)[1]

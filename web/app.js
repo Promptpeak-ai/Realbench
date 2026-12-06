@@ -92,17 +92,17 @@ function providerOptions() {
 function start() {
   const available = meta.configured_providers || [];
   const providers = providerOptions();
-  const tracks = Object.values(meta.tracks);
+  const tracks = Object.entries(meta.tracks);
   main.innerHTML = `
     <header class="launch-hero">
       <div class="launch-copy">
         <p class="eyebrow">CRONUS <span aria-hidden="true">/</span> ${e(meta.version)}</p>
         <h1>New benchmark<span>.</span></h1>
-        <p>Measure how models handle real business workflows, from warehouse queries to wiki updates.</p>
+        <p>Measure how models handle real business workflows, from email replies to warehouse queries and wiki updates.</p>
       </div>
       <dl class="launch-facts">
         <div><dt>Test areas</dt><dd>${tracks.length}</dd></div>
-        <div><dt>Cases</dt><dd>${meta.cases}</dd></div>
+        <div><dt>Cases</dt><dd id="selected-cases">${meta.cases}</dd></div>
         <div><dt>Attempts per case</dt><dd>${meta.attempts}</dd></div>
       </dl>
     </header>
@@ -128,7 +128,7 @@ function start() {
       </div>
       <details class="run-plan">
         <summary>CRONUS test plan ${meta.parallelism ? `<span class="muted">· ${meta.parallelism} parallel workers</span>` : ""}</summary>
-        <ul class="plan-list">${tracks.map(track => `<li>${e(track)}</li>`).join("")}</ul>
+        <ul class="plan-list">${tracks.map(([key, label]) => `<li><label><input type="checkbox" name="area" value="${e(key)}" checked> ${e(label)}</label></li>`).join("")}</ul>
       </details>
       <div class="run-action"><p id="run-readiness" class="muted" aria-live="polite"></p>
         <button class="btn" type="submit" disabled>Start benchmark <span aria-hidden="true">→</span></button>
@@ -139,11 +139,15 @@ function start() {
   const { model, provider, judge_model: judge, judge_provider: judgeProvider } = form.elements;
   const button = form.querySelector("button");
   const readiness = form.querySelector("#run-readiness");
+  const selected = () => [...form.querySelectorAll('[name="area"]:checked')].map(input => input.value);
+  form.querySelectorAll('[name="area"]').forEach(input => input.addEventListener("change", updateButton));
   let submitting = false;
   function updateButton() {
-    button.disabled = submitting || !model.value || !judge.value;
+    const cases = selected().reduce((sum, area) => sum + meta.case_counts[area], 0);
+    document.querySelector("#selected-cases").textContent = cases;
+    button.disabled = submitting || !cases || !model.value || !judge.value;
     const message = submitting ? "Queuing benchmark…" : !available.length ? "Configure a provider to get started."
-      : model.value && judge.value ? "Ready to run" : !model.value && !judge.value ? "Choose a candidate and a judge."
+      : !cases ? "Choose a test area." : model.value && judge.value ? `${cases} cases · ${cases * meta.attempts} attempts` : !model.value && !judge.value ? "Choose a candidate and a judge."
       : model.value ? "Choose a judge." : "Choose a candidate.";
     if (readiness.textContent !== message) readiness.textContent = message;
   }
@@ -159,7 +163,7 @@ function start() {
     submitting = true;
     updateButton();
     try {
-      const row = await api("runs", Object.fromEntries(new FormData(form)));
+      const row = await api("runs", {provider: provider.value, model: model.value, judge_provider: judgeProvider.value, judge_model: judge.value, track_plan: selected()});
       setRun(row.id);
       location.hash = "live/" + row.id;
     } catch (failure) { error(failure.message); }
@@ -245,7 +249,7 @@ function attemptStages(row, title) {
   const actual = row.actual || {};
   const expectedValue = row.preparation_error ? null : expected.outcome ?? expected.value;
   const preparation = row.preparation;
-  const actualValue = actual.value ?? actual.raw_answer ?? actual.protocol_note ??
+  const actualValue = actual.email_draft ?? actual.value ?? actual.raw_answer ?? actual.protocol_note ??
     (Object.keys(actual).length ? actual : "Awaiting an answer.");
   const answerAvailable = ["pending", "running"].includes(row.status);
   const status = liveStates.includes(row.status) ? (phases[row.phase] || row.status) :

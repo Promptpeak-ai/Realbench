@@ -211,7 +211,7 @@ class Handler(BaseHTTPRequestHandler):
                 with journal() as db:
                     settings = read_settings(db)
                 tracks = enabled_tracks(settings)
-                return self.send({"version": VERSION, "cases": len(planned_cases(tracks)), "tracks": {track: LABELS[track] for track in tracks},
+                return self.send({"version": VERSION, "cases": len(planned_cases(tracks)), "case_counts": {track: len(planned_cases([track])) for track in tracks}, "tracks": {track: LABELS[track] for track in tracks},
                                   "attempts": ATTEMPTS, "parallelism": parallelism(), "preview": PREVIEW, "scoring": SCORING_VERSION,
                                   "configured_providers": configured_providers(),
                                   "default_judge_provider": settings["default_judge_provider"],
@@ -295,7 +295,14 @@ class Handler(BaseHTTPRequestHandler):
                 id = uuid4().hex[:12]
                 with journal() as db:
                     settings = {**read_settings(db), "scoring": SCORING_VERSION, **judge}
-                    settings.update(track_plan=enabled_tracks(settings), parallelism=parallelism())
+                    available_tracks = enabled_tracks(settings)
+                    selection = data.get("track_plan", available_tracks)
+                    if (not isinstance(selection, list) or not selection
+                            or any(track not in available_tracks for track in selection)
+                            or len(selection) != len(set(selection))):
+                        raise ValueError("Choose one or more distinct, available test areas")
+                    settings.update(track_plan=[track for track in available_tracks if track in selection],
+                                    parallelism=parallelism())
                     total = len(planned_cases(settings["track_plan"])) * ATTEMPTS
                     db.execute("INSERT INTO runs (id,state,provider,model,plan,total,settings) VALUES (?,?,?,?,?,?,?)",
                                (id, "queued", provider, model.strip(), VERSION, total, json.dumps(settings)))

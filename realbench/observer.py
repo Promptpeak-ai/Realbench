@@ -7,7 +7,7 @@ import time
 from .connectors import Blocked, InvalidAnswer, model_completion
 from .corpus import CASES_BY_ID
 from .runner import parallelism, reference_for
-from .scoring import SCORING_VERSION, comparison_prompt, comparison_verdict
+from .scoring import SCORING_VERSION, comparison_prompt, comparison_verdict, evidence_error
 from .storage import close_evaluated_run, journal, secret_values
 
 
@@ -36,7 +36,9 @@ def evaluate(step, settings, credentials, key):
     started = time.monotonic()
     try:
         before, documents = None, ()
-        if case.track == "ingest":
+        if case.track == "email":
+            documents = result["preparation"]["inputs"]["thread"]
+        elif case.track == "ingest":
             before, page = stored_wiki(key, result["wiki_revision"])
             documents = result["preparation"]["inputs"]["incoming_documents"]
             result.update(actual={"wiki_page": page}, wiki_before=before)
@@ -48,6 +50,9 @@ def evaluate(step, settings, credentials, key):
         result["judge_response"] = raw
         result["usage"] = [*result["usage"], {**usage, "role": "judge"}]
         verdict = comparison_verdict(raw)
+        if verdict["pass"] and (reason := evidence_error(case, result["actual"], result["tool_calls"])):
+            verdict = {"pass": False, "reason": reason}
+            result["evidence_check"] = reason
         result.update(status="pass" if verdict["pass"] else "fail", observer_status="completed",
                       judge={"provider": provider, "model": model, **verdict})
     except (Blocked, InvalidAnswer) as exc:

@@ -18,9 +18,9 @@ def api(path, body=None):
     return json.loads(read("/api/" + path, body))
 
 meta = api("meta")
-assert set(meta["tracks"]) == {"sql", "ontology", "ingest", "retrieve"}
-assert meta["cases"] == 80
-assert meta["scoring"] == "observer-v7"
+assert set(meta["tracks"]) == {"sql", "ontology", "email", "ingest", "retrieve"}
+assert meta["cases"] == 100
+assert meta["scoring"] == "observer-v8"
 assert "local" in meta["configured_providers"]
 assert {model["id"] for model in api("models?provider=local")["models"]} == {"fixture-candidate", "fixture-judge"}
 for provider, error in (("local", "judge"), ("unknown", "supported provider")):
@@ -47,8 +47,8 @@ api("settings", {"bc_url": "", "bc_tools": ""})
 api("settings", {"default_judge_provider": "local", "default_judge_model": "fixture-judge"})
 meta = api("meta")
 assert meta["default_judge_model"] == "fixture-judge"
-assert set(meta["tracks"]) == {"sql", "ingest", "retrieve"}
-assert meta["cases"] == 60
+assert set(meta["tracks"]) == {"sql", "email", "ingest", "retrieve"}
+assert meta["cases"] == 80
 catalog = api("data")
 assert len(catalog["erp"]) == 1000
 assert len(catalog["documents"]) >= 250
@@ -125,7 +125,7 @@ for _ in range(600):
     if mcp_run["state"] == "completed":
         break
     time.sleep(0.1)
-assert mcp_run["state"] == "completed" and mcp_run["done"] == mcp_run["total"] == 360
+assert mcp_run["state"] == "completed" and mcp_run["done"] == mcp_run["total"] == 420
 for case_id in ("BC-00", "MX-00"):
     checked = api(f"runs/{mcp_run_id}/attempts/{case_id}/1")
     assert checked["observer_status"] == "completed", checked["status"]

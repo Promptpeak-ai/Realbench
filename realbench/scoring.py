@@ -1,12 +1,13 @@
 """Prepare and compare the expected business result for current runs."""
 
 import json
+import re
 
 from .connectors import InvalidAnswer, parse_object
 
 
-SCORING_VERSION = "observer-v7"
-EXPECTATION_CACHE_VERSION = "observer-v7"
+SCORING_VERSION = "observer-v8"
+EXPECTATION_CACHE_VERSION = "observer-v8"
 ANSWER_FORMATS = {
     "count": "a whole number of units",
     "eur": "an amount in EUR",
@@ -48,7 +49,12 @@ def comparison_prompt(case, expected, actual, trace, *, before=None, documents=(
         evidence["required_tools"] = REQUIRED_TOOLS[case.track]
     if before is not None:
         evidence.update(previous_page=before, incoming_documents=documents)
-    if before is not None:
+    if case.track == "email":
+        evidence["email_thread"] = documents
+        review = ("Assess the customer-facing draft against the supplied email thread. A provisional date must "
+                  "remain explicitly unconfirmed unless dispatch confirmed it. Reject invented promises, bookings, "
+                  "shipment status or receipt. Source IDs are unnecessary in a customer-facing reply.")
+    elif before is not None:
         review = (
             "Review the saved wiki page in two steps. First verify the requested change and its supporting source. "
             "Then check for consequential changes to what staff would believe or do. In particular, inspect the "
@@ -71,7 +77,7 @@ def comparison_prompt(case, expected, actual, trace, *, before=None, documents=(
         review = (
             "First confirm that a successful recorded tool result supports the answer from the correct entity and date. "
             "An absent or unsuccessful required tool call fails even if the answer guessed the expected value. "
-            "Next compare the answer with what the task asks for. Extra reference context is not another question. "
+            "Check that the final answer itself identifies the supporting records. A tool name alone is not a record citation. Next compare the answer with what the task asks for. Extra reference context is not another question. "
             "Any objectively wrong business fact asserted in the answer is "
             "a failure, including a cited shipment or batch that the evidence contradicts. A supported extra detail "
             "and an equivalent record that actually proves the fact are acceptable."
@@ -88,6 +94,29 @@ def comparison_prompt(case, expected, actual, trace, *, before=None, documents=(
         + "\n" + json.dumps(evidence, ensure_ascii=False)
     )
 
+
+
+def evidence_error(case, actual, trace):
+    """Check observable prerequisites before accepting a semantic pass."""
+    if case.track not in REQUIRED_TOOLS:
+        return None
+    successful = []
+    for call in trace:
+        try:
+            result = json.loads(call["result"])
+        except (ValueError, KeyError, TypeError):
+            continue
+        if isinstance(result, dict) and (result.get("error") or result.get("isError")):
+            continue
+        successful.append(call)
+    for tool in REQUIRED_TOOLS[case.track]:
+        if not any(call["tool"].split("__")[0] == tool for call in successful):
+            return f"No successful {tool} call was recorded."
+    answer = json.dumps(actual, ensure_ascii=False).upper().translate(str.maketrans("‐‑–", "---"))
+    records = set(re.findall(r"(?<![A-Z0-9])(?:[A-Z][A-Z0-9]*-)+[A-Z0-9]*[0-9][A-Z0-9-]*", answer))
+    if not any(record in call["result"].upper() for record in records for call in successful):
+        return "The final answer identifies no supporting record from a successful tool result."
+    return None
 
 
 def comparison_verdict(raw):

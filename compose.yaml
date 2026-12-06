@@ -6,7 +6,6 @@ x-app: &app
       required: false
   environment:
     REALBENCH_STORAGE: /data
-    REALBENCH_COMPILER_URL: http://ontology-compiler:3010
     REALBENCH_ONTOLOGY_TIMEOUT_SECONDS: ${REALBENCH_ONTOLOGY_TIMEOUT_SECONDS:-2700}
     REALBENCH_OLLAMA: http://ollama:11434
     REALBENCH_ONTOLOGY_EMBED_MODEL: ${ONTOLOGY_EMBED_MODEL:-nomic-embed-text}
@@ -20,52 +19,6 @@ services:
     image: ollama/ollama:0.11.4
     volumes:
       - models:/root/.ollama
-  ontology-db:
-    image: pgvector/pgvector:pg17
-    environment:
-      POSTGRES_DB: ontology
-      POSTGRES_USER: ontology
-      POSTGRES_PASSWORD: ontology
-    healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U ontology -d ontology"]
-      interval: 2s
-      timeout: 3s
-      retries: 20
-    volumes:
-      - ontology-catalog:/var/lib/postgresql/data
-  ontology-compiler:
-    image: realbench-ontology:local
-    build:
-      context: .
-      dockerfile: compiler/Dockerfile
-    environment:
-      POSTGRES_HOST: ontology-db
-      POSTGRES_PORT: "5432"
-      POSTGRES_USER: ontology
-      POSTGRES_PASSWORD: ontology
-      POSTGRES_DATABASE: ontology
-      REALBENCH_TEMPLATE_DB: ontology
-      REALBENCH_COMPILER_DEBUG: ${REALBENCH_COMPILER_DEBUG:-0}
-      REALBENCH_ONTOLOGY_TIMEOUT_SECONDS: ${REALBENCH_ONTOLOGY_TIMEOUT_SECONDS:-2700}
-      CONNECTION_STRINGS: postgresql://bench_reader:bench_reader@postgres:5432/cronus
-      DEFAULT_MODELS_ENDPOINT: http://ollama:11434/v1
-      DEFAULT_MODELS_MODEL: ${ONTOLOGY_CHAT_MODEL:-qwen3:4b}
-      EMBED_ENDPOINT: http://ollama:11434/v1
-      EMBED_MODEL: ${ONTOLOGY_EMBED_MODEL:-nomic-embed-text}
-      DEFAULT_MODELS_API_KEY: ollama
-      REALBENCH_OLLAMA: http://ollama:11434
-      LOCAL_BASE_URL: ${LOCAL_BASE_URL:-http://ollama:11434/v1}
-      OPENROUTER_UPSTREAM: ${OPENROUTER_UPSTREAM:-}
-    depends_on:
-      ontology-db:
-        condition: service_healthy
-    extra_hosts:
-      - "host.docker.internal:host-gateway"
-    healthcheck:
-      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:3010/health', timeout=2)"]
-      interval: 3s
-      timeout: 3s
-      retries: 20
   postgres:
     image: postgres:17-alpine
     environment:
@@ -114,4 +67,3 @@ volumes:
   history:
   warehouse:
   models:
-  ontology-catalog:

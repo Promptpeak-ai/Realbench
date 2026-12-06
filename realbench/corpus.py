@@ -5,12 +5,12 @@ from datetime import date, timedelta
 from decimal import Decimal
 import random
 
-VERSION = "cronus-v4"
+VERSION = "cronus-v5"
 WAREHOUSE_VERSION = "cronus-v1"
-TRACKS = ("bc", "sql", "ontology", "ingest", "retrieve", "combined")
+TRACKS = ("bc", "sql", "ontology", "email", "ingest", "retrieve", "combined")
 LABELS = {
     "bc": "Business Central / MCP", "sql": "Direct SQL", "ontology": "NVIDIA Auto Ontology",
-    "ingest": "Wiki-Ingest", "retrieve": "Wiki-Retrieve", "combined": "Cross-system",
+    "email": "Email reply", "ingest": "Wiki-Ingest", "retrieve": "Wiki-Retrieve", "combined": "Cross-system",
 }
 TABLES = {
     "sites": ("id", "name"),
@@ -155,7 +155,7 @@ def build_corpus():
                               f"from shipment {shipment_ids[1]}. The quantity discrepancy is closed.", 2))
         for doc_id, kind, title, body, release in additions:
             docs.append(dict(id=doc_id, type=kind, title=title, order=order, body=body, release=release,
-                             version="1", effective=start.isoformat()))
+                             version="1", effective=(start + timedelta(days=9) if kind == "Goods receipt" else start).isoformat()))
         wiki[order] = dict(summary=f"Order {order} qualifies for a {percent}% late delivery credit. Remaining quantity: {qty} units. "
                                    f"Arrival confirmed by dispatch: {confirmed_arrival}.",
                            sources=[contract, ticket, reply])
@@ -194,16 +194,28 @@ def build_corpus():
         if index % 4 == 2:
             ingest_question = f"Update the wiki for order {order} using the signed receipt. What is the quantity discrepancy's status?"
             ingest_value, ingest_source, ingest_kind = "Closed", (receipt,), "text"
+        confirmed = index % 2 == 0
+        email_task = (f"Draft a short reply to the receiving team about the remaining delivery for {order}. "
+                      "Give the confirmed arrival date if one is documented. Otherwise explain what is still pending. "
+                      "Do not promise a booking or imply that the goods have arrived.")
+        email_sources = (reply,) if confirmed else (email,)
+        erp_question, erp_value, erp_source, erp_kind = (
+            (f"What is the net amount in EUR on invoice {late_invoice} for order {order}?",
+             f"{qty * price:.2f}", late_invoice, "eur"),
+            (f"Which sales order does invoice {late_invoice} belong to?", order, late_invoice, "id"),
+            (f"How many units were ordered on sales order {order}?", str(initial + qty), order, "count"),
+        )[index % 3]
         cases.extend([
-            Case(f"BC-{index:02}", "bc", f"What is the net amount in EUR on invoice {late_invoice} for order {order}?",
-                 f"{qty * price:.2f}", (late_invoice,), order, "eur"),
+            Case(f"BC-{index:02}", "bc", erp_question, erp_value, (erp_source,), order, erp_kind),
+            Case(f"EM-{index:02}", "email", email_task, confirmed_arrival if confirmed else "Arrival date unconfirmed",
+                 email_sources, order, "text", input_documents=(email, reply) if confirmed else (email,)),
             Case(f"SQL-{index:02}", "sql", sql_question, sql_value, sql_sources, order, sql_kind),
             Case(f"AO-{index:02}", "ontology", sql_question, sql_value, sql_sources, order, sql_kind),
             Case(f"IN-{index:02}", "ingest", ingest_question, ingest_value, ingest_source, order, ingest_kind,
                  input_documents=ingest_source),
             Case(f"WI-{index:02}", "retrieve", wiki_question, wiki_value, wiki_sources, order, wiki_kind, wiki_aliases),
-            Case(f"MX-{index:02}", "combined", f"What is the credit in EUR for the delayed remainder of order {order}? Use the ERP, warehouse, and contract records.",
-                 f"{qty * price * percent / 100:.2f}", (late_invoice, shipment_ids[1], contract), order, "eur"),
+            Case(f"MX-{index:02}", "combined", f"Prepare the credit review for the delayed remainder of order {order}. Report the credit amount in EUR and the warehouse site that dispatched the last shipment. Cite the invoice, shipment and contract.",
+                 f"EUR {qty * price * percent / 100:.2f}, site {site}", (late_invoice, shipment_ids[1], contract), order, "text"),
         ])
     return rows, erp, docs, wiki, tuple(cases)
 

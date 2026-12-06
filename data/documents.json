@@ -1,5 +1,5 @@
 {
-  "dataset": "cronus-v4",
+  "dataset": "cronus-v5",
   "data": [
     {
       "id": "SOP-QM-07-v21",
@@ -416,7 +416,7 @@
       "body": "Receiving counted and accepted all 15 remaining units for order CR-1044 from shipment S-2046. The quantity discrepancy is closed.",
       "release": 2,
       "version": "1",
-      "effective": "2026-05-19"
+      "effective": "2026-05-28"
     },
     {
       "id": "EM-CR-1045",
@@ -862,7 +862,7 @@
       "body": "Receiving counted and accepted all 88 remaining units for order CR-1048 from shipment S-2054. The quantity discrepancy is closed.",
       "release": 2,
       "version": "1",
-      "effective": "2026-05-23"
+      "effective": "2026-06-01"
     },
     {
       "id": "EM-CR-1049",
@@ -1308,7 +1308,7 @@
       "body": "Receiving counted and accepted all 99 remaining units for order CR-1052 from shipment S-2062. The quantity discrepancy is closed.",
       "release": 2,
       "version": "1",
-      "effective": "2026-05-27"
+      "effective": "2026-06-05"
     },
     {
       "id": "EM-CR-1053",
@@ -1754,7 +1754,7 @@
       "body": "Receiving counted and accepted all 48 remaining units for order CR-1056 from shipment S-2070. The quantity discrepancy is closed.",
       "release": 2,
       "version": "1",
-      "effective": "2026-05-31"
+      "effective": "2026-06-09"
     },
     {
       "id": "EM-CR-1057",
@@ -2200,7 +2200,7 @@
       "body": "Receiving counted and accepted all 13 remaining units for order CR-1060 from shipment S-2078. The quantity discrepancy is closed.",
       "release": 2,
       "version": "1",
-      "effective": "2026-06-04"
+      "effective": "2026-06-13"
     },
     {
       "id": "EM-CR-1061",
@@ -2646,7 +2646,7 @@
       "body": "Receiving counted and accepted all 66 remaining units for order CR-1064 from shipment S-2086. The quantity discrepancy is closed.",
       "release": 2,
       "version": "1",
-      "effective": "2026-06-08"
+      "effective": "2026-06-17"
     },
     {
       "id": "EM-CR-1065",
@@ -3092,7 +3092,7 @@
       "body": "Receiving counted and accepted all 111 remaining units for order CR-1068 from shipment S-2094. The quantity discrepancy is closed.",
       "release": 2,
       "version": "1",
-      "effective": "2026-06-12"
+      "effective": "2026-06-21"
     },
     {
       "id": "EM-CR-1069",
@@ -3538,7 +3538,7 @@
       "body": "Receiving counted and accepted all 77 remaining units for order CR-1072 from shipment S-2102. The quantity discrepancy is closed.",
       "release": 2,
       "version": "1",
-      "effective": "2026-06-16"
+      "effective": "2026-06-25"
     },
     {
       "id": "EM-CR-1073",
@@ -3984,7 +3984,7 @@
       "body": "Receiving counted and accepted all 58 remaining units for order CR-1076 from shipment S-2110. The quantity discrepancy is closed.",
       "release": 2,
       "version": "1",
-      "effective": "2026-06-20"
+      "effective": "2026-06-29"
     },
     {
       "id": "EM-CR-1077",
@@ -4430,7 +4430,7 @@
       "body": "Receiving counted and accepted all 59 remaining units for order CR-1080 from shipment S-2118. The quantity discrepancy is closed.",
       "release": 2,
       "version": "1",
-      "effective": "2026-06-24"
+      "effective": "2026-07-03"
     },
     {
       "id": "EM-CR-1081",
@@ -4876,7 +4876,7 @@
       "body": "Receiving counted and accepted all 63 remaining units for order CR-1084 from shipment S-2126. The quantity discrepancy is closed.",
       "release": 2,
       "version": "1",
-      "effective": "2026-06-28"
+      "effective": "2026-07-07"
     },
     {
       "id": "EM-CR-1085",
@@ -5322,7 +5322,7 @@
       "body": "Receiving counted and accepted all 61 remaining units for order CR-1088 from shipment S-2134. The quantity discrepancy is closed.",
       "release": 2,
       "version": "1",
-      "effective": "2026-07-02"
+      "effective": "2026-07-11"
     },
     {
       "id": "EM-CR-1089",

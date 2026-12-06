@@ -8,6 +8,7 @@ on:
         options: [focused, full]
         default: focused
 env:
+  COMPOSE_FILE: "compose.yaml:compose.ontology.yaml"
   REALBENCH_COMPILER_DEBUG: "1"
 jobs:
   ontology:

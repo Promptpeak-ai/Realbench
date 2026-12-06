@@ -168,8 +168,11 @@ def model_turn(provider, model, messages, credentials, *, tools=(), max_tokens=2
                 raise Blocked("OpenRouter has no compatible endpoint for native tool calling on this model") from exc
         raise
     reply = json.loads(raw)
+    choices = reply.get("choices") if isinstance(reply, dict) else None
+    if not isinstance(choices, list) or not choices or not isinstance(choices[0], dict) or not isinstance(choices[0].get("message"), dict):
+        raise Blocked("Provider returned no usable completion choice")
     usage = reply.get("usage") or {}
-    return reply["choices"][0]["message"], {
+    return choices[0]["message"], {
         "input": usage.get("prompt_tokens", 0), "output": usage.get("completion_tokens", 0),
         "served_model": reply.get("model", model), "upstream": reply.get("provider"), "cost_usd": usage.get("cost"),
     }

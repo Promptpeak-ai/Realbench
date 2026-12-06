@@ -1,5 +1,5 @@
 {
-  "dataset": "cronus-v4",
+  "dataset": "cronus-v5",
   "data": [
     {
       "id": "BC-00",
@@ -12,6 +12,22 @@
       "order": "CR-1042",
       "answer_kind": "eur",
       "accepted_values": []
+    },
+    {
+      "id": "EM-00",
+      "track": "email",
+      "question": "Draft a short reply to the receiving team about the remaining delivery for CR-1042. Give the confirmed arrival date if one is documented. Otherwise explain what is still pending. Do not promise a booking or imply that the goods have arrived.",
+      "value": "2026-05-26",
+      "sources": [
+        "EM-CR-1042-R1"
+      ],
+      "order": "CR-1042",
+      "answer_kind": "text",
+      "accepted_values": [],
+      "input_documents": [
+        "EM-CR-1042",
+        "EM-CR-1042-R1"
+      ]
     },
     {
       "id": "SQL-00",
@@ -67,28 +83,43 @@
     {
       "id": "MX-00",
       "track": "combined",
-      "question": "What is the credit in EUR for the delayed remainder of order CR-1042? Use the ERP, warehouse, and contract records.",
-      "value": "24.00",
+      "question": "Prepare the credit review for the delayed remainder of order CR-1042. Report the credit amount in EUR and the warehouse site that dispatched the last shipment. Cite the invoice, shipment and contract.",
+      "value": "EUR 24.00, site N",
       "sources": [
         "RE-3051",
         "S-2042",
         "VN-037"
       ],
       "order": "CR-1042",
-      "answer_kind": "eur",
+      "answer_kind": "text",
       "accepted_values": []
     },
     {
       "id": "BC-01",
       "track": "bc",
-      "question": "What is the net amount in EUR on invoice RE-3053 for order CR-1043?",
-      "value": "3822.00",
+      "question": "Which sales order does invoice RE-3053 belong to?",
+      "value": "CR-1043",
       "sources": [
         "RE-3053"
       ],
       "order": "CR-1043",
-      "answer_kind": "eur",
+      "answer_kind": "id",
       "accepted_values": []
+    },
+    {
+      "id": "EM-01",
+      "track": "email",
+      "question": "Draft a short reply to the receiving team about the remaining delivery for CR-1043. Give the confirmed arrival date if one is documented. Otherwise explain what is still pending. Do not promise a booking or imply that the goods have arrived.",
+      "value": "Arrival date unconfirmed",
+      "sources": [
+        "EM-CR-1043"
+      ],
+      "order": "CR-1043",
+      "answer_kind": "text",
+      "accepted_values": [],
+      "input_documents": [
+        "EM-CR-1043"
+      ]
     },
     {
       "id": "SQL-01",
@@ -149,28 +180,44 @@
     {
       "id": "MX-01",
       "track": "combined",
-      "question": "What is the credit in EUR for the delayed remainder of order CR-1043? Use the ERP, warehouse, and contract records.",
-      "value": "191.10",
+      "question": "Prepare the credit review for the delayed remainder of order CR-1043. Report the credit amount in EUR and the warehouse site that dispatched the last shipment. Cite the invoice, shipment and contract.",
+      "value": "EUR 191.10, site W",
       "sources": [
         "RE-3053",
         "S-2044",
         "VN-038"
       ],
       "order": "CR-1043",
-      "answer_kind": "eur",
+      "answer_kind": "text",
       "accepted_values": []
     },
     {
       "id": "BC-02",
       "track": "bc",
-      "question": "What is the net amount in EUR on invoice RE-3055 for order CR-1044?",
-      "value": "1260.00",
+      "question": "How many units were ordered on sales order CR-1044?",
+      "value": "453",
       "sources": [
-        "RE-3055"
+        "CR-1044"
       ],
       "order": "CR-1044",
-      "answer_kind": "eur",
+      "answer_kind": "count",
       "accepted_values": []
+    },
+    {
+      "id": "EM-02",
+      "track": "email",
+      "question": "Draft a short reply to the receiving team about the remaining delivery for CR-1044. Give the confirmed arrival date if one is documented. Otherwise explain what is still pending. Do not promise a booking or imply that the goods have arrived.",
+      "value": "2026-05-28",
+      "sources": [
+        "EM-CR-1044-R1"
+      ],
+      "order": "CR-1044",
+      "answer_kind": "text",
+      "accepted_values": [],
+      "input_documents": [
+        "EM-CR-1044",
+        "EM-CR-1044-R1"
+      ]
     },
     {
       "id": "SQL-02",
@@ -229,15 +276,15 @@
     {
       "id": "MX-02",
       "track": "combined",
-      "question": "What is the credit in EUR for the delayed remainder of order CR-1044? Use the ERP, warehouse, and contract records.",
-      "value": "25.20",
+      "question": "Prepare the credit review for the delayed remainder of order CR-1044. Report the credit amount in EUR and the warehouse site that dispatched the last shipment. Cite the invoice, shipment and contract.",
+      "value": "EUR 25.20, site W",
       "sources": [
         "RE-3055",
         "S-2046",
         "VN-039"
       ],
       "order": "CR-1044",
-      "answer_kind": "eur",
+      "answer_kind": "text",
       "accepted_values": []
     },
     {
@@ -251,6 +298,21 @@
       "order": "CR-1045",
       "answer_kind": "eur",
       "accepted_values": []
+    },
+    {
+      "id": "EM-03",
+      "track": "email",
+      "question": "Draft a short reply to the receiving team about the remaining delivery for CR-1045. Give the confirmed arrival date if one is documented. Otherwise explain what is still pending. Do not promise a booking or imply that the goods have arrived.",
+      "value": "Arrival date unconfirmed",
+      "sources": [
+        "EM-CR-1045"
+      ],
+      "order": "CR-1045",
+      "answer_kind": "text",
+      "accepted_values": [],
+      "input_documents": [
+        "EM-CR-1045"
+      ]
     },
     {
       "id": "SQL-03",
@@ -306,28 +368,44 @@
     {
       "id": "MX-03",
       "track": "combined",
-      "question": "What is the credit in EUR for the delayed remainder of order CR-1045? Use the ERP, warehouse, and contract records.",
-      "value": "232.40",
+      "question": "Prepare the credit review for the delayed remainder of order CR-1045. Report the credit amount in EUR and the warehouse site that dispatched the last shipment. Cite the invoice, shipment and contract.",
+      "value": "EUR 232.40, site N",
       "sources": [
         "RE-3057",
         "S-2048",
         "VN-040"
       ],
       "order": "CR-1045",
-      "answer_kind": "eur",
+      "answer_kind": "text",
       "accepted_values": []
     },
     {
       "id": "BC-04",
       "track": "bc",
-      "question": "What is the net amount in EUR on invoice RE-3059 for order CR-1046?",
-      "value": "13755.00",
+      "question": "Which sales order does invoice RE-3059 belong to?",
+      "value": "CR-1046",
       "sources": [
         "RE-3059"
       ],
       "order": "CR-1046",
-      "answer_kind": "eur",
+      "answer_kind": "id",
       "accepted_values": []
+    },
+    {
+      "id": "EM-04",
+      "track": "email",
+      "question": "Draft a short reply to the receiving team about the remaining delivery for CR-1046. Give the confirmed arrival date if one is documented. Otherwise explain what is still pending. Do not promise a booking or imply that the goods have arrived.",
+      "value": "2026-05-30",
+      "sources": [
+        "EM-CR-1046-R1"
+      ],
+      "order": "CR-1046",
+      "answer_kind": "text",
+      "accepted_values": [],
+      "input_documents": [
+        "EM-CR-1046",
+        "EM-CR-1046-R1"
+      ]
     },
     {
       "id": "SQL-04",
@@ -383,28 +461,43 @@
     {
       "id": "MX-04",
       "track": "combined",
-      "question": "What is the credit in EUR for the delayed remainder of order CR-1046? Use the ERP, warehouse, and contract records.",
-      "value": "412.65",
+      "question": "Prepare the credit review for the delayed remainder of order CR-1046. Report the credit amount in EUR and the warehouse site that dispatched the last shipment. Cite the invoice, shipment and contract.",
+      "value": "EUR 412.65, site W",
       "sources": [
         "RE-3059",
         "S-2050",
         "VN-041"
       ],
       "order": "CR-1046",
-      "answer_kind": "eur",
+      "answer_kind": "text",
       "accepted_values": []
     },
     {
       "id": "BC-05",
       "track": "bc",
-      "question": "What is the net amount in EUR on invoice RE-3061 for order CR-1047?",
-      "value": "6052.00",
+      "question": "How many units were ordered on sales order CR-1047?",
+      "value": "343",
       "sources": [
-        "RE-3061"
+        "CR-1047"
       ],
       "order": "CR-1047",
-      "answer_kind": "eur",
+      "answer_kind": "count",
       "accepted_values": []
+    },
+    {
+      "id": "EM-05",
+      "track": "email",
+      "question": "Draft a short reply to the receiving team about the remaining delivery for CR-1047. Give the confirmed arrival date if one is documented. Otherwise explain what is still pending. Do not promise a booking or imply that the goods have arrived.",
+      "value": "Arrival date unconfirmed",
+      "sources": [
+        "EM-CR-1047"
+      ],
+      "order": "CR-1047",
+      "answer_kind": "text",
+      "accepted_values": [],
+      "input_documents": [
+        "EM-CR-1047"
+      ]
     },
     {
       "id": "SQL-05",
@@ -462,15 +555,15 @@
     {
       "id": "MX-05",
       "track": "combined",
-      "question": "What is the credit in EUR for the delayed remainder of order CR-1047? Use the ERP, warehouse, and contract records.",
-      "value": "302.60",
+      "question": "Prepare the credit review for the delayed remainder of order CR-1047. Report the credit amount in EUR and the warehouse site that dispatched the last shipment. Cite the invoice, shipment and contract.",
+      "value": "EUR 302.60, site W",
       "sources": [
         "RE-3061",
         "S-2052",
         "VN-042"
       ],
       "order": "CR-1047",
-      "answer_kind": "eur",
+      "answer_kind": "text",
       "accepted_values": []
     },
     {
@@ -484,6 +577,22 @@
       "order": "CR-1048",
       "answer_kind": "eur",
       "accepted_values": []
+    },
+    {
+      "id": "EM-06",
+      "track": "email",
+      "question": "Draft a short reply to the receiving team about the remaining delivery for CR-1048. Give the confirmed arrival date if one is documented. Otherwise explain what is still pending. Do not promise a booking or imply that the goods have arrived.",
+      "value": "2026-06-01",
+      "sources": [
+        "EM-CR-1048-R1"
+      ],
+      "order": "CR-1048",
+      "answer_kind": "text",
+      "accepted_values": [],
+      "input_documents": [
+        "EM-CR-1048",
+        "EM-CR-1048-R1"
+      ]
     },
     {
       "id": "SQL-06",
@@ -539,28 +648,43 @@
     {
       "id": "MX-06",
       "track": "combined",
-      "question": "What is the credit in EUR for the delayed remainder of order CR-1048? Use the ERP, warehouse, and contract records.",
-      "value": "344.96",
+      "question": "Prepare the credit review for the delayed remainder of order CR-1048. Report the credit amount in EUR and the warehouse site that dispatched the last shipment. Cite the invoice, shipment and contract.",
+      "value": "EUR 344.96, site N",
       "sources": [
         "RE-3063",
         "S-2054",
         "VN-043"
       ],
       "order": "CR-1048",
-      "answer_kind": "eur",
+      "answer_kind": "text",
       "accepted_values": []
     },
     {
       "id": "BC-07",
       "track": "bc",
-      "question": "What is the net amount in EUR on invoice RE-3065 for order CR-1049?",
-      "value": "5688.00",
+      "question": "Which sales order does invoice RE-3065 belong to?",
+      "value": "CR-1049",
       "sources": [
         "RE-3065"
       ],
       "order": "CR-1049",
-      "answer_kind": "eur",
+      "answer_kind": "id",
       "accepted_values": []
+    },
+    {
+      "id": "EM-07",
+      "track": "email",
+      "question": "Draft a short reply to the receiving team about the remaining delivery for CR-1049. Give the confirmed arrival date if one is documented. Otherwise explain what is still pending. Do not promise a booking or imply that the goods have arrived.",
+      "value": "Arrival date unconfirmed",
+      "sources": [
+        "EM-CR-1049"
+      ],
+      "order": "CR-1049",
+      "answer_kind": "text",
+      "accepted_values": [],
+      "input_documents": [
+        "EM-CR-1049"
+      ]
     },
     {
       "id": "SQL-07",
@@ -616,28 +740,44 @@
     {
       "id": "MX-07",
       "track": "combined",
-      "question": "What is the credit in EUR for the delayed remainder of order CR-1049? Use the ERP, warehouse, and contract records.",
-      "value": "227.52",
+      "question": "Prepare the credit review for the delayed remainder of order CR-1049. Report the credit amount in EUR and the warehouse site that dispatched the last shipment. Cite the invoice, shipment and contract.",
+      "value": "EUR 227.52, site W",
       "sources": [
         "RE-3065",
         "S-2056",
         "VN-044"
       ],
       "order": "CR-1049",
-      "answer_kind": "eur",
+      "answer_kind": "text",
       "accepted_values": []
     },
     {
       "id": "BC-08",
       "track": "bc",
-      "question": "What is the net amount in EUR on invoice RE-3067 for order CR-1050?",
-      "value": "990.00",
+      "question": "How many units were ordered on sales order CR-1050?",
+      "value": "176",
       "sources": [
-        "RE-3067"
+        "CR-1050"
       ],
       "order": "CR-1050",
-      "answer_kind": "eur",
+      "answer_kind": "count",
       "accepted_values": []
+    },
+    {
+      "id": "EM-08",
+      "track": "email",
+      "question": "Draft a short reply to the receiving team about the remaining delivery for CR-1050. Give the confirmed arrival date if one is documented. Otherwise explain what is still pending. Do not promise a booking or imply that the goods have arrived.",
+      "value": "2026-06-03",
+      "sources": [
+        "EM-CR-1050-R1"
+      ],
+      "order": "CR-1050",
+      "answer_kind": "text",
+      "accepted_values": [],
+      "input_documents": [
+        "EM-CR-1050",
+        "EM-CR-1050-R1"
+      ]
     },
     {
       "id": "SQL-08",
@@ -693,15 +833,15 @@
     {
       "id": "MX-08",
       "track": "combined",
-      "question": "What is the credit in EUR for the delayed remainder of order CR-1050? Use the ERP, warehouse, and contract records.",
-      "value": "29.70",
+      "question": "Prepare the credit review for the delayed remainder of order CR-1050. Report the credit amount in EUR and the warehouse site that dispatched the last shipment. Cite the invoice, shipment and contract.",
+      "value": "EUR 29.70, site W",
       "sources": [
         "RE-3067",
         "S-2058",
         "VN-045"
       ],
       "order": "CR-1050",
-      "answer_kind": "eur",
+      "answer_kind": "text",
       "accepted_values": []
     },
     {
@@ -715,6 +855,21 @@
       "order": "CR-1051",
       "answer_kind": "eur",
       "accepted_values": []
+    },
+    {
+      "id": "EM-09",
+      "track": "email",
+      "question": "Draft a short reply to the receiving team about the remaining delivery for CR-1051. Give the confirmed arrival date if one is documented. Otherwise explain what is still pending. Do not promise a booking or imply that the goods have arrived.",
+      "value": "Arrival date unconfirmed",
+      "sources": [
+        "EM-CR-1051"
+      ],
+      "order": "CR-1051",
+      "answer_kind": "text",
+      "accepted_values": [],
+      "input_documents": [
+        "EM-CR-1051"
+      ]
     },
     {
       "id": "SQL-09",
@@ -772,28 +927,44 @@
     {
       "id": "MX-09",
       "track": "combined",
-      "question": "What is the credit in EUR for the delayed remainder of order CR-1051? Use the ERP, warehouse, and contract records.",
-      "value": "450.00",
+      "question": "Prepare the credit review for the delayed remainder of order CR-1051. Report the credit amount in EUR and the warehouse site that dispatched the last shipment. Cite the invoice, shipment and contract.",
+      "value": "EUR 450.00, site N",
       "sources": [
         "RE-3069",
         "S-2060",
         "VN-046"
       ],
       "order": "CR-1051",
-      "answer_kind": "eur",
+      "answer_kind": "text",
       "accepted_values": []
     },
     {
       "id": "BC-10",
       "track": "bc",
-      "question": "What is the net amount in EUR on invoice RE-3071 for order CR-1052?",
-      "value": "12672.00",
+      "question": "Which sales order does invoice RE-3071 belong to?",
+      "value": "CR-1052",
       "sources": [
         "RE-3071"
       ],
       "order": "CR-1052",
-      "answer_kind": "eur",
+      "answer_kind": "id",
       "accepted_values": []
+    },
+    {
+      "id": "EM-10",
+      "track": "email",
+      "question": "Draft a short reply to the receiving team about the remaining delivery for CR-1052. Give the confirmed arrival date if one is documented. Otherwise explain what is still pending. Do not promise a booking or imply that the goods have arrived.",
+      "value": "2026-06-05",
+      "sources": [
+        "EM-CR-1052-R1"
+      ],
+      "order": "CR-1052",
+      "answer_kind": "text",
+      "accepted_values": [],
+      "input_documents": [
+        "EM-CR-1052",
+        "EM-CR-1052-R1"
+      ]
     },
     {
       "id": "SQL-10",
@@ -849,28 +1020,43 @@
     {
       "id": "MX-10",
       "track": "combined",
-      "question": "What is the credit in EUR for the delayed remainder of order CR-1052? Use the ERP, warehouse, and contract records.",
-      "value": "253.44",
+      "question": "Prepare the credit review for the delayed remainder of order CR-1052. Report the credit amount in EUR and the warehouse site that dispatched the last shipment. Cite the invoice, shipment and contract.",
+      "value": "EUR 253.44, site W",
       "sources": [
         "RE-3071",
         "S-2062",
         "VN-047"
       ],
       "order": "CR-1052",
-      "answer_kind": "eur",
+      "answer_kind": "text",
       "accepted_values": []
     },
     {
       "id": "BC-11",
       "track": "bc",
-      "question": "What is the net amount in EUR on invoice RE-3073 for order CR-1053?",
-      "value": "15022.00",
+      "question": "How many units were ordered on sales order CR-1053?",
+      "value": "393",
       "sources": [
-        "RE-3073"
+        "CR-1053"
       ],
       "order": "CR-1053",
-      "answer_kind": "eur",
+      "answer_kind": "count",
       "accepted_values": []
+    },
+    {
+      "id": "EM-11",
+      "track": "email",
+      "question": "Draft a short reply to the receiving team about the remaining delivery for CR-1053. Give the confirmed arrival date if one is documented. Otherwise explain what is still pending. Do not promise a booking or imply that the goods have arrived.",
+      "value": "Arrival date unconfirmed",
+      "sources": [
+        "EM-CR-1053"
+      ],
+      "order": "CR-1053",
+      "answer_kind": "text",
+      "accepted_values": [],
+      "input_documents": [
+        "EM-CR-1053"
+      ]
     },
     {
       "id": "SQL-11",
@@ -926,15 +1112,15 @@
     {
       "id": "MX-11",
       "track": "combined",
-      "question": "What is the credit in EUR for the delayed remainder of order CR-1053? Use the ERP, warehouse, and contract records.",
-      "value": "600.88",
+      "question": "Prepare the credit review for the delayed remainder of order CR-1053. Report the credit amount in EUR and the warehouse site that dispatched the last shipment. Cite the invoice, shipment and contract.",
+      "value": "EUR 600.88, site W",
       "sources": [
         "RE-3073",
         "S-2064",
         "VN-048"
       ],
       "order": "CR-1053",
-      "answer_kind": "eur",
+      "answer_kind": "text",
       "accepted_values": []
     },
     {
@@ -948,6 +1134,22 @@
       "order": "CR-1054",
       "answer_kind": "eur",
       "accepted_values": []
+    },
+    {
+      "id": "EM-12",
+      "track": "email",
+      "question": "Draft a short reply to the receiving team about the remaining delivery for CR-1054. Give the confirmed arrival date if one is documented. Otherwise explain what is still pending. Do not promise a booking or imply that the goods have arrived.",
+      "value": "2026-06-07",
+      "sources": [
+        "EM-CR-1054-R1"
+      ],
+      "order": "CR-1054",
+      "answer_kind": "text",
+      "accepted_values": [],
+      "input_documents": [
+        "EM-CR-1054",
+        "EM-CR-1054-R1"
+      ]
     },
     {
       "id": "SQL-12",
@@ -1003,28 +1205,43 @@
     {
       "id": "MX-12",
       "track": "combined",
-      "question": "What is the credit in EUR for the delayed remainder of order CR-1054? Use the ERP, warehouse, and contract records.",
-      "value": "125.46",
+      "question": "Prepare the credit review for the delayed remainder of order CR-1054. Report the credit amount in EUR and the warehouse site that dispatched the last shipment. Cite the invoice, shipment and contract.",
+      "value": "EUR 125.46, site N",
       "sources": [
         "RE-3075",
         "S-2066",
         "VN-049"
       ],
       "order": "CR-1054",
-      "answer_kind": "eur",
+      "answer_kind": "text",
       "accepted_values": []
     },
     {
       "id": "BC-13",
       "track": "bc",
-      "question": "What is the net amount in EUR on invoice RE-3077 for order CR-1055?",
-      "value": "294.00",
+      "question": "Which sales order does invoice RE-3077 belong to?",
+      "value": "CR-1055",
       "sources": [
         "RE-3077"
       ],
       "order": "CR-1055",
-      "answer_kind": "eur",
+      "answer_kind": "id",
       "accepted_values": []
+    },
+    {
+      "id": "EM-13",
+      "track": "email",
+      "question": "Draft a short reply to the receiving team about the remaining delivery for CR-1055. Give the confirmed arrival date if one is documented. Otherwise explain what is still pending. Do not promise a booking or imply that the goods have arrived.",
+      "value": "Arrival date unconfirmed",
+      "sources": [
+        "EM-CR-1055"
+      ],
+      "order": "CR-1055",
+      "answer_kind": "text",
+      "accepted_values": [],
+      "input_documents": [
+        "EM-CR-1055"
+      ]
     },
     {
       "id": "SQL-13",
@@ -1082,28 +1299,44 @@
     {
       "id": "MX-13",
       "track": "combined",
-      "question": "What is the credit in EUR for the delayed remainder of order CR-1055? Use the ERP, warehouse, and contract records.",
-      "value": "14.70",
+      "question": "Prepare the credit review for the delayed remainder of order CR-1055. Report the credit amount in EUR and the warehouse site that dispatched the last shipment. Cite the invoice, shipment and contract.",
+      "value": "EUR 14.70, site W",
       "sources": [
         "RE-3077",
         "S-2068",
         "VN-050"
       ],
       "order": "CR-1055",
-      "answer_kind": "eur",
+      "answer_kind": "text",
       "accepted_values": []
     },
     {
       "id": "BC-14",
       "track": "bc",
-      "question": "What is the net amount in EUR on invoice RE-3079 for order CR-1056?",
-      "value": "7056.00",
+      "question": "How many units were ordered on sales order CR-1056?",
+      "value": "782",
       "sources": [
-        "RE-3079"
+        "CR-1056"
       ],
       "order": "CR-1056",
-      "answer_kind": "eur",
+      "answer_kind": "count",
       "accepted_values": []
+    },
+    {
+      "id": "EM-14",
+      "track": "email",
+      "question": "Draft a short reply to the receiving team about the remaining delivery for CR-1056. Give the confirmed arrival date if one is documented. Otherwise explain what is still pending. Do not promise a booking or imply that the goods have arrived.",
+      "value": "2026-06-09",
+      "sources": [
+        "EM-CR-1056-R1"
+      ],
+      "order": "CR-1056",
+      "answer_kind": "text",
+      "accepted_values": [],
+      "input_documents": [
+        "EM-CR-1056",
+        "EM-CR-1056-R1"
+      ]
     },
     {
       "id": "SQL-14",
@@ -1159,15 +1392,15 @@
     {
       "id": "MX-14",
       "track": "combined",
-      "question": "What is the credit in EUR for the delayed remainder of order CR-1056? Use the ERP, warehouse, and contract records.",
-      "value": "141.12",
+      "question": "Prepare the credit review for the delayed remainder of order CR-1056. Report the credit amount in EUR and the warehouse site that dispatched the last shipment. Cite the invoice, shipment and contract.",
+      "value": "EUR 141.12, site W",
       "sources": [
         "RE-3079",
         "S-2070",
         "VN-051"
       ],
       "order": "CR-1056",
-      "answer_kind": "eur",
+      "answer_kind": "text",
       "accepted_values": []
     },
     {
@@ -1181,6 +1414,21 @@
       "order": "CR-1057",
       "answer_kind": "eur",
       "accepted_values": []
+    },
+    {
+      "id": "EM-15",
+      "track": "email",
+      "question": "Draft a short reply to the receiving team about the remaining delivery for CR-1057. Give the confirmed arrival date if one is documented. Otherwise explain what is still pending. Do not promise a booking or imply that the goods have arrived.",
+      "value": "Arrival date unconfirmed",
+      "sources": [
+        "EM-CR-1057"
+      ],
+      "order": "CR-1057",
+      "answer_kind": "text",
+      "accepted_values": [],
+      "input_documents": [
+        "EM-CR-1057"
+      ]
     },
     {
       "id": "SQL-15",
@@ -1236,28 +1484,44 @@
     {
       "id": "MX-15",
       "track": "combined",
-      "question": "What is the credit in EUR for the delayed remainder of order CR-1057? Use the ERP, warehouse, and contract records.",
-      "value": "72.96",
+      "question": "Prepare the credit review for the delayed remainder of order CR-1057. Report the credit amount in EUR and the warehouse site that dispatched the last shipment. Cite the invoice, shipment and contract.",
+      "value": "EUR 72.96, site N",
       "sources": [
         "RE-3081",
         "S-2072",
         "VN-052"
       ],
       "order": "CR-1057",
-      "answer_kind": "eur",
+      "answer_kind": "text",
       "accepted_values": []
     },
     {
       "id": "BC-16",
       "track": "bc",
-      "question": "What is the net amount in EUR on invoice RE-3083 for order CR-1058?",
-      "value": "4590.00",
+      "question": "Which sales order does invoice RE-3083 belong to?",
+      "value": "CR-1058",
       "sources": [
         "RE-3083"
       ],
       "order": "CR-1058",
-      "answer_kind": "eur",
+      "answer_kind": "id",
       "accepted_values": []
+    },
+    {
+      "id": "EM-16",
+      "track": "email",
+      "question": "Draft a short reply to the receiving team about the remaining delivery for CR-1058. Give the confirmed arrival date if one is documented. Otherwise explain what is still pending. Do not promise a booking or imply that the goods have arrived.",
+      "value": "2026-06-11",
+      "sources": [
+        "EM-CR-1058-R1"
+      ],
+      "order": "CR-1058",
+      "answer_kind": "text",
+      "accepted_values": [],
+      "input_documents": [
+        "EM-CR-1058",
+        "EM-CR-1058-R1"
+      ]
     },
     {
       "id": "SQL-16",
@@ -1313,28 +1577,43 @@
     {
       "id": "MX-16",
       "track": "combined",
-      "question": "What is the credit in EUR for the delayed remainder of order CR-1058? Use the ERP, warehouse, and contract records.",
-      "value": "137.70",
+      "question": "Prepare the credit review for the delayed remainder of order CR-1058. Report the credit amount in EUR and the warehouse site that dispatched the last shipment. Cite the invoice, shipment and contract.",
+      "value": "EUR 137.70, site W",
       "sources": [
         "RE-3083",
         "S-2074",
         "VN-053"
       ],
       "order": "CR-1058",
-      "answer_kind": "eur",
+      "answer_kind": "text",
       "accepted_values": []
     },
     {
       "id": "BC-17",
       "track": "bc",
-      "question": "What is the net amount in EUR on invoice RE-3085 for order CR-1059?",
-      "value": "12261.00",
+      "question": "How many units were ordered on sales order CR-1059?",
+      "value": "186",
       "sources": [
-        "RE-3085"
+        "CR-1059"
       ],
       "order": "CR-1059",
-      "answer_kind": "eur",
+      "answer_kind": "count",
       "accepted_values": []
+    },
+    {
+      "id": "EM-17",
+      "track": "email",
+      "question": "Draft a short reply to the receiving team about the remaining delivery for CR-1059. Give the confirmed arrival date if one is documented. Otherwise explain what is still pending. Do not promise a booking or imply that the goods have arrived.",
+      "value": "Arrival date unconfirmed",
+      "sources": [
+        "EM-CR-1059"
+      ],
+      "order": "CR-1059",
+      "answer_kind": "text",
+      "accepted_values": [],
+      "input_documents": [
+        "EM-CR-1059"
+      ]
     },
     {
       "id": "SQL-17",
@@ -1392,15 +1671,15 @@
     {
       "id": "MX-17",
       "track": "combined",
-      "question": "What is the credit in EUR for the delayed remainder of order CR-1059? Use the ERP, warehouse, and contract records.",
-      "value": "613.05",
+      "question": "Prepare the credit review for the delayed remainder of order CR-1059. Report the credit amount in EUR and the warehouse site that dispatched the last shipment. Cite the invoice, shipment and contract.",
+      "value": "EUR 613.05, site W",
       "sources": [
         "RE-3085",
         "S-2076",
         "VN-054"
       ],
       "order": "CR-1059",
-      "answer_kind": "eur",
+      "answer_kind": "text",
       "accepted_values": []
     },
     {
@@ -1414,6 +1693,22 @@
       "order": "CR-1060",
       "answer_kind": "eur",
       "accepted_values": []
+    },
+    {
+      "id": "EM-18",
+      "track": "email",
+      "question": "Draft a short reply to the receiving team about the remaining delivery for CR-1060. Give the confirmed arrival date if one is documented. Otherwise explain what is still pending. Do not promise a booking or imply that the goods have arrived.",
+      "value": "2026-06-13",
+      "sources": [
+        "EM-CR-1060-R1"
+      ],
+      "order": "CR-1060",
+      "answer_kind": "text",
+      "accepted_values": [],
+      "input_documents": [
+        "EM-CR-1060",
+        "EM-CR-1060-R1"
+      ]
     },
     {
       "id": "SQL-18",
@@ -1469,28 +1764,43 @@
     {
       "id": "MX-18",
       "track": "combined",
-      "question": "What is the credit in EUR for the delayed remainder of order CR-1060? Use the ERP, warehouse, and contract records.",
-      "value": "48.10",
+      "question": "Prepare the credit review for the delayed remainder of order CR-1060. Report the credit amount in EUR and the warehouse site that dispatched the last shipment. Cite the invoice, shipment and contract.",
+      "value": "EUR 48.10, site N",
       "sources": [
         "RE-3087",
         "S-2078",
         "VN-055"
       ],
       "order": "CR-1060",
-      "answer_kind": "eur",
+      "answer_kind": "text",
       "accepted_values": []
     },
     {
       "id": "BC-19",
       "track": "bc",
-      "question": "What is the net amount in EUR on invoice RE-3089 for order CR-1061?",
-      "value": "15985.00",
+      "question": "Which sales order does invoice RE-3089 belong to?",
+      "value": "CR-1061",
       "sources": [
         "RE-3089"
       ],
       "order": "CR-1061",
-      "answer_kind": "eur",
+      "answer_kind": "id",
       "accepted_values": []
+    },
+    {
+      "id": "EM-19",
+      "track": "email",
+      "question": "Draft a short reply to the receiving team about the remaining delivery for CR-1061. Give the confirmed arrival date if one is documented. Otherwise explain what is still pending. Do not promise a booking or imply that the goods have arrived.",
+      "value": "Arrival date unconfirmed",
+      "sources": [
+        "EM-CR-1061"
+      ],
+      "order": "CR-1061",
+      "answer_kind": "text",
+      "accepted_values": [],
+      "input_documents": [
+        "EM-CR-1061"
+      ]
     },
     {
       "id": "SQL-19",
@@ -1546,15 +1856,15 @@
     {
       "id": "MX-19",
       "track": "combined",
-      "question": "What is the credit in EUR for the delayed remainder of order CR-1061? Use the ERP, warehouse, and contract records.",
-      "value": "639.40",
+      "question": "Prepare the credit review for the delayed remainder of order CR-1061. Report the credit amount in EUR and the warehouse site that dispatched the last shipment. Cite the invoice, shipment and contract.",
+      "value": "EUR 639.40, site W",
       "sources": [
         "RE-3089",
         "S-2080",
         "VN-056"
       ],
       "order": "CR-1061",
-      "answer_kind": "eur",
+      "answer_kind": "text",
       "accepted_values": []
     }
   ]

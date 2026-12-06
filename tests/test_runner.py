@@ -73,6 +73,10 @@ class RunnerTests(unittest.TestCase):
                 continue
             tracks.add(case.track)
             reply = emails[case.sources[0]]
+            if case.track == "email" and "in_reply_to" not in reply:
+                self.assertEqual(case.input_documents, (reply["id"],))
+                self.assertEqual(case.value, "Arrival date unconfirmed")
+                continue
             original = emails[reply["in_reply_to"]]
             self.assertEqual((original["release"], reply["release"]), (1, 2))
             self.assertEqual(original["thread_id"], reply["thread_id"])
@@ -81,7 +85,7 @@ class RunnerTests(unittest.TestCase):
             if case.track == "retrieve":
                 self.assertIn(reply["id"], WIKI[case.order]["sources"])
                 self.assertIn(reply["id"], [doc["id"] for doc in find_documents(case.question)])
-        self.assertEqual(tracks, {"ingest", "retrieve"})
+        self.assertEqual(tracks, {"email", "ingest", "retrieve"})
 
     def test_wiki_updates_receive_the_authoritative_document(self):
         documents = {doc["id"]: doc for doc in DOCS}
