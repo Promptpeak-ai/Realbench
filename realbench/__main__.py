@@ -97,7 +97,8 @@ def get_run(id, summary_only=False, include_attempts=False):
         if row is None:
             raise KeyError(id)
         fields = ("json_object('id', case_id, 'attempt', attempt, 'track', json_extract(payload, '$.track'), "
-                  "'question', json_extract(payload, '$.question'), 'status', json_extract(payload, '$.status'))") if summary_only else "payload"
+                  "'question', json_extract(payload, '$.question'), 'status', json_extract(payload, '$.status'))") if summary_only else (
+                      "json_remove(payload, '$.judge_prompt', '$.judge_response')")
         results = [json.loads(item[0]) for item in db.execute(
             f"SELECT {fields} FROM results WHERE run_id=? ORDER BY case_id, attempt", (id,))]
         artifact = db.execute("SELECT payload FROM ontology_builds WHERE run_id=?", (id,)).fetchone()
@@ -175,6 +176,7 @@ def get_attempt(id, case_id, number):
             raise KeyError(case_id)
         attempt = {**attempt_record(case, number), "status": "pending" if live else "unavailable"}
     return {**attempt, "run_state": run["state"], "provider": run["provider"], "model": run["model"],
+            "judge_provider": settings.get("judge_provider", ""), "judge_model": settings.get("judge_model", ""),
             "track_label": LABELS.get(attempt["track"], attempt["track"])}
 
 def public_settings(settings):

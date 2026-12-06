@@ -43,7 +43,9 @@ def evaluate(step, settings, credentials, key):
         prompt = comparison_prompt(case, reference, result["actual"], result["tool_calls"],
                                    before=before, documents=documents)
         provider, model = settings["judge_provider"], settings["judge_model"]
+        result["judge_prompt"] = prompt
         raw, usage = model_completion(provider, model, prompt, credentials)
+        result["judge_response"] = raw
         result["usage"] = [*result["usage"], {**usage, "role": "judge"}]
         verdict = comparison_verdict(raw)
         result.update(status="pass" if verdict["pass"] else "fail", observer_status="completed",

@@ -17,7 +17,7 @@ Open [http://localhost:8080](http://localhost:8080). Compose starts the web app,
 3. RealBench runs 20 cases per configured area and three attempts per case, up to four attempts concurrently by default. Change the limit with `REALBENCH_PARALLELISM` in `.env` (1–32). Watch **Live progress**, then open or download the Markdown report. Compare runs using the same dataset, judge configuration and scoring version under **Compare models**.
 4. For local models use **Install local model** in Integrations and then choose the same model identifier under **New run**. Model weights are downloaded on demand into the Compose volume. The bundled Ollama endpoint is the default. Set `LOCAL_BASE_URL` only to use a different OpenAI-compatible endpoint reachable from the worker. Use `LOCAL_API_KEY` if required. OpenRouter automatically routes the selected model. Tool cases require a tool-capable endpoint and show as blocked when none is available. The report lists the upstream inference providers actually used. Set `OPENROUTER_UPSTREAM` only when you want to pin an endpoint for a controlled comparison. Provider credentials can be entered in the UI.
 
-Open an attempt under **Test cases** in Live progress or the report to compare expected and actual answers. The attempt shows its current phase, the first candidate request, source IDs, tool calls and the judge's reasoning as they become available. Each attempt has its own link.
+Open an attempt under **Test cases** in Live progress or the report to compare expected and actual answers. The attempt shows its current phase, the first candidate request, source IDs, tool calls, the Observer prompt with the evidence it received, and the verdict with its rationale. Each attempt has its own link.
 
 ## Business Central MCP
 

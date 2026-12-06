@@ -280,10 +280,15 @@ function attemptStages(row, title) {
         <h3>Arguments</h3><pre class="preview">${e(displayValue(call.arguments))}</pre>
         <h3>Tool response</h3><pre class="preview">${e(displayValue(call.result))}</pre></details>`).join("")}
     </details>
-    <details id="comparison" class="fold"><summary id="comparison-toggle">4. Comparison and verdict</summary>
+    <details id="comparison" class="fold"><summary id="comparison-toggle">4. Review method and verdict</summary>
       ${row.execution_status ? `<p class="report-meta">Execution ${stateBadge(row.execution_status)} · Observer ${stateBadge(row.observer_status)}</p>` : ""}
+      ${row.judge_prompt ? `<details id="observer-prompt" class="fold"><summary>Observer prompt and evidence</summary>
+        <p class="muted">${e(row.judge_provider)} · ${e(row.judge_model)}</p>
+        <pre class="preview">${e(row.judge_prompt)}</pre></details>` : ""}
+      ${row.judge_response != null ? `<details id="observer-response" class="fold"><summary>Observer response</summary>
+        <pre class="preview">${e(row.judge_response)}</pre></details>` : ""}
+      <h3>Verdict and deviations</h3>
       <p>${e(row.judge?.reason || row.detail || "Awaiting comparison.")}</p>
-      ${row.judge ? `<p class="muted">${e(row.judge.model)}</p>` : ""}
       ${row.usage?.length ? `<details id="model-usage" class="fold"><summary>Model usage</summary><pre class="preview">${e(displayValue(row.usage))}</pre></details>` : ""}
     </details>
   </article>

@@ -82,6 +82,14 @@ assert attempt["expected"]["value"] and "[INC-114]" in attempt["actual"]["wiki_p
 assert attempt["wiki_revision"] == 1 and attempt["wiki_before"]
 assert (attempt["execution_status"], attempt["observer_status"]) == ("executed", "completed")
 assert attempt["judge"]["pass"] is True
+assert (attempt["judge_provider"], attempt["judge_model"]) == ("local", "fixture-judge")
+instructions, evidence = attempt["judge_prompt"].split("\n", 1)
+assert "independent Observer" in instructions
+evidence = json.loads(evidence)
+assert evidence["expected"] == attempt["expected"]
+assert evidence["actual"] == attempt["actual"]
+assert evidence["task"] == attempt["question"]
+assert json.loads(attempt["judge_response"])["reason"] == attempt["judge"]["reason"]
 assert attempt["preparation"]["analysis"] == "Reference source: INC-114."
 assert attempt["expected"]["outcome"] == "Expected: C-318."
 assert attempt["expected"] == api(f"runs/{id}/attempts/IN-00/2")["expected"]
@@ -102,7 +110,7 @@ for result in run["results"]:
     if result["status"] == "pass":
         assert result["judge"]["pass"]
         assert result["usage"][-1]["role"] == "judge"
-    assert "checks" not in result["judge"]
+    assert "checks" not in result["judge"] and "judge_prompt" not in result and "judge_response" not in result
 report = read("/api/runs/" + id + "/report.md")
 assert b"Judge: local / fixture-judge" in report and b"Case analysis" in report
 assert any(row["id"] == id for row in api("runs"))
