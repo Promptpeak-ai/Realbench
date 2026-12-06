@@ -25,17 +25,38 @@ class RunnerTests(unittest.TestCase):
     def test_candidate_execution_is_separate_from_judging(self):
         case = self.by_track["sql"]
         usage = {"input": 1, "output": 1}
-        candidate_tool = {"tool": "warehouse_sql", "arguments": {"sql": "SELECT quantity, shipment_id"}}
+        candidate_tool = {"id": "call_1", "type": "function",
+                          "function": {"name": "warehouse_sql", "arguments": '{"sql": "SELECT quantity, shipment_id"}'}}
         candidate_answer = {"value": "eighty units", "sources": [case.sources[0]]}
-        replies = [(json.dumps(obj), usage) for obj in (candidate_tool, candidate_answer)]
-        with patch("realbench.runner.model_completion", side_effect=replies) as model, \
+        replies = [({"content": "I will look it up.", "tool_calls": [candidate_tool]}, usage),
+                   ({"content": json.dumps(candidate_answer)}, usage)]
+        sent = []
+
+        def turn(provider, model, messages, credentials, **options):
+            sent.append((model, list(messages), options["tools"]))
+            return replies.pop(0)
+
+        with patch("realbench.connectors.model_turn", side_effect=turn), \
              patch("realbench.runner.query_warehouse", return_value={"rows": [[80, case.sources[0]]]}):
             result = execute(case, self.run, 1, {})
         self.assertEqual(result["status"], "executed")
         self.assertEqual(result["actual"], candidate_answer)
-        self.assertEqual([call.args[1] for call in model.call_args_list], ["candidate", "candidate"])
+        self.assertEqual([model for model, _, _ in sent], ["candidate", "candidate"])
+        self.assertEqual(sent[0][2][0]["input_schema"]["required"], ["sql"])
+        self.assertEqual(sent[1][1][-2]["tool_calls"], [candidate_tool])
+        self.assertEqual(sent[1][1][-1]["tool_call_id"], "call_1")
+        self.assertEqual(result["tool_calls"][0]["call_id"], "call_1")
         self.assertNotIn("expected", result)
         self.assertNotIn("judge", result)
+
+    def test_candidate_text_never_executes_a_tool(self):
+        text = '{"tool":"wiki_search","arguments":{"query":"CR-1042"}}'
+        with patch("realbench.connectors.model_turn", return_value=({"content": text}, {})) as turn, \
+             patch("realbench.runner.find_documents") as search:
+            result = execute(self.by_track["retrieve"], self.run, 1, {})
+        turn.assert_called_once()
+        search.assert_not_called()
+        self.assertEqual(result["tool_calls"], [])
 
     def test_reference_search_returns_matching_order(self):
         matches = find_documents("What credit applies to CR-1042?")

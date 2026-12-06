@@ -130,27 +130,95 @@ def list_models(provider, credentials):
 
 
 def model_completion(provider, model, prompt, credentials, max_tokens=1300):
+    message, usage = model_turn(provider, model, [{"role": "user", "content": prompt}],
+                                credentials, max_tokens=max_tokens)
+    return message_text(provider, message), usage
+
+
+def model_turn(provider, model, messages, credentials, *, tools=(), max_tokens=2500):
     if provider == "anthropic":
-        _, raw = request("https://api.anthropic.com/v1/messages",
-                         {"model": model, "max_tokens": max_tokens, "messages": [{"role": "user", "content": prompt}]},
-                         anthropic_headers(credentials))
+        payload = {"model": model, "max_tokens": max_tokens, "messages": messages}
+        if tools:
+            payload["tools"] = list(tools)
+        _, raw = request("https://api.anthropic.com/v1/messages", payload, anthropic_headers(credentials))
         reply = json.loads(raw)
-        output = "".join(part.get("text", "") for part in reply["content"] if part["type"] == "text")
         usage = reply.get("usage", {})
-        return output, {"input": usage.get("input_tokens", 0), "output": usage.get("output_tokens", 0),
-                        "served_model": reply.get("model", model)}
+        return {"role": "assistant", "content": reply["content"]}, {
+            "input": usage.get("input_tokens", 0), "output": usage.get("output_tokens", 0),
+            "served_model": reply.get("model", model),
+        }
     base, headers = compatible_endpoint(provider, credentials)
-    payload = {"model": model, "messages": [{"role": "user", "content": prompt}]}
+    payload = {"model": model, "messages": messages}
+    if tools:
+        payload["tools"] = [
+            {"type": "function", "function": {"name": tool["name"], "description": tool["description"],
+                                             "parameters": tool["input_schema"]}}
+            for tool in tools
+        ]
     if provider == "openrouter":
         upstream = routing_upstream()
         payload["provider"] = {"order": [upstream], "only": [upstream], "allow_fallbacks": False}
+        if tools:
+            payload["provider"]["require_parameters"] = True
     _, raw = request(base + "/chat/completions", payload, headers)
     reply = json.loads(raw)
     usage = reply.get("usage") or {}
-    return reply["choices"][0]["message"]["content"] or "", {
+    return reply["choices"][0]["message"], {
         "input": usage.get("prompt_tokens", 0), "output": usage.get("completion_tokens", 0),
         "served_model": reply.get("model", model), "upstream": reply.get("provider"), "cost_usd": usage.get("cost"),
     }
+
+
+def message_text(provider, message):
+    if provider == "anthropic":
+        return "".join(part["text"] for part in message["content"] if part["type"] == "text")
+    return message.get("content") or ""
+
+
+def text_tool(name, description, parameter, hint):
+    return {"name": name, "description": description,
+            "schema": {"type": "object", "properties": {parameter: {"type": "string", "description": hint}},
+                       "required": [parameter], "additionalProperties": False}}
+
+
+class ToolConversation:
+    def __init__(self, provider, model, prompt, credentials, tools):
+        self.provider = provider
+        self.model = model
+        self.credentials = credentials
+        self.messages = [{"role": "user", "content": prompt}]
+        self.tools = [{"name": tool["name"], "description": tool.get("description", ""),
+                       "input_schema": tool.get("schema") or {"type": "object"}} for tool in tools]
+
+    def complete(self):
+        message, usage = model_turn(self.provider, self.model, self.messages, self.credentials, tools=self.tools)
+        if self.provider == "anthropic":
+            calls = [(part["id"], part["name"], part["input"]) for part in message["content"]
+                     if part["type"] == "tool_use"]
+            assistant = message
+        else:
+            tool_calls = message.get("tool_calls") or []
+            calls = [(call["id"], call["function"]["name"], parse_object(call["function"]["arguments"]))
+                     for call in tool_calls]
+            assistant = {"role": "assistant", "tool_calls": tool_calls}
+            if message.get("content") is not None:
+                assistant["content"] = message["content"]
+            if self.provider == "openrouter" and message.get("reasoning_details"):
+                assistant["reasoning_details"] = message["reasoning_details"]
+        if calls:
+            self.messages.append(assistant)
+        return message_text(self.provider, message), calls, usage
+
+    def add_results(self, results):
+        if self.provider == "anthropic":
+            self.messages.append({"role": "user", "content": [
+                {"type": "tool_result", "tool_use_id": call_id, "content": content}
+                for call_id, content in results
+            ]})
+        else:
+            self.messages.extend({"role": "tool", "tool_call_id": call_id, "content": content}
+                                 for call_id, content in results)
+
 
 def parse_object(text):
     text = re.sub(r"^\s*```(?:json)?\s*|\s*```\s*$", "", text.strip())
@@ -236,10 +304,10 @@ class RunOntology:
 
     def tools(self):
         return [
-            {"name": "search_terms", "description": "Search the current model's compiled business glossary.",
-             "schema": {"query": "a term name or concept, such as shipment"}},
-            {"name": "get_term_columns", "description": "Resolve a term to source warehouse columns.",
-             "schema": {"term_id": "id from search_terms"}},
+            text_tool("search_terms", "Search the current model's compiled business glossary.",
+                      "query", "A term name or concept, such as shipment"),
+            text_tool("get_term_columns", "Resolve a term to source warehouse columns.",
+                      "term_id", "ID returned by search_terms"),
         ]
 
     def call(self, name, arguments):

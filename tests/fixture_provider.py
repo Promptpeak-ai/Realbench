@@ -36,6 +36,7 @@ class FixtureProvider(BaseHTTPRequestHandler):
             return
         request = json.loads(self.rfile.read(int(self.headers["Content-Length"])))
         model = request["model"]
+        message = {}
         prompt = request["messages"][0]["content"]
         if model == "fixture-judge":
             payload = json.loads(prompt.split("\n", 1)[1])
@@ -62,7 +63,20 @@ class FixtureProvider(BaseHTTPRequestHandler):
                 body = content.split("\n", 1)[1]
                 answer = f"{previous}\n\n{body} [{source}]"
             else:
-                answer = json.dumps({"value": "Fixture answer", "sources": []})
+                tools = {tool["function"]["name"]: tool["function"] for tool in request.get("tools", [])}
+                name, arguments = (("wiki_search", {"query": "CR-1042"}) if "wiki_search" in tools
+                                   else ("warehouse_sql", {"sql": "SELECT id FROM shipments LIMIT 1"}))
+                assert tools[name]["parameters"]["required"] == list(arguments)
+                if request["messages"][-1]["role"] == "tool":
+                    result = request["messages"][-1]
+                    assert result["tool_call_id"] == request["messages"][-2]["tool_calls"][0]["id"]
+                    payload = json.loads(result["content"])
+                    assert payload["source_documents"] if name == "wiki_search" else payload["rows"]
+                    answer = json.dumps({"value": "Fixture answer", "sources": []})
+                else:
+                    message["tool_calls"] = [{"id": "fixture-call", "type": "function",
+                                              "function": {"name": name, "arguments": json.dumps(arguments)}}]
+                    answer = None
         else:
             self.send_error(400)
             return
@@ -75,7 +89,7 @@ class FixtureProvider(BaseHTTPRequestHandler):
         finally:
             with cls.lock:
                 cls.active -= 1
-        self.reply({"model": model, "choices": [{"message": {"content": answer}}]})
+        self.reply({"model": model, "choices": [{"message": {"role": "assistant", "content": answer, **message}}]})
 
 
 if __name__ == "__main__":

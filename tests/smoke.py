@@ -97,6 +97,10 @@ for area in run["summary"]:
     assert area["eligible"] == 20
     assert area["stable"] == (20 if area["track"] == "ingest" else 0)
 for result in run["results"]:
+    if result["track"] in {"sql", "retrieve"}:
+        assert result["tool_protocol"] == "native"
+        assert len(result["tool_calls"]) == 1
+        assert result["tool_calls"][0]["call_id"] == "fixture-call"
     if result["status"] == "pass":
         assert result["judge"]["pass"]
         assert result["usage"][-1]["role"] == "judge"

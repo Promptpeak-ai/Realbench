@@ -79,6 +79,8 @@ def report(run):
                          f"{safe(preparation['analysis'])}")
         if "observer_status" in row:
             lines.append(f"  - Execution: {safe(row['execution_status'])}. Observer: {safe(row['observer_status'])}.")
+        if row.get("tool_protocol") == "native":
+            lines.append("  - Tool protocol: native API tool calling.")
         if "wiki_revision" in row:
             lines.append(f"  - Wiki revision: {row['wiki_revision']}.")
         checks = row.get("score_checks")
