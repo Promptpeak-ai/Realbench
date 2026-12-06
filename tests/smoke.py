@@ -64,9 +64,9 @@ for _ in range(600):
     run = api("runs/" + id + "?detail=summary&attempts=1")
     assert len(run["attempts"]) == run["total"]
     if not preparing:
-        preparing = next((attempt for attempt in run["attempts"] if attempt["phase"] == "expectation"), None)
+        preparing = next((attempt for attempt in run["attempts"] if attempt.get("phase") == "expectation"), None)
     if not running:
-        running = next((attempt for attempt in run["attempts"] if attempt["phase"] == "candidate"), None)
+        running = next((attempt for attempt in run["attempts"] if attempt.get("phase") == "candidate"), None)
     if not observing:
         observing = next((attempt for attempt in run["attempts"] if attempt["status"] == "evaluating"), None)
     if run["state"] == "completed":
