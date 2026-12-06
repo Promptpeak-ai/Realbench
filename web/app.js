@@ -101,7 +101,7 @@ function start() {
         <p>Measure how models handle real business workflows, from email replies to warehouse queries and wiki updates.</p>
       </div>
       <dl class="launch-facts">
-        <div><dt>Test areas</dt><dd>${tracks.length}</dd></div>
+        <div><dt>Selected areas</dt><dd id="selected-areas">${tracks.length}</dd></div>
         <div><dt>Cases</dt><dd id="selected-cases">${meta.cases}</dd></div>
         <div><dt>Attempts per case</dt><dd>${meta.attempts}</dd></div>
       </dl>
@@ -143,7 +143,9 @@ function start() {
   form.querySelectorAll('[name="area"]').forEach(input => input.addEventListener("change", updateButton));
   let submitting = false;
   function updateButton() {
-    const cases = selected().reduce((sum, area) => sum + meta.case_counts[area], 0);
+    const areas = selected();
+    document.querySelector("#selected-areas").textContent = areas.length;
+    const cases = areas.reduce((sum, area) => sum + meta.case_counts[area], 0);
     document.querySelector("#selected-cases").textContent = cases;
     button.disabled = submitting || !cases || !model.value || !judge.value;
     const message = submitting ? "Queuing benchmark…" : !available.length ? "Configure a provider to get started."
