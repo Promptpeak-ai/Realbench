@@ -6,9 +6,8 @@ import time
 
 from .connectors import Blocked, InvalidAnswer, model_completion
 from .corpus import CASES_BY_ID
-from . import legacy_scoring
-from .runner import parallelism, reference_for, wiki_input
-from .scoring import SCORING_VERSION, SCORING_WITH_EXPECTATIONS, comparison_prompt, comparison_verdict
+from .runner import parallelism, reference_for
+from .scoring import SCORING_VERSION, comparison_prompt, comparison_verdict
 from .storage import close_evaluated_run, journal, secret_values
 
 
@@ -35,25 +34,18 @@ def evaluate(step, settings, credentials, key):
         result["observer_status"] = "skipped"
         return result
     started = time.monotonic()
-    scoring = settings.get("scoring")
     try:
         before, documents = None, ()
         if case.track == "ingest":
             before, page = stored_wiki(key, result["wiki_revision"])
-            documents = (result["preparation"]["inputs"]["incoming_documents"]
-                         if scoring in SCORING_WITH_EXPECTATIONS else wiki_input(case)[1])
+            documents = result["preparation"]["inputs"]["incoming_documents"]
             result.update(actual={"wiki_page": page}, wiki_before=before)
-        if scoring == SCORING_VERSION:
-            prompt = comparison_prompt(case, reference, result["actual"], result["tool_calls"],
-                                       before=before, documents=documents)
-            parse_verdict, max_tokens = comparison_verdict, 1300
-        else:
-            prompt, parse_verdict, max_tokens = legacy_scoring.observer_request(
-                scoring, case, reference, result["actual"], result["tool_calls"], before=before, documents=documents)
+        prompt = comparison_prompt(case, reference, result["actual"], result["tool_calls"],
+                                   before=before, documents=documents)
         provider, model = settings["judge_provider"], settings["judge_model"]
-        raw, usage = model_completion(provider, model, prompt, credentials, max_tokens=max_tokens)
+        raw, usage = model_completion(provider, model, prompt, credentials)
         result["usage"] = [*result["usage"], {**usage, "role": "judge"}]
-        verdict = parse_verdict(raw)
+        verdict = comparison_verdict(raw)
         result.update(status="pass" if verdict["pass"] else "fail", observer_status="completed",
                       judge={"provider": provider, "model": model, **verdict})
     except (Blocked, InvalidAnswer) as exc:
@@ -77,15 +69,27 @@ def claim():
     with journal() as db:
         return db.execute("""
             UPDATE observations SET state='running'
-            WHERE rowid=(SELECT rowid FROM observations WHERE state='queued' ORDER BY rowid LIMIT 1)
+            WHERE rowid=(
+              SELECT observations.rowid FROM observations JOIN runs ON runs.id=observations.run_id
+              WHERE observations.state='queued' AND json_extract(runs.settings, '$.scoring')=?
+              ORDER BY observations.rowid LIMIT 1
+            )
             RETURNING *, (SELECT settings FROM runs WHERE id=observations.run_id) AS settings
-        """).fetchone()
+        """, (SCORING_VERSION,)).fetchone()
 
 
-def work():
+def resume_evaluations():
     # One observer service owns the queue. Resume work claimed by its previous process.
     with journal() as db:
         db.execute("UPDATE observations SET state='queued' WHERE state='running'")
+        db.execute("""
+            UPDATE runs SET state='interrupted', finished=CURRENT_TIMESTAMP
+            WHERE state='evaluating' AND json_extract(settings, '$.scoring') IS NOT ?
+        """, (SCORING_VERSION,))
+
+
+def work():
+    resume_evaluations()
     workers = parallelism()
     with ThreadPoolExecutor(max_workers=workers) as pool:
         pending = set()

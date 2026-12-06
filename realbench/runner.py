@@ -12,8 +12,7 @@ from .connectors import (
     Blocked, InvalidAnswer, MCP, RunOntology, ToolConversation, model_completion, parse_object, request, text_tool,
 )
 from .corpus import CASES, DOCS, LABELS, TABLES, TRACKS, VERSION, WIKI
-from .legacy_scoring import RUNNABLE_SCORING
-from .scoring import ANSWER_FORMATS, EXPECTATION_CACHE_VERSION, SCORING_WITH_EXPECTATIONS, expectation_prompt
+from .scoring import ANSWER_FORMATS, EXPECTATION_CACHE_VERSION, SCORING_VERSION, expectation_prompt
 from .storage import close_evaluated_run, journal, query_warehouse, secret_values
 from . import provision
 
@@ -275,17 +274,17 @@ def build_ontology(run, credentials):
     save_build(run_id, artifact)
     return artifact
 
-def record_attempt(case, run, attempt, credentials, ontology=None, prepared=None):
+def record_attempt(case, run, attempt, credentials, prepared, ontology=None):
     key = (run["id"], case.id, attempt)
 
     def observe(payload):
         with journal() as db:
             db.execute("INSERT INTO attempt_activity VALUES (?,?,?,?) "
                        "ON CONFLICT(run_id,case_id,attempt) DO UPDATE SET payload=excluded.payload",
-                       (*key, json.dumps({**payload, **(prepared or {})})))
+                       (*key, json.dumps({**payload, **prepared})))
 
     result = execute(case, run, attempt, credentials, ontology, observe=observe)
-    result.update(prepared or {})
+    result.update(prepared)
     with journal() as db:
         if result["status"] == "executed" and case.track == "ingest":
             before, _ = wiki_input(case)
@@ -324,7 +323,7 @@ def run_case(case, run, settings, credentials, ontology=None):
             for row in records
         ])
     for row in records:
-        record_attempt(case, run, row["attempt"], credentials, ontology, prepared)
+        record_attempt(case, run, row["attempt"], credentials, prepared, ontology)
 
 
 def run_plan(run, settings, credentials):
@@ -334,21 +333,14 @@ def run_plan(run, settings, credentials):
         build = pool.submit(build_ontology, run, credentials) if ontology_cases and settings["ao_enabled"] else None
         pending = []
 
-        def enqueue(case, ontology=None):
-            if settings.get("scoring") in SCORING_WITH_EXPECTATIONS:
-                pending.append(pool.submit(run_case, case, run, settings, credentials, ontology))
-            else:
-                for attempt in range(1, ATTEMPTS + 1):
-                    pending.append(pool.submit(record_attempt, case, run, attempt, credentials, ontology))
-
         try:
             for case in cases:
                 if not build or case.track != "ontology":
-                    enqueue(case)
+                    pending.append(pool.submit(run_case, case, run, settings, credentials))
             if build:
                 ontology = build.result()
                 for case in ontology_cases:
-                    enqueue(case, ontology)
+                    pending.append(pool.submit(run_case, case, run, settings, credentials, ontology))
             for task in as_completed(pending):
                 task.result()
         except Exception:
@@ -373,7 +365,7 @@ def work():
             credentials = secret_values()
             settings = json.loads(run["settings"])
             if (run["provider"] == "demo" or run["plan"] != VERSION
-                    or settings.get("scoring") not in RUNNABLE_SCORING):
+                    or settings.get("scoring") != SCORING_VERSION):
                 with journal() as db:
                     db.execute("UPDATE runs SET state='interrupted', finished=CURRENT_TIMESTAMP WHERE id=?", (run["id"],))
                 continue

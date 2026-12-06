@@ -129,7 +129,7 @@ def get_run(id, summary_only=False, include_attempts=False):
     ontology = json.loads(artifact[0]) if artifact else None
     if summary_only and ontology:
         ontology = {key: ontology.get(key) for key in ("state", "detail")}
-    run.update(done=len(results), execution_done=len(results) + pending_count, observer_pending=pending_count,
+    run.update(done=len(results), execution_done=len(results) + pending_count, observer_pending=pending_count if settings.get("scoring") == SCORING_VERSION else 0,
                summary=summarize(results, settings.get("track_plan", TRACKS)),
                scoring=settings.get("scoring", LEGACY_SCORING),
                parallelism=settings.get("parallelism"),
@@ -145,7 +145,7 @@ def get_run(id, summary_only=False, include_attempts=False):
                 for number in range(1, ATTEMPTS + 1):
                     phase = activity.get((case.id, number))
                     state = ("running" if phase else "pending") if row["state"] in {"running", "queued"} else "unavailable"
-                    if (observer_state := pending_keys.get((case.id, number))):
+                    if (observer_state := pending_keys.get((case.id, number))) and settings.get("scoring") == SCORING_VERSION:
                         state, phase = "evaluating", "observer" if observer_state == "running" else "observer_queue"
                     states[case.id, number] = dict(id=case.id, track=case.track, question=case.question,
                                                    attempt=number, status=state, phase=phase)
@@ -178,8 +178,12 @@ def get_attempt(id, case_id, number):
     if result:
         attempt = json.loads(result[0])
     elif evaluation:
-        attempt = {**snapshot, "execution_status": snapshot["status"], "observer_status": evaluation["state"],
-                   "status": "evaluating", "phase": "observer" if evaluation["state"] == "running" else "observer_queue"}
+        if settings.get("scoring") == SCORING_VERSION:
+            attempt = {**snapshot, "execution_status": snapshot["status"], "observer_status": evaluation["state"],
+                       "status": "evaluating", "phase": "observer" if evaluation["state"] == "running" else "observer_queue"}
+        else:
+            attempt = {**snapshot, "execution_status": snapshot["status"], "observer_status": "skipped",
+                       "status": "unavailable", "detail": "This attempt was awaiting judgment when its scoring version was retired."}
     elif draft:
         attempt = {**json.loads(draft[0]), "status": "running" if live else "unavailable"}
     else:
