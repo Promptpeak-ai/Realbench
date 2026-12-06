@@ -16,9 +16,43 @@ class ToolConversationTests(unittest.TestCase):
 
     @patch.dict("os.environ", {"OPENROUTER_UPSTREAM": "test-provider"})
     def test_compatible_endpoints_use_native_calls(self):
-        for provider in ("openai", "openrouter", "local"):
+        for provider in ("openrouter", "local"):
             with self.subTest(provider=provider):
                 self.check_provider(provider)
+
+    def test_openai_responses_replays_reasoning_and_matches_parallel_calls(self):
+        outputs = [{"type": "reasoning", "encrypted_content": "opaque", "summary": []}]
+        for i in ("1", "2"):
+            outputs.append({"type": "function_call", "id": "item" + i, "call_id": "call" + i,
+                            "name": "lookup", "arguments": json.dumps({"query": i})})
+        final = [{"type": "message", "content": [{"type": "output_text", "text": "Done."}]}]
+        conversation = ToolConversation("openai", "model", "Read both records", {"OPENAI_API_KEY": "test"}, [self.tool])
+        sent = []
+        def send(url, payload, headers):
+            self.assertTrue(url.endswith("/responses"))
+            sent.append(deepcopy(payload))
+            return {}, json.dumps({"status": "completed", "output": outputs if len(sent) == 1 else final,
+                                   "usage": {"input_tokens": 12, "output_tokens": 8}})
+        with patch("realbench.connectors.request", side_effect=send):
+            _, calls, usage = conversation.complete()
+            self.assertEqual(calls, [("call1", "lookup", {"query": "1"}), ("call2", "lookup", {"query": "2"})])
+            conversation.add_results([("call1", "first"), ("call2", "second")])
+            self.assertEqual(conversation.complete()[:2], ("Done.", []))
+        self.assertFalse(sent[0]["store"])
+        self.assertEqual(sent[0]["tools"][0]["parameters"], self.tool["schema"])
+        self.assertEqual(sent[1]["input"][1:-2], outputs)
+        self.assertEqual(sent[1]["input"][-2:], [
+            {"type": "function_call_output", "call_id": "call1", "output": "first"},
+            {"type": "function_call_output", "call_id": "call2", "output": "second"}])
+        self.assertEqual((usage["input"], usage["output"]), (12, 8))
+
+    def test_incomplete_openai_turn_does_not_execute_partial_calls(self):
+        conversation = ToolConversation("openai", "model", "Read a record", {"OPENAI_API_KEY": "test"}, [self.tool])
+        reply = {"status": "incomplete", "output": [{"type": "function_call", "arguments": "{"}]}
+        with patch("realbench.connectors.request", return_value=({}, json.dumps(reply))):
+            with self.assertRaises(Blocked):
+                conversation.complete()
+        self.assertEqual(len(conversation.messages), 1)
 
     def test_anthropic_matches_results_to_each_call(self):
         self.check_provider("anthropic")

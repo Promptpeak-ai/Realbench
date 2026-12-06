@@ -199,7 +199,31 @@ class ToolConversation:
         self.tools = [{"name": tool["name"], "description": tool.get("description", ""),
                        "input_schema": tool.get("schema") or {"type": "object"}} for tool in tools]
 
+    def _openai_response(self):
+        base, headers = compatible_endpoint("openai", self.credentials)
+        tools = [{"type": "function", "name": tool["name"], "description": tool["description"],
+                  "parameters": tool["input_schema"], "strict": False} for tool in self.tools]
+        _, raw = request(base + "/responses", {"model": self.model, "input": self.messages,
+                         "tools": tools, "store": False, "include": ["reasoning.encrypted_content"]}, headers)
+        reply = json.loads(raw)
+        if not isinstance(reply, dict) or reply.get("status") != "completed":
+            raise Blocked("OpenAI returned no completed tool conversation turn")
+        output = reply.get("output")
+        if not isinstance(output, list) or not output or not all(isinstance(item, dict) for item in output):
+            raise Blocked("OpenAI returned no completed tool conversation turn")
+        calls = [(item["call_id"], item["name"], parse_object(item["arguments"]))
+                 for item in output if item["type"] == "function_call"]
+        text = "".join(part.get("text", part.get("refusal", "")) for item in output
+                       if item["type"] == "message" for part in item["content"])
+        if calls:
+            self.messages.extend(output)
+        usage = reply.get("usage") or {}
+        return text, calls, {"input": usage.get("input_tokens", 0), "output": usage.get("output_tokens", 0),
+                             "served_model": reply.get("model", self.model)}
+
     def complete(self):
+        if self.provider == "openai":
+            return self._openai_response()
         message, usage = model_turn(self.provider, self.model, self.messages, self.credentials, tools=self.tools)
         if self.provider == "anthropic":
             calls = [(part["id"], part["name"], part["input"]) for part in message["content"]
@@ -219,7 +243,10 @@ class ToolConversation:
         return message_text(self.provider, message), calls, usage
 
     def add_results(self, results):
-        if self.provider == "anthropic":
+        if self.provider == "openai":
+            self.messages.extend({"type": "function_call_output", "call_id": call_id, "output": content}
+                                 for call_id, content in results)
+        elif self.provider == "anthropic":
             self.messages.append({"role": "user", "content": [
                 {"type": "tool_result", "tool_use_id": call_id, "content": content}
                 for call_id, content in results
