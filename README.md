@@ -19,6 +19,18 @@ Open [http://localhost:8080](http://localhost:8080). Compose starts the web app,
 
 Open an attempt under **Test cases** in Live progress or the report to compare expected and actual answers. The attempt shows its current phase, the first candidate request, source IDs, tool calls, the Observer prompt with the evidence it received, and the verdict with its rationale. Each attempt has its own link.
 
+### Validate an Observer model
+
+Use a current judge model that has passed the acceptance check and record its full identifier when sharing scores. The prepared expectations are reused across candidate models evaluated with the same judge. The current review checks the complete result and its sources for factual regressions, internally contradictory answers, and changes of business status. Equivalent wording and representations can pass. Scores apply to the selected candidate, judge, data, and scoring version.
+
+To check the judge before using it for a release or comparison, the opt-in acceptance check uses 36 labeled SQL and Wiki results outside the regular run plan. It tests correct paraphrases and deliberately introduced business errors. It makes paid OpenAI calls. Install the project requirements and provide an OpenAI API key through the environment:
+
+```sh
+PYTHONPATH=. python3 tests/observer_controls.py gpt-6.2-sol
+```
+
+The check exits with a failure if the judge disagrees with a known verdict. Use the same judge and scoring version across candidates in a comparison.
+
 ## Business Central MCP
 
 Business Central is optional. The ERP and cross-system areas appear in the run plan when Business Central is enabled and has a URL and a read-only tool allowlist. Enable it and provide a Streamable HTTP MCP URL, a comma-separated allowlist of its read-only tool names, and a bearer token if the server requires one. Use **Check saved connection** to initialize MCP and confirm the advertised tool names and input schemas. The app does not write to the MCP server or perform interactive OAuth. Use a valid bearer token or an authenticated MCP gateway when needed.

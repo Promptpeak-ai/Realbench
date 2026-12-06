@@ -20,7 +20,7 @@ def api(path, body=None):
 meta = api("meta")
 assert set(meta["tracks"]) == {"sql", "ontology", "ingest", "retrieve"}
 assert meta["cases"] == 80
-assert meta["scoring"] == "observer-v5"
+assert meta["scoring"] == "observer-v6"
 assert "local" in meta["configured_providers"]
 assert {model["id"] for model in api("models?provider=local")["models"]} == {"fixture-candidate", "fixture-judge"}
 for provider, error in (("local", "judge"), ("unknown", "supported provider")):

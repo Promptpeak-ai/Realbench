@@ -105,11 +105,11 @@ class ObserverTests(unittest.TestCase):
         reply = "# Receiving\nConfirmed: May 27 [EM-CR-1043-R1]."
 
         def completion(provider, model, prompt, credentials):
-            if model == "judge":
+            if model in {"judge", "second-judge"}:
                 return ('{"analysis":"Dispatch superseded the booking date.","outcome":"Use May 27."}', self.usage)
             self.assertNotIn("Use May 27.", prompt)
             with journal() as db:
-                self.assertEqual(db.execute("SELECT COUNT(*) FROM case_expectations").fetchone()[0], 1)
+                self.assertGreaterEqual(db.execute("SELECT COUNT(*) FROM case_expectations").fetchone()[0], 1)
             return reply, self.usage
 
         with TemporaryDirectory() as temporary, patch("realbench.storage.ROOT", Path(temporary)):
@@ -117,18 +117,20 @@ class ObserverTests(unittest.TestCase):
             with journal() as db:
                 db.executemany("INSERT INTO runs (id,state,provider,model,plan,total,settings) VALUES (?,?,?,?,?,?,?)",
                                [(key, "running", "local", "candidate", "cronus-v2", 3, run["settings"])
-                                for key in ("run", "second")])
+                                for key in ("run", "second", "third")])
             with patch("realbench.runner.model_completion", side_effect=completion) as model:
                 run_case(case, run, settings, {})
                 run_case(case, {**run, "id": "second", "model": "other"}, settings, {})
+                run_case(case, {**run, "id": "third"}, {**settings, "judge_model": "second-judge"}, {})
             self.assertEqual(sum(call.args[1] == "judge" for call in model.call_args_list), 1)
+            self.assertEqual(sum(call.args[1] == "second-judge" for call in model.call_args_list), 1)
             with journal() as db:
                 results = [json.loads(row[0]) for row in db.execute(
                     "SELECT payload FROM observations ORDER BY run_id, attempt")]
-            self.assertEqual([row["reused"] for row in results], [False] * 3 + [True] * 3)
-            self.assertEqual([row["expected"]["outcome"] for row in results], ["Use May 27."] * 6)
+            self.assertEqual([row["reused"] for row in results], [False] * 3 + [True] * 3 + [False] * 3)
+            self.assertEqual([row["expected"]["outcome"] for row in results], ["Use May 27."] * 9)
 
-    def test_v5_keeps_observer_verdict_for_unmodified_wiki_text(self):
+    def test_observer_keeps_verdict_for_unmodified_wiki_text(self):
 
         case = next(case for case in CASES if case.id == "IN-02")
         settings = {**self.settings, "scoring": SCORING_VERSION}

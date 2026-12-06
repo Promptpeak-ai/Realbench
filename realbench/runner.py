@@ -77,13 +77,13 @@ def prepare_expectation(case, settings, credentials):
         inputs["source_documents"] = [doc for doc in DOCS if doc["id"] in case.sources]
         if case.order in WIKI and case.track in {"retrieve", "combined"}:
             inputs["wiki_context"] = WIKI[case.order]
-    signature = sha256(json.dumps([VERSION, EXPECTATION_CACHE_VERSION, inputs], sort_keys=True).encode()).hexdigest()
+    author = {"provider": settings["judge_provider"], "model": settings["judge_model"]}
+    signature = sha256(json.dumps([VERSION, EXPECTATION_CACHE_VERSION, author, inputs], sort_keys=True).encode()).hexdigest()
     with journal() as db:
         row = db.execute("SELECT payload FROM case_expectations WHERE signature=?", (signature,)).fetchone()
     if row:
         return {**json.loads(row[0]), "reused": True}
 
-    author = {"provider": settings["judge_provider"], "model": settings["judge_model"]}
     started = time.monotonic()
     raw, usage = model_completion(author["provider"], author["model"], expectation_prompt(inputs), credentials)
     response = parse_object(raw)
