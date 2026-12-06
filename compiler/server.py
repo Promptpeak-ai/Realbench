@@ -8,6 +8,10 @@ import subprocess
 import sys
 from threading import Lock
 
+import psycopg
+
+from .task import drop_catalog
+
 BUILD = Lock()
 TIMEOUT_SECONDS = int(os.getenv("REALBENCH_ONTOLOGY_TIMEOUT_SECONDS", "2700"))
 
@@ -54,6 +58,10 @@ class Handler(BaseHTTPRequestHandler):
             output = json.loads(execution.stdout.strip().splitlines()[-1])
             self.send(200, output)
         except subprocess.TimeoutExpired:
+            try:
+                drop_catalog("rb_" + payload["id"])
+            except psycopg.Error:
+                print("Could not remove the timed-out ontology catalog", file=sys.stderr, flush=True)
             self.send(200, {"state": "blocked", "detail": "NVIDIA ontology build exceeded its configured time budget"})
         except (ValueError, IndexError):
             self.send(200, {"state": "blocked", "detail": "NVIDIA compiler returned an invalid catalog"})

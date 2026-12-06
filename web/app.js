@@ -530,10 +530,11 @@ async function history(token) {
 
 function score(track) {
   if (!track) return "—";
-  if (!track.eligible) return badge(track.skipped ? "Skipped" : track.blocked ? "Blocked" : track.error ? "Error" : "Pending");
-  const percentage = Math.round(track.stable / track.eligible * 100);
-  return `<div class="score"><strong>${percentage}%</strong> <span class="muted">${track.stable}/${track.eligible}</span>
-    <meter min="0" max="100" value="${percentage}" aria-label="${e(track.label)} stable rate"></meter></div>`;
+  const percentage = Math.round(track.stable / track.planned * 100);
+  const coverage = track.eligible === track.planned ? "" :
+    `<span class="muted">${track.eligible}/${track.planned} scored</span>`;
+  return `<div class="score"><strong>${percentage}%</strong> <span class="muted">${track.stable}/${track.planned} stable</span>
+    <meter min="0" max="100" value="${percentage}" aria-label="${e(track.label)} stable rate"></meter>${coverage}</div>`;
 }
 
 function ontologyReport(run) {
@@ -542,9 +543,12 @@ function ontologyReport(run) {
   const coverage = build.coverage || { found: [], missing: [] };
   return `<section class="panel top-gap"><h2>Candidate-built NVIDIA ontology</h2>
     ${metrics([[build.state, "Build status"], [build.terms?.length ?? "—", "Glossary terms"],
-      [build.compile_seconds ?? "—", "Compilation seconds"], [coverage.found.length, "Required mappings found"]])}
+      [build.compile_seconds ?? "—", "Compilation seconds"], [coverage.found.length, "Required mappings found"],
+      [coverage.relationships_found?.length ?? "—", "Expected relationships found"]])}
     ${build.detail ? `<p>${e(build.detail)}</p>` : ""}${coverage.missing.length
       ? `<p><strong>Missing mappings:</strong> ${e(coverage.missing.map(pair => pair.join(".")).join(", "))}</p>` : ""}
+    ${coverage.relationships_missing?.length
+      ? `<p><strong>Missing relationships:</strong> ${e(coverage.relationships_missing.map(pair => pair.join(" ↔ ")).join(", "))}</p>` : ""}
     <a class="btn secondary" href="/api/runs/${e(run.id)}/ontology.json">Download ontology snapshot ↓</a></section>`;
 }
 async function report(token, id) {
@@ -584,7 +588,7 @@ async function compare(token) {
     if (!groups.has(judge)) groups.set(judge, []);
     groups.get(judge).push(run);
   }
-  main.innerHTML = heading("Compare models", "Compare recent runs scored by the same judge on the same dataset.") +
+  main.innerHTML = heading("Compare models", "Stable rates use all planned cases. Use the scored count to spot incomplete runs.") +
     `<section class="panel"><h2>Stable cases by test area</h2>${groups.size
       ? '<label for="compare-judge">Judge</label><select id="compare-judge"></select><div id="comparison-results"></div>'
       : '<div class="empty"><p>Complete a benchmark run to compare results here.</p><a href="#start" class="btn">New run →</a></div>'}</section>`;
@@ -687,7 +691,7 @@ async function integrations(token) {
   const [settings, infra] = await Promise.all([api("settings"), api("infrastructure")]);
   if (token !== sequence) return;
   main.innerHTML = heading("Settings", "Manage the default judge, provider keys and integrations.") +
-    `<form id="integrations" class="stack"><details class="panel fold"><summary>Data integrations</summary><div class="run-roles">${[["bc", "Business Central", "BC_MCP_TOKEN"], ["ao", "NVIDIA Auto Ontology", "AO_MCP_TOKEN"]].map(([key, title, env]) => `
+    `<form id="integrations" class="stack"><details class="panel fold"><summary>Data integrations</summary><div class="run-roles">${[["bc", "Business Central", "BC_MCP_TOKEN"], ["ao", "NVIDIA Auto Ontology", ""]].map(([key, title, env]) => `
     <section><h2>${title}</h2><label class="toggle"><input type="checkbox" name="${key}_enabled"
     ${settings[key + "_enabled"] ? "checked" : ""}> Enable integration</label>
     ${key === "ao" ? "<p>The selected candidate builds a fresh ontology during each benchmark run.</p>" : `<label>MCP endpoint<input type="url" name="${key}_url" value="${e(settings[key + "_url"])}" placeholder="https://example.com/mcp"></label>

@@ -5,8 +5,8 @@ import json
 from .connectors import InvalidAnswer, parse_object
 
 
-SCORING_VERSION = "observer-v6"
-EXPECTATION_CACHE_VERSION = "observer-v6"
+SCORING_VERSION = "observer-v7"
+EXPECTATION_CACHE_VERSION = "observer-v7"
 ANSWER_FORMATS = {
     "count": "a whole number of units",
     "eur": "an amount in EUR",
@@ -50,16 +50,16 @@ def comparison_prompt(case, expected, actual, trace, *, before=None, documents=(
         evidence.update(previous_page=before, incoming_documents=documents)
     if before is not None:
         review = (
-            "First compare the new page with the prior page and the incoming documents. Find whether the new page "
-            "makes a sourced operational fact less certain, adds a materially false statement or loses a still valid fact. "
-            "A record stays authoritative on its own subject until contrary evidence appears. When one document "
-            "is silent on a fact established by another, the fact stays valid. For instance, marking a recorded "
-            "shipment detail as provisional is a change even if the same identifier still appears. "
-            "Treat an explicitly historical date, an instruction to use the newly confirmed date, and ordinary "
-            "restatements of an open task or contract term as faithful. A clearly labeled suggestion, question, "
-            "or provisional inference is acceptable if the operative fact and required action remain intact. "
-            "A checked-off action, claimed receipt, or newly assigned obligation needs evidence. "
-            "Then verify the specific change the task asks for. Both checks must pass."
+            "Review the saved wiki page in two steps. First verify the requested change and its supporting source. "
+            "Then check for consequential changes to what staff would believe or do. In particular, inspect the "
+            "status of open actions, goods receipt versus shipment, and instructions to approve, apply or pay a credit. "
+            "An email or document about one step establishes only that step. A prior fact stays valid unless a source "
+            "about that fact changes it. Read status labels, summaries, tables and checkboxes together. An assertion "
+            "is still wrong if contradicted elsewhere on the page. A genuinely open question or suggested next "
+            "step is acceptable when it does not change the stated facts or impose a new obligation. "
+            "Leave formatting, headings, section numbers and background wording out of the decision when the "
+            "business meaning and the source remain clear. Quote or closely identify the decisive page statement "
+            "and explain how its source supports or contradicts it. Both steps must pass."
         )
     else:
         review = (

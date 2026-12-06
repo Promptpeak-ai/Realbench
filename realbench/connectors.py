@@ -295,8 +295,6 @@ class MCP:
         if name not in self.permitted:
             raise InvalidAnswer("The model selected a tool outside the permitted catalog")
         result = self.rpc("tools/call", {"name": name, "arguments": arguments})
-        if result.get("isError"):
-            raise Blocked(f"MCP tool {name} reported an error")
         return result
 
 class RunOntology:

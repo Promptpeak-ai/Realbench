@@ -6,7 +6,7 @@ import unittest
 from unittest.mock import patch
 
 from realbench.corpus import CASES, DOCS, WIKI
-from realbench.runner import execute, find_documents, run_plan
+from realbench.runner import bounded_tool_result, summarize, execute, find_documents, run_plan
 
 class RunnerTests(unittest.TestCase):
     def setUp(self):
@@ -105,3 +105,23 @@ class RunnerTests(unittest.TestCase):
             run_plan(self.run, {"track_plan": tracks, "parallelism": 2, "ao_enabled": True}, {})
         builder.assert_called_once()
         self.assertCountEqual([call.args[0].track for call in recorded.call_args_list], tracks)
+
+
+class CoverageTests(unittest.TestCase):
+    def test_partial_plan_reports_planned_and_scored_cases(self):
+        def outcomes(case_id, statuses):
+            return [dict(track="sql", id=case_id, status=status) for status in statuses]
+
+        summary, = summarize(outcomes("SQL-00", ["pass"] * 3)
+                             + outcomes("SQL-01", ["error", "blocked", "pass"])
+                             + outcomes("SQL-02", ["fail", "blocked", "pass"]), ("sql",))
+        self.assertEqual((summary["stable"], summary["eligible"], summary["planned"]), (1, 2, 20))
+
+    def test_large_tool_results_keep_whole_rows(self):
+        rows = [[str(i), "Synthetic row " * 80] for i in range(12)]
+        result = bounded_tool_result({"columns": ["id", "note"], "rows": rows})
+        retained = json.loads(result)
+        self.assertLessEqual(len(result), 6500)
+        self.assertTrue(retained["truncated"])
+        self.assertEqual(retained["rows"], rows[:len(retained["rows"])])
+        self.assertEqual(len(retained["rows"]) + retained["omitted"], len(rows))

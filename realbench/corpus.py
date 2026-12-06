@@ -5,7 +5,7 @@ from datetime import date, timedelta
 from decimal import Decimal
 import random
 
-VERSION = "cronus-v2"
+VERSION = "cronus-v3"
 WAREHOUSE_VERSION = "cronus-v1"
 TRACKS = ("bc", "sql", "ontology", "ingest", "retrieve", "combined")
 LABELS = {
@@ -64,6 +64,23 @@ def build_corpus():
         docs.append(dict(id=doc_id, type="SOP", title="Release a blocked batch", version=version,
                          effective=effective, release=1 if version == "2.1" else 2, order="",
                          body=f"From {effective}, the {role} decides after a documented reinspection."))
+    procedures = (
+        ("SOP-RC-11", "Receiving discrepancies", "Who opens the discrepancy record when a delivery is incomplete?",
+         "Receiving clerk", "The receiving clerk opens a discrepancy record before closing the dock appointment."),
+        ("SOP-QM-09", "Inspection records", "What evidence must be recorded before restarting an inspection?",
+         "Calibration certificate", "Record the calibration certificate before restarting an inspection."),
+        ("SOP-DS-04", "Dock scheduling", "Who confirms an out-of-hours slot for a delayed shipment?",
+         "Site supervisor", "The site supervisor must confirm an out-of-hours dock slot."),
+        ("SOP-FN-03", "Credit review", "Who performs the independent review for a manual credit above EUR 500?",
+         "Finance controller", "The finance controller independently reviews manual credits above EUR 500."),
+        ("SOP-DS-05", "Carrier exceptions", "What proof must staff attach when closing a carrier exception?",
+         "Signed proof of delivery", "Attach the signed proof of delivery when closing a carrier exception."),
+        ("SOP-CS-08", "Escalating a missed delivery", "When must customer service escalate an unconfirmed missed delivery?",
+         "By the next business day", "Customer service must escalate by the next business day."),
+    )
+    for doc_id, title, _, _, rule in procedures:
+        docs.append(dict(id=doc_id, type="SOP", title=title, version="1", effective="2026-01-01",
+                         release=1, order="", body=rule))
     for index in range(250):
         order = f"CR-{1042 + index}"
         customer = "Northstar Trading" if index == 0 else f"Industrial customer {index % 37 + 1:02}"
@@ -131,6 +148,11 @@ def build_corpus():
             (f"MIN-{order}", "Meeting minutes", "Customer service decision", f"The account owner must verify the signed addendum {contract} before approving any credit.", 2),
             (ticket, "Ticket", "Remaining delivery correction", f"Correction: Batch {lot_ids[0]} was blocked. The remaining {qty} units shipped under {shipment_ids[1]}.", 2),
         ]
+        receipt = f"GR-{order}"
+        if index % 4 == 2:
+            additions.append((receipt, "Goods receipt", "Signed warehouse receipt",
+                              f"Receiving counted and accepted all {qty} remaining units for order {order} "
+                              f"from shipment {shipment_ids[1]}. The quantity discrepancy is closed.", 2))
         for doc_id, kind, title, body, release in additions:
             docs.append(dict(id=doc_id, type=kind, title=title, order=order, body=body, release=release,
                              version="1", effective=start.isoformat()))
@@ -158,6 +180,10 @@ def build_corpus():
             (f"Which arrival date did CRONUS Dispatch confirm by email for the remaining units on order {order}? "
              "Use the date confirmed in the reply.", confirmed_arrival, (reply,), "date", ()),
         ][index % 5]
+        if index > 4 and index % 5 in (1, 2):
+            doc_id, title, task, wiki_value, _ = procedures[(index // 5 - 1) * 2 + index % 5 - 1]
+            wiki_question = f"Under the {title} SOP, {task[0].lower()}{task[1:]}"
+            wiki_sources, wiki_aliases = (doc_id,), ()
         ingest_question, ingest_value, ingest_source, ingest_kind = (
             (f"Update the wiki page for order {order}. Which arrival date should receiving use after the dispatch email reply?",
              confirmed_arrival, (reply,), "date")
@@ -165,6 +191,9 @@ def build_corpus():
             (f"Update the wiki page for order {order}. Which batch was blocked according to the correction ticket?",
              lot_ids[0], (ticket,), "id")
         )
+        if index % 4 == 2:
+            ingest_question = f"Update the wiki for order {order} using the signed receipt. What is the quantity discrepancy's status?"
+            ingest_value, ingest_source, ingest_kind = "Closed", receipt, "text"
         cases.extend([
             Case(f"BC-{index:02}", "bc", f"What is the net amount in EUR on invoice {late_invoice} for order {order}?",
                  f"{qty * price:.2f}", (late_invoice,), order, "eur"),

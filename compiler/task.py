@@ -18,6 +18,10 @@ def catalog_admin():
                            user=os.environ["POSTGRES_USER"], password=os.environ["POSTGRES_PASSWORD"],
                            dbname=os.environ["REALBENCH_TEMPLATE_DB"], autocommit=True)
 
+def drop_catalog(db_name):
+    with catalog_admin() as connection:
+        connection.execute(sql.SQL("DROP DATABASE IF EXISTS {} WITH (FORCE)").format(sql.Identifier(db_name)))
+
 def build(payload):
     db_name = "rb_" + payload["id"]
     with catalog_admin() as connection:
@@ -28,8 +32,7 @@ def build(payload):
         subprocess.run(["alembic", "upgrade", "head"], check=True, stdout=sys.stderr, timeout=90)
         return compile_catalog(payload)
     finally:
-        with catalog_admin() as connection:
-            connection.execute(sql.SQL("DROP DATABASE {} WITH (FORCE)").format(sql.Identifier(db_name)))
+        drop_catalog(db_name)
 
 def compile_catalog(payload):
     # Inject only the model invocation boundary before NVIDIA's pipeline imports it.

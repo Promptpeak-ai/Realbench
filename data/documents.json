@@ -1,5 +1,5 @@
 {
-  "dataset": "cronus-v2",
+  "dataset": "cronus-v3",
   "data": [
     {
       "id": "SOP-QM-07-v21",
@@ -20,6 +20,66 @@
       "release": 2,
       "order": "",
       "body": "From 2026-05-01, the Quality manager decides after a documented reinspection."
+    },
+    {
+      "id": "SOP-RC-11",
+      "type": "SOP",
+      "title": "Receiving discrepancies",
+      "version": "1",
+      "effective": "2026-01-01",
+      "release": 1,
+      "order": "",
+      "body": "The receiving clerk opens a discrepancy record before closing the dock appointment."
+    },
+    {
+      "id": "SOP-QM-09",
+      "type": "SOP",
+      "title": "Inspection records",
+      "version": "1",
+      "effective": "2026-01-01",
+      "release": 1,
+      "order": "",
+      "body": "Record the calibration certificate before restarting an inspection."
+    },
+    {
+      "id": "SOP-DS-04",
+      "type": "SOP",
+      "title": "Dock scheduling",
+      "version": "1",
+      "effective": "2026-01-01",
+      "release": 1,
+      "order": "",
+      "body": "The site supervisor must confirm an out-of-hours dock slot."
+    },
+    {
+      "id": "SOP-FN-03",
+      "type": "SOP",
+      "title": "Credit review",
+      "version": "1",
+      "effective": "2026-01-01",
+      "release": 1,
+      "order": "",
+      "body": "The finance controller independently reviews manual credits above EUR 500."
+    },
+    {
+      "id": "SOP-DS-05",
+      "type": "SOP",
+      "title": "Carrier exceptions",
+      "version": "1",
+      "effective": "2026-01-01",
+      "release": 1,
+      "order": "",
+      "body": "Attach the signed proof of delivery when closing a carrier exception."
+    },
+    {
+      "id": "SOP-CS-08",
+      "type": "SOP",
+      "title": "Escalating a missed delivery",
+      "version": "1",
+      "effective": "2026-01-01",
+      "release": 1,
+      "order": "",
+      "body": "Customer service must escalate by the next business day."
     },
     {
       "id": "EM-CR-1042",
@@ -344,6 +404,16 @@
       "title": "Remaining delivery correction",
       "order": "CR-1044",
       "body": "Correction: Batch C-324 was blocked. The remaining 15 units shipped under S-2046.",
+      "release": 2,
+      "version": "1",
+      "effective": "2026-05-19"
+    },
+    {
+      "id": "GR-CR-1044",
+      "type": "Goods receipt",
+      "title": "Signed warehouse receipt",
+      "order": "CR-1044",
+      "body": "Receiving counted and accepted all 15 remaining units for order CR-1044 from shipment S-2046. The quantity discrepancy is closed.",
       "release": 2,
       "version": "1",
       "effective": "2026-05-19"
@@ -785,6 +855,16 @@
       "effective": "2026-05-23"
     },
     {
+      "id": "GR-CR-1048",
+      "type": "Goods receipt",
+      "title": "Signed warehouse receipt",
+      "order": "CR-1048",
+      "body": "Receiving counted and accepted all 88 remaining units for order CR-1048 from shipment S-2054. The quantity discrepancy is closed.",
+      "release": 2,
+      "version": "1",
+      "effective": "2026-05-23"
+    },
+    {
       "id": "EM-CR-1049",
       "type": "Email",
       "title": "CR-1049 · Arrival date for the remaining 72 units",
@@ -1216,6 +1296,16 @@
       "title": "Remaining delivery correction",
       "order": "CR-1052",
       "body": "Correction: Batch C-348 was blocked. The remaining 99 units shipped under S-2062.",
+      "release": 2,
+      "version": "1",
+      "effective": "2026-05-27"
+    },
+    {
+      "id": "GR-CR-1052",
+      "type": "Goods receipt",
+      "title": "Signed warehouse receipt",
+      "order": "CR-1052",
+      "body": "Receiving counted and accepted all 99 remaining units for order CR-1052 from shipment S-2062. The quantity discrepancy is closed.",
       "release": 2,
       "version": "1",
       "effective": "2026-05-27"
@@ -1657,6 +1747,16 @@
       "effective": "2026-05-31"
     },
     {
+      "id": "GR-CR-1056",
+      "type": "Goods receipt",
+      "title": "Signed warehouse receipt",
+      "order": "CR-1056",
+      "body": "Receiving counted and accepted all 48 remaining units for order CR-1056 from shipment S-2070. The quantity discrepancy is closed.",
+      "release": 2,
+      "version": "1",
+      "effective": "2026-05-31"
+    },
+    {
       "id": "EM-CR-1057",
       "type": "Email",
       "title": "CR-1057 · Arrival date for the remaining 57 units",
@@ -2088,6 +2188,16 @@
       "title": "Remaining delivery correction",
       "order": "CR-1060",
       "body": "Correction: Batch C-372 was blocked. The remaining 13 units shipped under S-2078.",
+      "release": 2,
+      "version": "1",
+      "effective": "2026-06-04"
+    },
+    {
+      "id": "GR-CR-1060",
+      "type": "Goods receipt",
+      "title": "Signed warehouse receipt",
+      "order": "CR-1060",
+      "body": "Receiving counted and accepted all 13 remaining units for order CR-1060 from shipment S-2078. The quantity discrepancy is closed.",
       "release": 2,
       "version": "1",
       "effective": "2026-06-04"
@@ -2529,6 +2639,16 @@
       "effective": "2026-06-08"
     },
     {
+      "id": "GR-CR-1064",
+      "type": "Goods receipt",
+      "title": "Signed warehouse receipt",
+      "order": "CR-1064",
+      "body": "Receiving counted and accepted all 66 remaining units for order CR-1064 from shipment S-2086. The quantity discrepancy is closed.",
+      "release": 2,
+      "version": "1",
+      "effective": "2026-06-08"
+    },
+    {
       "id": "EM-CR-1065",
       "type": "Email",
       "title": "CR-1065 · Arrival date for the remaining 72 units",
@@ -2960,6 +3080,16 @@
       "title": "Remaining delivery correction",
       "order": "CR-1068",
       "body": "Correction: Batch C-396 was blocked. The remaining 111 units shipped under S-2094.",
+      "release": 2,
+      "version": "1",
+      "effective": "2026-06-12"
+    },
+    {
+      "id": "GR-CR-1068",
+      "type": "Goods receipt",
+      "title": "Signed warehouse receipt",
+      "order": "CR-1068",
+      "body": "Receiving counted and accepted all 111 remaining units for order CR-1068 from shipment S-2094. The quantity discrepancy is closed.",
       "release": 2,
       "version": "1",
       "effective": "2026-06-12"
@@ -3401,6 +3531,16 @@
       "effective": "2026-06-16"
     },
     {
+      "id": "GR-CR-1072",
+      "type": "Goods receipt",
+      "title": "Signed warehouse receipt",
+      "order": "CR-1072",
+      "body": "Receiving counted and accepted all 77 remaining units for order CR-1072 from shipment S-2102. The quantity discrepancy is closed.",
+      "release": 2,
+      "version": "1",
+      "effective": "2026-06-16"
+    },
+    {
       "id": "EM-CR-1073",
       "type": "Email",
       "title": "CR-1073 · Arrival date for the remaining 121 units",
@@ -3832,6 +3972,16 @@
       "title": "Remaining delivery correction",
       "order": "CR-1076",
       "body": "Correction: Batch C-420 was blocked. The remaining 58 units shipped under S-2110.",
+      "release": 2,
+      "version": "1",
+      "effective": "2026-06-20"
+    },
+    {
+      "id": "GR-CR-1076",
+      "type": "Goods receipt",
+      "title": "Signed warehouse receipt",
+      "order": "CR-1076",
+      "body": "Receiving counted and accepted all 58 remaining units for order CR-1076 from shipment S-2110. The quantity discrepancy is closed.",
       "release": 2,
       "version": "1",
       "effective": "2026-06-20"
@@ -4273,6 +4423,16 @@
       "effective": "2026-06-24"
     },
     {
+      "id": "GR-CR-1080",
+      "type": "Goods receipt",
+      "title": "Signed warehouse receipt",
+      "order": "CR-1080",
+      "body": "Receiving counted and accepted all 59 remaining units for order CR-1080 from shipment S-2118. The quantity discrepancy is closed.",
+      "release": 2,
+      "version": "1",
+      "effective": "2026-06-24"
+    },
+    {
       "id": "EM-CR-1081",
       "type": "Email",
       "title": "CR-1081 · Arrival date for the remaining 33 units",
@@ -4709,6 +4869,16 @@
       "effective": "2026-06-28"
     },
     {
+      "id": "GR-CR-1084",
+      "type": "Goods receipt",
+      "title": "Signed warehouse receipt",
+      "order": "CR-1084",
+      "body": "Receiving counted and accepted all 63 remaining units for order CR-1084 from shipment S-2126. The quantity discrepancy is closed.",
+      "release": 2,
+      "version": "1",
+      "effective": "2026-06-28"
+    },
+    {
       "id": "EM-CR-1085",
       "type": "Email",
       "title": "CR-1085 · Arrival date for the remaining 69 units",
@@ -5140,6 +5310,16 @@
       "title": "Remaining delivery correction",
       "order": "CR-1088",
       "body": "Correction: Batch C-456 was blocked. The remaining 61 units shipped under S-2134.",
+      "release": 2,
+      "version": "1",
+      "effective": "2026-07-02"
+    },
+    {
+      "id": "GR-CR-1088",
+      "type": "Goods receipt",
+      "title": "Signed warehouse receipt",
+      "order": "CR-1088",
+      "body": "Receiving counted and accepted all 61 remaining units for order CR-1088 from shipment S-2134. The quantity discrepancy is closed.",
       "release": 2,
       "version": "1",
       "effective": "2026-07-02"

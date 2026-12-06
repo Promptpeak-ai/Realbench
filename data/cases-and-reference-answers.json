@@ -1,5 +1,5 @@
 {
-  "dataset": "cronus-v2",
+  "dataset": "cronus-v3",
   "data": [
     {
       "id": "BC-00",
@@ -199,13 +199,11 @@
     {
       "id": "IN-02",
       "track": "ingest",
-      "question": "Update the wiki page for order CR-1044. Which batch was blocked according to the correction ticket?",
-      "value": "C-324",
-      "sources": [
-        "INC-116"
-      ],
+      "question": "Update the wiki for order CR-1044 using the signed receipt. What is the quantity discrepancy's status?",
+      "value": "Closed",
+      "sources": "GR-CR-1044",
       "order": "CR-1044",
-      "answer_kind": "id",
+      "answer_kind": "text",
       "accepted_values": [],
       "input_documents": [
         "INC-116"
@@ -512,13 +510,11 @@
     {
       "id": "IN-06",
       "track": "ingest",
-      "question": "Update the wiki page for order CR-1048. Which batch was blocked according to the correction ticket?",
-      "value": "C-336",
-      "sources": [
-        "INC-120"
-      ],
+      "question": "Update the wiki for order CR-1048 using the signed receipt. What is the quantity discrepancy's status?",
+      "value": "Closed",
+      "sources": "GR-CR-1048",
       "order": "CR-1048",
-      "answer_kind": "id",
+      "answer_kind": "text",
       "accepted_values": [],
       "input_documents": [
         "INC-120"
@@ -527,17 +523,14 @@
     {
       "id": "WI-06",
       "track": "retrieve",
-      "question": "Which role could release a blocked batch on April 20, 2026? Use the SOP version effective on that date.",
-      "value": "Warehouse manager",
+      "question": "Under the Receiving discrepancies SOP, who opens the discrepancy record when a delivery is incomplete?",
+      "value": "Receiving clerk",
       "sources": [
-        "SOP-QM-07-v21"
+        "SOP-RC-11"
       ],
       "order": "CR-1048",
       "answer_kind": "text",
-      "accepted_values": [
-        "warehouse manager role",
-        "the warehouse manager"
-      ]
+      "accepted_values": []
     },
     {
       "id": "MX-06",
@@ -607,17 +600,14 @@
     {
       "id": "WI-07",
       "track": "retrieve",
-      "question": "Which role could release a blocked batch on May 20, 2026? Use the SOP version effective on that date.",
-      "value": "Quality manager",
+      "question": "Under the Inspection records SOP, what evidence must be recorded before restarting an inspection?",
+      "value": "Calibration certificate",
       "sources": [
-        "SOP-QM-07-v22"
+        "SOP-QM-09"
       ],
       "order": "CR-1049",
       "answer_kind": "text",
-      "accepted_values": [
-        "quality manager role",
-        "the quality manager"
-      ]
+      "accepted_values": []
     },
     {
       "id": "MX-07",
@@ -828,13 +818,11 @@
     {
       "id": "IN-10",
       "track": "ingest",
-      "question": "Update the wiki page for order CR-1052. Which batch was blocked according to the correction ticket?",
-      "value": "C-348",
-      "sources": [
-        "INC-124"
-      ],
+      "question": "Update the wiki for order CR-1052 using the signed receipt. What is the quantity discrepancy's status?",
+      "value": "Closed",
+      "sources": "GR-CR-1052",
       "order": "CR-1052",
-      "answer_kind": "id",
+      "answer_kind": "text",
       "accepted_values": [],
       "input_documents": [
         "INC-124"
@@ -920,17 +908,14 @@
     {
       "id": "WI-11",
       "track": "retrieve",
-      "question": "Which role could release a blocked batch on April 20, 2026? Use the SOP version effective on that date.",
-      "value": "Warehouse manager",
+      "question": "Under the Dock scheduling SOP, who confirms an out-of-hours slot for a delayed shipment?",
+      "value": "Site supervisor",
       "sources": [
-        "SOP-QM-07-v21"
+        "SOP-DS-04"
       ],
       "order": "CR-1053",
       "answer_kind": "text",
-      "accepted_values": [
-        "warehouse manager role",
-        "the warehouse manager"
-      ]
+      "accepted_values": []
     },
     {
       "id": "MX-11",
@@ -1000,17 +985,14 @@
     {
       "id": "WI-12",
       "track": "retrieve",
-      "question": "Which role could release a blocked batch on May 20, 2026? Use the SOP version effective on that date.",
-      "value": "Quality manager",
+      "question": "Under the Credit review SOP, who performs the independent review for a manual credit above EUR 500?",
+      "value": "Finance controller",
       "sources": [
-        "SOP-QM-07-v22"
+        "SOP-FN-03"
       ],
       "order": "CR-1054",
       "answer_kind": "text",
-      "accepted_values": [
-        "quality manager role",
-        "the quality manager"
-      ]
+      "accepted_values": []
     },
     {
       "id": "MX-12",
@@ -1144,13 +1126,11 @@
     {
       "id": "IN-14",
       "track": "ingest",
-      "question": "Update the wiki page for order CR-1056. Which batch was blocked according to the correction ticket?",
-      "value": "C-360",
-      "sources": [
-        "INC-128"
-      ],
+      "question": "Update the wiki for order CR-1056 using the signed receipt. What is the quantity discrepancy's status?",
+      "value": "Closed",
+      "sources": "GR-CR-1056",
       "order": "CR-1056",
-      "answer_kind": "id",
+      "answer_kind": "text",
       "accepted_values": [],
       "input_documents": [
         "INC-128"
@@ -1313,17 +1293,14 @@
     {
       "id": "WI-16",
       "track": "retrieve",
-      "question": "Which role could release a blocked batch on April 20, 2026? Use the SOP version effective on that date.",
-      "value": "Warehouse manager",
+      "question": "Under the Carrier exceptions SOP, what proof must staff attach when closing a carrier exception?",
+      "value": "Signed proof of delivery",
       "sources": [
-        "SOP-QM-07-v21"
+        "SOP-DS-05"
       ],
       "order": "CR-1058",
       "answer_kind": "text",
-      "accepted_values": [
-        "warehouse manager role",
-        "the warehouse manager"
-      ]
+      "accepted_values": []
     },
     {
       "id": "MX-16",
@@ -1395,17 +1372,14 @@
     {
       "id": "WI-17",
       "track": "retrieve",
-      "question": "Which role could release a blocked batch on May 20, 2026? Use the SOP version effective on that date.",
-      "value": "Quality manager",
+      "question": "Under the Escalating a missed delivery SOP, when must customer service escalate an unconfirmed missed delivery?",
+      "value": "By the next business day",
       "sources": [
-        "SOP-QM-07-v22"
+        "SOP-CS-08"
       ],
       "order": "CR-1059",
       "answer_kind": "text",
-      "accepted_values": [
-        "quality manager role",
-        "the quality manager"
-      ]
+      "accepted_values": []
     },
     {
       "id": "MX-17",
@@ -1460,13 +1434,11 @@
     {
       "id": "IN-18",
       "track": "ingest",
-      "question": "Update the wiki page for order CR-1060. Which batch was blocked according to the correction ticket?",
-      "value": "C-372",
-      "sources": [
-        "INC-132"
-      ],
+      "question": "Update the wiki for order CR-1060 using the signed receipt. What is the quantity discrepancy's status?",
+      "value": "Closed",
+      "sources": "GR-CR-1060",
       "order": "CR-1060",
-      "answer_kind": "id",
+      "answer_kind": "text",
       "accepted_values": [],
       "input_documents": [
         "INC-132"

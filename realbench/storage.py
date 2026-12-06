@@ -12,7 +12,7 @@ from psycopg import sql
 from .corpus import ROWS, SCHEMA, TABLES, WAREHOUSE_VERSION
 
 ROOT = Path(os.getenv("REALBENCH_STORAGE", "/data"))
-SECRET_NAMES = ("OPENAI_API_KEY", "ANTHROPIC_API_KEY", "OPENROUTER_API_KEY", "LOCAL_API_KEY", "BC_MCP_TOKEN", "AO_MCP_TOKEN")
+SECRET_NAMES = ("OPENAI_API_KEY", "ANTHROPIC_API_KEY", "OPENROUTER_API_KEY", "LOCAL_API_KEY", "BC_MCP_TOKEN")
 
 def secret_values(updates=None):
     path = ROOT / "secrets.sqlite3"
@@ -135,8 +135,6 @@ def read_settings(db):
     value = db.execute("SELECT value FROM settings WHERE key='integrations'").fetchone()
     defaults = {"bc_enabled": bool(os.getenv("BC_MCP_URL")), "bc_url": os.getenv("BC_MCP_URL", ""),
                 "bc_tools": os.getenv("BC_MCP_TOOLS", ""), "ao_enabled": bool(os.getenv("REALBENCH_COMPILER_URL")),
-                "ao_url": os.getenv("AO_MCP_URL", ""),
-                "ao_tools": os.getenv("AO_MCP_TOOLS", "search_terms,describe_table,get_term_columns"),
                 "default_judge_provider": "", "default_judge_model": ""}
     saved = json.loads(value[0]) if value else {}
     return {key: saved.get(key, default) for key, default in defaults.items()}

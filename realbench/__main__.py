@@ -66,6 +66,8 @@ def report(run):
                       f"- Candidate model calls: {safe(build.get('model_calls', '—'))}",
                       f"- Required mappings found: {len(coverage.get('found', []))}",
                       f"- Missing mappings: {safe(coverage.get('missing', []))}",
+                      f"- Expected relationships found: {safe(coverage.get('relationships_found', '—'))}",
+                      f"- Expected relationships missing: {safe(coverage.get('relationships_missing', '—'))}",
                       f"- Detail: {safe(build.get('detail', '—'))}"])
     lines.extend(["", "## Case results", ""])
     for row in run["results"]:
@@ -310,21 +312,20 @@ class Handler(BaseHTTPRequestHandler):
                         ):
                             raise ValueError("Choose a provider and model for the default judge")
                         settings.update(default_judge_provider=provider, default_judge_model=model.strip())
-                    for kind in ("bc", "ao"):
-                        for field in ("enabled", "url", "tools"):
-                            key = f"{kind}_{field}"
-                            if key not in data:
-                                continue
-                            value = data[key]
-                            if field == "enabled" and type(value) is not bool:
-                                raise ValueError(f"{key} must be a boolean")
-                            if field != "enabled" and (not isinstance(value, str) or len(value) > 1600):
-                                raise ValueError(f"Invalid {key}")
-                            if field == "url" and value:
-                                url = urlsplit(value)
-                                if url.scheme not in {"http", "https"} or not url.hostname or url.username or url.password or url.fragment:
-                                    raise ValueError(f"{key} requires a valid HTTP(S) URL without embedded credentials")
-                            settings[key] = value
+                    for key in ("bc_enabled", "bc_url", "bc_tools", "ao_enabled"):
+                        _, field = key.split("_", 1)
+                        if key not in data:
+                            continue
+                        value = data[key]
+                        if field == "enabled" and type(value) is not bool:
+                            raise ValueError(f"{key} must be a boolean")
+                        if field != "enabled" and (not isinstance(value, str) or len(value) > 1600):
+                            raise ValueError(f"Invalid {key}")
+                        if field == "url" and value:
+                            url = urlsplit(value)
+                            if url.scheme not in {"http", "https"} or not url.hostname or url.username or url.password or url.fragment:
+                                raise ValueError(f"{key} requires a valid HTTP(S) URL without embedded credentials")
+                        settings[key] = value
                     credentials = data.get("credentials", {})
                     if not isinstance(credentials, dict):
                         raise ValueError("Invalid credential request")
@@ -338,8 +339,8 @@ class Handler(BaseHTTPRequestHandler):
                 if PREVIEW:
                     return self.send({"error": "Live integration checks are disabled in this preview"}, 403)
                 kind = data.get("integration")
-                if kind not in {"bc", "ao"}:
-                    raise ValueError("Choose Business Central or Auto Ontology")
+                if kind != "bc":
+                    raise ValueError("Choose Business Central")
                 with journal() as db:
                     settings = read_settings(db)
                 return self.send({"tools": connect(kind, settings, secret_values()).tools()})

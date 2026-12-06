@@ -20,7 +20,7 @@ def api(path, body=None):
 meta = api("meta")
 assert set(meta["tracks"]) == {"sql", "ontology", "ingest", "retrieve"}
 assert meta["cases"] == 80
-assert meta["scoring"] == "observer-v6"
+assert meta["scoring"] == "observer-v7"
 assert "local" in meta["configured_providers"]
 assert {model["id"] for model in api("models?provider=local")["models"]} == {"fixture-candidate", "fixture-judge"}
 for provider, error in (("local", "judge"), ("unknown", "supported provider")):
@@ -114,6 +114,25 @@ for result in run["results"]:
 report = read("/api/runs/" + id + "/report.md")
 assert b"Judge: local / fixture-judge" in report and b"Case analysis" in report
 assert any(row["id"] == id for row in api("runs"))
+api("settings", {"bc_enabled": True, "bc_url": os.getenv("REALBENCH_TEST_MCP", "http://fixture-provider:8089/mcp"),
+                 "bc_tools": "get_sales_invoice"})
+assert "bc" in api("meta")["tracks"]
+assert api("integrations/check", {"integration": "bc"})["tools"][0]["name"] == "get_sales_invoice"
+mcp_run_id = api("runs", {"provider": "local", "model": "fixture-candidate",
+                         "judge_provider": "local", "judge_model": "fixture-judge"})["id"]
+for _ in range(600):
+    mcp_run = api(f"runs/{mcp_run_id}?detail=summary")
+    if mcp_run["state"] == "completed":
+        break
+    time.sleep(0.1)
+assert mcp_run["state"] == "completed" and mcp_run["done"] == mcp_run["total"] == 300
+for case_id in ("BC-00", "MX-00"):
+    checked = api(f"runs/{mcp_run_id}/attempts/{case_id}/1")
+    assert checked["observer_status"] == "completed", checked["status"]
+    assert checked["tool_calls"][0]["tool"] == "bc__get_sales_invoice"
+    assert json.loads(checked["tool_calls"][0]["result"])["structuredContent"]["net"] == "800.00"
+api("settings", {"bc_enabled": False})
+assert "bc" not in api("meta")["tracks"]
 if os.getenv("GITHUB_OUTPUT"):
     with open(os.environ["GITHUB_OUTPUT"], "a") as output:
         print(f"run_id={id}", file=output)

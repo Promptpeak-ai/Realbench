@@ -30,7 +30,33 @@ class FixtureProvider(BaseHTTPRequestHandler):
             return
         self.reply({"data": [{"id": "fixture-candidate"}, {"id": "fixture-judge"}]})
 
+    def mcp(self):
+        message = json.loads(self.rfile.read(int(self.headers["Content-Length"])))
+        method = message["method"]
+        if method == "notifications/initialized":
+            self.send_response(202)
+            self.end_headers()
+            return
+        if method == "initialize":
+            result = {"protocolVersion": "2025-03-26", "serverInfo": {"name": "synthetic-erp", "version": "1"},
+                      "capabilities": {"tools": {}}}
+        elif method == "tools/list":
+            result = {"tools": [{"name": "get_sales_invoice", "description": "Get a synthetic invoice.",
+                                 "annotations": {"readOnlyHint": True},
+                                 "inputSchema": {"type": "object", "properties": {"invoice_no": {"type": "string"}},
+                                                 "required": ["invoice_no"]}}]}
+        elif method == "tools/call":
+            assert message["params"] == {"name": "get_sales_invoice", "arguments": {"invoice_no": "RE-3051"}}
+            result = {"structuredContent": {"invoice": "RE-3051", "order": "CR-1042", "net": "800.00",
+                                            "currency": "EUR"}}
+        else:
+            self.send_error(400)
+            return
+        self.reply({"jsonrpc": "2.0", "id": message["id"], "result": result})
+
     def do_POST(self):
+        if self.path == "/mcp":
+            return self.mcp()
         if self.path != "/v1/chat/completions":
             self.send_error(404)
             return
@@ -60,12 +86,16 @@ class FixtureProvider(BaseHTTPRequestHandler):
                 tools = {tool["function"]["name"]: tool["function"] for tool in request.get("tools", [])}
                 name, arguments = (("wiki_search", {"query": "CR-1042"}) if "wiki_search" in tools
                                    else ("warehouse_sql", {"sql": "SELECT id FROM shipments LIMIT 1"}))
+                if "bc__get_sales_invoice" in tools:
+                    name, arguments = "bc__get_sales_invoice", {"invoice_no": "RE-3051"}
                 assert tools[name]["parameters"]["required"] == list(arguments)
                 if request["messages"][-1]["role"] == "tool":
                     result = request["messages"][-1]
                     assert result["tool_call_id"] == request["messages"][-2]["tool_calls"][0]["id"]
                     payload = json.loads(result["content"])
-                    assert payload["source_documents"] if name == "wiki_search" else payload["rows"]
+                    result_key = {"wiki_search": "source_documents", "warehouse_sql": "rows",
+                                  "bc__get_sales_invoice": "structuredContent"}[name]
+                    assert payload[result_key]
                     answer = json.dumps({"value": "Fixture answer", "sources": []})
                 else:
                     message["tool_calls"] = [{"id": "fixture-call", "type": "function",
