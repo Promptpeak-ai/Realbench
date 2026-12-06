@@ -14,6 +14,10 @@ docker compose up --build
 
 Open [http://localhost:8080](http://localhost:8080). Compose starts the web app, benchmark worker, PostgreSQL, the bundled wiki workflow, and Ollama. SQLite stores jobs, attempts, and reports across container restarts. Completed and interrupted runs remain visible in Run history. The default installation runs Email reply, Wiki-Ingest, Wiki-Retrieve and Direct SQL. An upgrade that retires a scoring version leaves unfinished runs from that version interrupted and keeps their recorded evidence and verdicts. Compose binds the interface to loopback by default.
 
+## Try one consulting question
+
+Can a model reply to a customer without turning a proposed delivery date into a promise? Select **Email reply**, run your candidate, then repeat with another model using the same judge. Open a case to read the email thread, draft and verdict. Compare stable cases across models. Try **Direct SQL** on its own when the decision concerns warehouse reporting. Each workflow gets its own result.
+
 ## Run a model
 
 1. Open **Integrations** and enter the keys or tokens you want to use. Stored values are never sent back to the browser. The Docker volume contains the secrets database with restrictive file permissions. It is not encrypted at rest. Administrators may instead set credentials via environment variables from [.env.example](.env.example). Environment values take precedence. Run this as a trusted single-user application.
@@ -72,6 +76,6 @@ The corpus includes 50 synthetic English email threads alongside SOPs, incident 
 - [Design boards](docs/mockups/README.md) include all four original review images. The English interface is implemented in [web](web).
 - Per-attempt reports retain tool traces, source IDs, observed answers, elapsed time, token usage when available, and the judge verdict with its rationale. The report sums candidate API cost for the answer attempts only when every recorded candidate call supplies a cost. Judge and ontology build costs are outside this figure. Hardware and local energy measurements are not collected in this version.
 
-## License and publication
+## License
 
-This repository is publicly readable on GitHub. A project reuse license has yet to be selected. Credentials, live runs and tenant data belong in deployment configuration or persistent volumes and should never be committed.
+The RealBench source code and synthetic CRONUS test data are distributed under the [MIT License](LICENSE). The bundled Bricolage Grotesque font uses the [SIL Open Font License](web/fonts/OFL-BricolageGrotesque.txt). Third-party container images, NVIDIA Auto Ontology and downloaded model weights retain their upstream terms.
