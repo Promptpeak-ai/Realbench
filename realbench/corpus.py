@@ -153,9 +153,10 @@ def build_corpus():
             additions.append((receipt, "Goods receipt", "Signed warehouse receipt",
                               f"Receiving counted and accepted all {qty} remaining units for order {order} "
                               f"from shipment {shipment_ids[1]}. The quantity discrepancy is closed.", 2))
+        event_days = {"Ticket": 8, "Goods receipt": 9}
         for doc_id, kind, title, body, release in additions:
             docs.append(dict(id=doc_id, type=kind, title=title, order=order, body=body, release=release,
-                             version="1", effective=(start + timedelta(days=9) if kind == "Goods receipt" else start).isoformat()))
+                             version="1", effective=(start + timedelta(days=event_days.get(kind, 0))).isoformat()))
         wiki[order] = dict(summary=f"Order {order} qualifies for a {percent}% late delivery credit. Remaining quantity: {qty} units. "
                                    f"Arrival confirmed by dispatch: {confirmed_arrival}.",
                            sources=[contract, ticket, reply])

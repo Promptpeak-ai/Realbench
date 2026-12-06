@@ -33,6 +33,12 @@ class ReleaseTests(unittest.TestCase):
         self.assertIsNone(evidence_error(case, {"raw_answer": "80 [S‑2042]"}, trail))
         self.assertTrue(evidence_error(case, {"raw_answer": "80 [S-2042]"}, []))
 
+    def test_dispatch_correction_is_effective_on_the_shipment_date(self):
+        for doc in (doc for doc in DOCS if doc["type"] == "Ticket"):
+            with self.subTest(doc=doc["id"]):
+                shipment, = [r for r in ROWS["shipments"] if r[0] in doc["body"] and r[1] == doc["order"]]
+                self.assertEqual(doc["effective"], shipment[3].isoformat())
+
     def test_receipt_postdates_dispatch_and_matches_delivery(self):
         for doc in (doc for doc in DOCS if doc["type"] == "Goods receipt"):
             with self.subTest(doc=doc["id"]):

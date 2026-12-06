@@ -117,7 +117,7 @@ def get_run(id, summary_only=False, include_attempts=False):
     if summary_only and ontology:
         ontology = {key: ontology.get(key) for key in ("state", "detail")}
     run.update(done=len(results), execution_done=len(results) + pending_count, observer_pending=pending_count if settings.get("scoring") == SCORING_VERSION else 0,
-               summary=summarize(results, settings.get("track_plan", TRACKS)),
+               summary=summarize(results, settings.get("track_plan", tuple(track for track in TRACKS if track != "email"))),
                scoring=settings.get("scoring"),
                parallelism=settings.get("parallelism"),
                judge_provider=settings.get("judge_provider", ""), judge_model=settings.get("judge_model", ""),
@@ -159,7 +159,7 @@ def get_attempt(id, case_id, number):
                 if page:
                     snapshot["actual"] = {"wiki_page": page[0]}
     live = run["state"] in {"running", "queued"}
-    settings = json.loads(run["settings"]) if run["plan"] == VERSION else {}
+    settings = json.loads(run["settings"])
     case = CASES_BY_ID.get(case_id)
     if result:
         attempt = json.loads(result[0])
