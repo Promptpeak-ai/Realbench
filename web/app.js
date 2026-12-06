@@ -251,24 +251,43 @@ function attemptStages(row, title) {
   const status = liveStates.includes(row.status) ? (phases[row.phase] || row.status) :
     row.status === "unavailable" ? "No result" : row.status;
   const traces = row.tool_calls || [];
+  const expectedText = expectedValue ?? (row.preparation_error ? "Preparation failed." : "Awaiting the expected result.");
+  const observedText = actual.wiki_page ? "Saved wiki revision " + row.wiki_revision :
+    row.actual ? displayValue(actualValue) : answerAvailable ? "Awaiting an answer." : "No candidate answer recorded.";
+  const verdictReason = row.judge?.reason || row.detail || "Awaiting comparison.";
   return `<article class="panel attempt-task"><div class="section-head"><h2 tabindex="-1">${e(title)}</h2>${badge(status, states[row.status] || "")}</div>
-    <details id="case-analysis" class="fold"><summary id="case-analysis-toggle">1. Case analysis</summary>
-      <p>${e(row.question)}</p>
+    <p class="attempt-question">${e(row.question)}</p>
+    <div class="answer-grid">
+      <div class="attempt-answer"><h3>Expected result</h3><p>${e(displayValue(expectedText))}</p></div>
+      <div class="attempt-answer observed"><h3>Actual result</h3><p>${e(observedText)}</p></div>
+    </div>
+    <section id="comparison" class="attempt-verdict" aria-labelledby="verdict-heading">
+      <h3 id="verdict-heading">Observer verdict</h3>
+      <p class="attempt-reason">${e(verdictReason)}</p>
+      ${row.judge_prompt ? `<p class="muted">The Observer compared the expected result with the actual output and the recorded evidence.</p>
+        <details id="observer-prompt" class="fold"><summary id="observer-prompt-toggle">How it was checked · exact prompt and evidence</summary>
+          <p class="muted">${e(row.judge_provider)} · ${e(row.judge_model)}</p>
+          <pre class="preview">${e(row.judge_prompt)}</pre></details>` : ""}
+      ${row.judge_response != null ? `<details id="observer-response" class="fold"><summary id="observer-response-toggle">Raw Observer response</summary>
+        <pre class="preview">${e(row.judge_response)}</pre></details>` : ""}
+      ${row.usage?.length ? `<details id="model-usage" class="fold"><summary id="model-usage-toggle">Model usage</summary><pre class="preview">${e(displayValue(row.usage))}</pre></details>` : ""}
+    </section>
+    <details id="case-analysis" class="fold"><summary id="case-analysis-toggle">Case analysis</summary>
       ${preparation ? `<p>${e(preparation.analysis)}</p>
         <details id="reference-inputs" class="fold"><summary id="reference-inputs-toggle">Observer input and source data</summary>
           <pre class="preview">${e(displayValue(preparation.inputs))}</pre></details>`
         : `<p class="muted">${e(row.preparation_error || (liveStates.includes(row.status) || row.status === "pending"
           ? "Waiting for Observer analysis." : "No separate case analysis was recorded."))}</p>`}
     </details>
-    <details id="expected-result" class="fold"><summary id="expected-result-toggle">2. Expected result</summary>
-      <p class="answer-value">${e(displayValue(expectedValue ?? (row.preparation_error ? "Preparation failed." : "Awaiting the expected result.")))}</p>
+    <details id="expected-result" class="fold"><summary id="expected-result-toggle">Full expected result and sources</summary>
+      <p class="answer-value">${e(displayValue(expectedText))}</p>
       ${sourceList(expected.sources)}
       ${expected.accepted_values?.length ? `<p class="muted">Accepted variants: ${e(expected.accepted_values.join(", "))}</p>` : ""}
       ${preparation ? `<p class="muted">${row.reused ? "Reused reference" : "Prepared before execution"} · ${e(preparation.model)}</p>` : ""}
     </details>
-    <details id="test-execution" class="fold"><summary id="test-execution-toggle">3. Test execution</summary>
-      <p class="answer-value">${!actual.wiki_page ? e(displayValue(row.actual ? actualValue :
-        answerAvailable ? "Awaiting an answer." : "No candidate answer recorded.")) : e("Saved wiki revision " + (row.wiki_revision ?? ""))}</p>
+    <details id="test-execution" class="fold"><summary id="test-execution-toggle">Full actual result and tool calls</summary>
+      <p class="answer-value">${e(observedText)}</p>
+      ${row.execution_status ? `<p class="report-meta">Execution ${stateBadge(row.execution_status)} · Observer ${stateBadge(row.observer_status)}</p>` : ""}
       ${sourceList(actual.sources)}
       ${actual.wiki_page ? `<details id="wiki-page" class="fold"><summary>Saved wiki page</summary><pre class="preview">${e(actual.wiki_page)}</pre></details>` : ""}
       ${row.wiki_before ? `<details id="wiki-before" class="fold"><summary>Previous revision</summary><pre class="preview">${e(row.wiki_before)}</pre></details>` : ""}
@@ -279,17 +298,6 @@ function attemptStages(row, title) {
       ${traces.map((call, index) => `<details id="tool-${index}" class="fold"><summary>${index + 1}. ${e(call.tool)}</summary>
         <h3>Arguments</h3><pre class="preview">${e(displayValue(call.arguments))}</pre>
         <h3>Tool response</h3><pre class="preview">${e(displayValue(call.result))}</pre></details>`).join("")}
-    </details>
-    <details id="comparison" class="fold"><summary id="comparison-toggle">4. Review method and verdict</summary>
-      ${row.execution_status ? `<p class="report-meta">Execution ${stateBadge(row.execution_status)} · Observer ${stateBadge(row.observer_status)}</p>` : ""}
-      ${row.judge_prompt ? `<details id="observer-prompt" class="fold"><summary>Observer prompt and evidence</summary>
-        <p class="muted">${e(row.judge_provider)} · ${e(row.judge_model)}</p>
-        <pre class="preview">${e(row.judge_prompt)}</pre></details>` : ""}
-      ${row.judge_response != null ? `<details id="observer-response" class="fold"><summary>Observer response</summary>
-        <pre class="preview">${e(row.judge_response)}</pre></details>` : ""}
-      <h3>Verdict and deviations</h3>
-      <p>${e(row.judge?.reason || row.detail || "Awaiting comparison.")}</p>
-      ${row.usage?.length ? `<details id="model-usage" class="fold"><summary>Model usage</summary><pre class="preview">${e(displayValue(row.usage))}</pre></details>` : ""}
     </details>
   </article>
 `;
@@ -380,7 +388,6 @@ function attemptMatrix(run, origin) {
         detail.hidden = false;
         for (const id of open) detail.querySelector("#" + CSS.escape(id))?.setAttribute("open", "");
         if (focus) {
-          detail.querySelector(row.status === "fail" || row.status === "error" ? "#comparison" : "#expected-result").open = true;
           detail.querySelector("h2").focus({preventScroll:true});
           detail.scrollIntoView({block:"start"});
         } else if (active) detail.querySelector("#" + CSS.escape(active))?.focus({preventScroll:true});

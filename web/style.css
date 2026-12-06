@@ -191,6 +191,15 @@ tbody tr:hover { background: #f6efe5 }
 .attempt-task > .fold[open] > summary { color: #822c09; background: #fff0e2; padding-inline: 8px; margin-inline: -12px }
 .attempt-task > .fold > details { margin-top: 5px }
 .attempt-task .report-meta { margin-bottom: 9px }
+.attempt-task .attempt-question { font: 650 clamp(16px, 2.4vw, 23px)/1.35 var(--display) }
+.attempt-answer { min-width: 0; padding: 10px 12px; background: #fffdf9; border: 1px solid var(--line); border-top: 3px solid #6659ab; border-radius: 6px }
+.attempt-answer.observed { border-top-color: #bc3400 }
+.attempt-answer h3, .attempt-verdict h3 { margin: 0 0 5px; font-size: 15px }
+.attempt-answer p { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden }
+.attempt-verdict { margin-top: 10px; padding: 12px 14px; background: #fff8f0; border: 1px solid var(--line); border-left: 3px solid var(--accent); border-radius: 6px }
+.attempt-verdict .attempt-reason { font-weight: 650 }
+.attempt-verdict .fold > summary { color: var(--green) }
+
 .attempt-task h2:focus { outline: none }
 .inline-attempt { scroll-margin-top: 16px }
 .attempt-task p { margin: 0; overflow-wrap: anywhere }
