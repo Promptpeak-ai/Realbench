@@ -83,6 +83,20 @@ class RunnerTests(unittest.TestCase):
                 self.assertIn(reply["id"], [doc["id"] for doc in find_documents(case.question)])
         self.assertEqual(tracks, {"ingest", "retrieve"})
 
+    def test_wiki_updates_receive_the_authoritative_document(self):
+        documents = {doc["id"]: doc for doc in DOCS}
+        receipt_cases = []
+        for case in (case for case in CASES if case.track == "ingest"):
+            self.assertEqual(case.input_documents, case.sources, case.id)
+            source = documents[case.input_documents[0]]
+            self.assertEqual(source["order"], case.order, case.id)
+            self.assertEqual(source["release"], 2, case.id)
+            if source["type"] == "Goods receipt":
+                self.assertEqual(case.value, "Closed")
+                self.assertIn("discrepancy is closed", source["body"])
+                receipt_cases.append(case)
+        self.assertEqual(len(receipt_cases), 5)
+
     def test_independent_attempts_run_while_ontology_is_building(self):
         ran_sql = Event()
         completed_build = {"state": "ready"}

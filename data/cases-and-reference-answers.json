@@ -1,5 +1,5 @@
 {
-  "dataset": "cronus-v3",
+  "dataset": "cronus-v4",
   "data": [
     {
       "id": "BC-00",
@@ -201,12 +201,14 @@
       "track": "ingest",
       "question": "Update the wiki for order CR-1044 using the signed receipt. What is the quantity discrepancy's status?",
       "value": "Closed",
-      "sources": "GR-CR-1044",
+      "sources": [
+        "GR-CR-1044"
+      ],
       "order": "CR-1044",
       "answer_kind": "text",
       "accepted_values": [],
       "input_documents": [
-        "INC-116"
+        "GR-CR-1044"
       ]
     },
     {
@@ -512,12 +514,14 @@
       "track": "ingest",
       "question": "Update the wiki for order CR-1048 using the signed receipt. What is the quantity discrepancy's status?",
       "value": "Closed",
-      "sources": "GR-CR-1048",
+      "sources": [
+        "GR-CR-1048"
+      ],
       "order": "CR-1048",
       "answer_kind": "text",
       "accepted_values": [],
       "input_documents": [
-        "INC-120"
+        "GR-CR-1048"
       ]
     },
     {
@@ -820,12 +824,14 @@
       "track": "ingest",
       "question": "Update the wiki for order CR-1052 using the signed receipt. What is the quantity discrepancy's status?",
       "value": "Closed",
-      "sources": "GR-CR-1052",
+      "sources": [
+        "GR-CR-1052"
+      ],
       "order": "CR-1052",
       "answer_kind": "text",
       "accepted_values": [],
       "input_documents": [
-        "INC-124"
+        "GR-CR-1052"
       ]
     },
     {
@@ -1128,12 +1134,14 @@
       "track": "ingest",
       "question": "Update the wiki for order CR-1056 using the signed receipt. What is the quantity discrepancy's status?",
       "value": "Closed",
-      "sources": "GR-CR-1056",
+      "sources": [
+        "GR-CR-1056"
+      ],
       "order": "CR-1056",
       "answer_kind": "text",
       "accepted_values": [],
       "input_documents": [
-        "INC-128"
+        "GR-CR-1056"
       ]
     },
     {
@@ -1436,12 +1444,14 @@
       "track": "ingest",
       "question": "Update the wiki for order CR-1060 using the signed receipt. What is the quantity discrepancy's status?",
       "value": "Closed",
-      "sources": "GR-CR-1060",
+      "sources": [
+        "GR-CR-1060"
+      ],
       "order": "CR-1060",
       "answer_kind": "text",
       "accepted_values": [],
       "input_documents": [
-        "INC-132"
+        "GR-CR-1060"
       ]
     },
     {

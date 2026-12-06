@@ -5,7 +5,7 @@ from datetime import date, timedelta
 from decimal import Decimal
 import random
 
-VERSION = "cronus-v3"
+VERSION = "cronus-v4"
 WAREHOUSE_VERSION = "cronus-v1"
 TRACKS = ("bc", "sql", "ontology", "ingest", "retrieve", "combined")
 LABELS = {
@@ -193,14 +193,14 @@ def build_corpus():
         )
         if index % 4 == 2:
             ingest_question = f"Update the wiki for order {order} using the signed receipt. What is the quantity discrepancy's status?"
-            ingest_value, ingest_source, ingest_kind = "Closed", receipt, "text"
+            ingest_value, ingest_source, ingest_kind = "Closed", (receipt,), "text"
         cases.extend([
             Case(f"BC-{index:02}", "bc", f"What is the net amount in EUR on invoice {late_invoice} for order {order}?",
                  f"{qty * price:.2f}", (late_invoice,), order, "eur"),
             Case(f"SQL-{index:02}", "sql", sql_question, sql_value, sql_sources, order, sql_kind),
             Case(f"AO-{index:02}", "ontology", sql_question, sql_value, sql_sources, order, sql_kind),
             Case(f"IN-{index:02}", "ingest", ingest_question, ingest_value, ingest_source, order, ingest_kind,
-                 input_documents=(reply if index % 2 else ticket,)),
+                 input_documents=ingest_source),
             Case(f"WI-{index:02}", "retrieve", wiki_question, wiki_value, wiki_sources, order, wiki_kind, wiki_aliases),
             Case(f"MX-{index:02}", "combined", f"What is the credit in EUR for the delayed remainder of order {order}? Use the ERP, warehouse, and contract records.",
                  f"{qty * price * percent / 100:.2f}", (late_invoice, shipment_ids[1], contract), order, "eur"),
