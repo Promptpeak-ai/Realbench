@@ -27,7 +27,7 @@ Open an attempt under **Test cases** in Live progress or the report to compare e
 
 Use a current judge model that has passed the acceptance check and record its full identifier when sharing scores. The prepared expectations are reused across candidate models evaluated with the same judge. The current review checks the complete result and its sources for factual regressions, internally contradictory answers, and changes of business status. Equivalent wording and representations can pass. Scores apply to the selected candidate, judge, data, and scoring version.
 
-To check the judge before using it for a release or comparison, the opt-in acceptance check uses 40 labeled SQL, email and Wiki results outside the regular run plan. It tests correct paraphrases and deliberately introduced business errors. It makes paid OpenAI calls. Install the project requirements and provide an OpenAI API key through the environment:
+To check the judge before using it for a release or comparison, the opt-in acceptance check uses 46 labeled results covering all seven areas outside the regular run plan. It tests correct paraphrases and deliberately introduced business errors. It makes paid OpenAI calls. Install the project requirements and provide an OpenAI API key through the environment:
 
 ```sh
 PYTHONPATH=. python3 tests/observer_controls.py gpt-6.2-sol

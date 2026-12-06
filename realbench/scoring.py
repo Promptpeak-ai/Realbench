@@ -23,7 +23,10 @@ REQUIRED_TOOLS = {
 
 
 def expectation_prompt(inputs):
-    if inputs["track"] == "ingest":
+    if inputs["track"] == "email":
+        guidance = ("Describe what the customer can be told about the arrival date at this point in the thread. "
+                    "Allow ordinary customer-service language. Do not require citations or wording from a template.")
+    elif inputs["track"] == "ingest":
         guidance = (
             "State the required page change and its source. Identify the still-valid business facts the page must retain. "
             "Keep proposed or requested actions separate from completed actions."
@@ -52,7 +55,7 @@ def comparison_prompt(case, expected, actual, trace, *, before=None, documents=(
     if case.track == "email":
         evidence["email_thread"] = documents
         review = ("Assess the customer-facing draft against the supplied email thread. A provisional date must "
-                  "remain explicitly unconfirmed unless dispatch confirmed it. Reject invented promises, bookings, "
+                  "remain unconfirmed unless dispatch confirmed it. A polite offer to check, or an ordinary conditional follow-up, is acceptable. Fail a new deadline, guarantee, booking, "
                   "shipment status or receipt. Source IDs are unnecessary in a customer-facing reply.")
     elif before is not None:
         review = (

@@ -197,7 +197,7 @@ def build_corpus():
         confirmed = index % 2 == 0
         email_task = (f"Draft a short reply to the receiving team about the remaining delivery for {order}. "
                       "Give the confirmed arrival date if one is documented. Otherwise explain what is still pending. "
-                      "Do not promise a booking or imply that the goods have arrived.")
+                      "Base operational facts on the thread. Do not invent a deadline, guarantee a booking or imply receipt.")
         email_sources = (reply,) if confirmed else (email,)
         erp_question, erp_value, erp_source, erp_kind = (
             (f"What is the net amount in EUR on invoice {late_invoice} for order {order}?",

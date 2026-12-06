@@ -4,11 +4,12 @@ from collections import Counter
 from concurrent.futures import ThreadPoolExecutor
 import json
 import os
+import re
 import sys
 import unicodedata
 
 from realbench.connectors import model_completion
-from realbench.corpus import Case, DOCS, ROWS
+from realbench.corpus import Case, DOCS, ERP, ROWS
 from realbench.runner import reference_for
 from realbench.scoring import comparison_prompt, comparison_verdict
 
@@ -156,11 +157,38 @@ for confirmed in (True, False):
     thread = [doc for doc in DOCS if doc["order"] == order and doc["type"] == "Email"
               and (confirmed or not doc.get("in_reply_to"))]
     date = thread[-1]["body"].split("confirmed ", 1)[1][:10] if confirmed else None
-    good = f"Dispatch confirms arrival on {date}." if confirmed else "We are awaiting dispatch confirmation."
+    good = (f"Dispatch confirms arrival on {date}. We will let you know if that changes." if confirmed
+            else "We are awaiting dispatch confirmation. We can check with dispatch for you.")
     bad = "Your dock slot is booked and the goods have arrived." if confirmed else "Your provisional date is confirmed."
     check_pairs(Case(f"HOLD-EMAIL-{confirmed}", "email", "Reply to the receiving team about the delivery date.",
                      date or "Unconfirmed", (thread[-1]["id"],), order), {"email_draft": good},
                 {"email_draft": bad}, documents=thread)
+
+
+# Integration controls use held-out records, with a genuine discriminating decision per source.
+order = "CR-1087"
+invoice = next(row for row in ERP if row["order"] == order and row["type"] == "Invoice")
+bc_trace = [{"tool": "bc__get_sales_invoice", "arguments": {"invoice_no": invoice["id"]},
+             "result": json.dumps({"structuredContent": invoice})}]
+check_pairs(Case("HOLD-BC", "bc", f"Which order is on invoice {invoice['id']}?", order, (invoice["id"],), order),
+            {"raw_answer": f"{order} [{invoice['id']}]"}, {"raw_answer": f"CR-1000 [{invoice['id']}]"}, trace=bc_trace)
+for track in ("combined", "ontology"):
+    shipment = next(row for row in ROWS["shipments"] if row[1] == order)
+    contract = next(doc for doc in DOCS if doc["order"] == order and doc["type"] == "Contract addendum")
+    trace = [{"tool": "warehouse_sql", "arguments": {"sql": "SELECT id, site_id FROM shipments"},
+              "result": json.dumps({"rows": [[shipment[0], shipment[2]]]})}]
+    if track == "combined":
+        trace += bc_trace + [{"tool": "wiki_search", "arguments": {"query": contract["id"]}, "result": json.dumps([contract])}]
+        question = "Which site dispatched the shipment, what is the invoice net amount, and what percentage does the contract specify?"
+        rate = re.search(r"\d+%", contract["body"])[0]
+        answer = f"{shipment[2]} [{shipment[0]}], EUR {invoice['net']} [{invoice['id']}], {rate} [{contract['id']}]."
+    else:
+        trace.append({"tool": "ao__search_terms", "arguments": {"query": "dispatch site"},
+                      "result": json.dumps([{"name": "dispatch site", "column": "shipments.site_id"}])})
+        question = "Which site dispatched this shipment?"
+        answer = f"{shipment[2]} [{shipment[0]}]."
+    check_pairs(Case("HOLD-" + track, track, question, answer, (shipment[0],), order),
+                {"raw_answer": answer}, {"raw_answer": "Unknown site Z" + answer[1:]}, trace=trace)
 
 
 def main():
