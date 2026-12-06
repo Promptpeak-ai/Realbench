@@ -1,6 +1,17 @@
 name: Compose smoke test
 on: [push, pull_request]
 jobs:
+  quickstart:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: docker compose up --build -d --wait
+      - name: Verify the default public installation
+        run: |
+          curl -fsS http://127.0.0.1:8080/ | grep -q RealBench
+          curl -fsS http://127.0.0.1:8080/api/meta | python3 -c 'import json,sys; m=json.load(sys.stdin); assert set(m["tracks"]) == {"email","sql","ingest","retrieve"} and m["cases"] == 80'
+      - if: always()
+        run: docker compose down -v
   compose:
     runs-on: ubuntu-latest
     env:

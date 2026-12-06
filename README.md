@@ -4,17 +4,21 @@ RealBench measures how language models handle everyday business work. The CRONUS
 
 ## Start
 
+Install Docker with Compose v2.24 or newer. From a terminal run:
+
 ```sh
+git clone https://github.com/Promptpeak-ai/Realbench.git
+cd Realbench
 docker compose up --build
 ```
 
-Open [http://localhost:8080](http://localhost:8080). Compose starts the web app, benchmark worker, PostgreSQL, the bundled wiki workflow, and Ollama. SQLite stores jobs, attempts, and reports across container restarts. Completed and interrupted runs remain visible in Run history. An upgrade that retires a scoring version leaves unfinished runs from that version interrupted and keeps their recorded evidence and verdicts. Compose binds the interface to loopback by default.
+Open [http://localhost:8080](http://localhost:8080). Compose starts the web app, benchmark worker, PostgreSQL, the bundled wiki workflow, and Ollama. SQLite stores jobs, attempts, and reports across container restarts. Completed and interrupted runs remain visible in Run history. The default installation runs Email reply, Wiki-Ingest, Wiki-Retrieve and Direct SQL. An upgrade that retires a scoring version leaves unfinished runs from that version interrupted and keeps their recorded evidence and verdicts. Compose binds the interface to loopback by default.
 
 ## Run a model
 
 1. Open **Integrations** and enter the keys or tokens you want to use. Stored values are never sent back to the browser. The Docker volume contains the secrets database with restrictive file permissions. It is not encrypted at rest. Administrators may instead set credentials via environment variables from [.env.example](.env.example). Environment values take precedence. Run this as a trusted single-user application.
 2. Under **New run**, select a provider and model for the candidate and for the judge. To reuse a judge across runs, save it under **Settings → Default judge**. Model lists are newest first using provider catalog dates or known local release dates. Undated entries appear last. The judge scores meaning and supporting evidence against the fixture, so semantically equivalent phrasing is accepted. A failed or invalid judge response is reported separately from an incorrect candidate answer.
-3. Under **CRONUS test plan**, select the areas you want to compare. For a first run choose **Email reply**. RealBench runs 20 cases per selected area and three attempts per case, up to four attempts concurrently by default. Change the limit with `REALBENCH_PARALLELISM` in `.env` (1–32). Watch **Live progress**, then open or download the Markdown report. Compare runs using the same dataset, judge configuration and scoring version under **Compare models**. Stable rates use all planned cases. The scored count identifies coverage when infrastructure or judge errors leave cases unresolved.
+3. Under **Choose test areas**, select the areas you want to compare. For a first run choose **Email reply**. RealBench runs 20 cases per selected area and three attempts per case, up to four attempts concurrently by default. Change the limit with `REALBENCH_PARALLELISM` in `.env` (1–32). Watch **Live progress**, then open or download the Markdown report. Compare the latest run per candidate using the same selected areas, dataset, judge configuration and scoring version under **Compare models**. Stable rates use all planned cases. The scored count identifies coverage when infrastructure or judge errors leave cases unresolved.
 4. For local models use **Install local model** in Integrations and then choose the same model identifier under **New run**. Model weights are downloaded on demand into the Compose volume. The bundled Ollama endpoint is the default. Set `LOCAL_BASE_URL` only to use a different OpenAI-compatible endpoint reachable from the worker. Use `LOCAL_API_KEY` if required. OpenRouter automatically routes the selected model. Tool cases require a tool-capable endpoint and show as blocked when none is available. The report lists the upstream inference providers actually used. Set `OPENROUTER_UPSTREAM` only when you want to pin an endpoint for a controlled comparison. Provider credentials can be entered in the UI.
 
 Open an attempt under **Test cases** in Live progress or the report to compare expected and actual answers. The attempt shows its current phase, the first candidate request, source IDs, tool calls, the Observer prompt with the evidence it received, and the verdict with its rationale. Each attempt has its own link.
@@ -66,7 +70,7 @@ The corpus includes 50 synthetic English email threads alongside SOPs, incident 
 - [Warehouse schema and rows](data/warehouse.json), [ERP fixtures](data/business-central.json), [source documents](data/documents.json), [fixed wiki pages](data/wiki-pages.json), [questions and reference answers](data/cases-and-reference-answers.json).
 - Regenerate the exports with `python -m realbench.export`. The built-in corpus is deterministic and contains synthetic records only. Use separate held-out cases for external claims about model quality; the committed references are public benchmark material, not a blind test set.
 - [Design boards](docs/mockups/README.md) include all four original review images. The English interface is implemented in [web](web).
-- Per-attempt reports retain tool traces, source IDs, observed answers, elapsed time, token usage when available, and the judge verdict with its rationale. The app shows provider-reported cost; missing cost is shown as unavailable. Hardware and local energy measurements are not collected in this version.
+- Per-attempt reports retain tool traces, source IDs, observed answers, elapsed time, token usage when available, and the judge verdict with its rationale. The report sums candidate API cost for the answer attempts only when every recorded candidate call supplies a cost. Judge and ontology build costs are outside this figure. Hardware and local energy measurements are not collected in this version.
 
 ## License and publication
 

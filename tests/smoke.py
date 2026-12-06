@@ -53,6 +53,15 @@ catalog = api("data")
 assert len(catalog["erp"]) == 1000
 assert len(catalog["documents"]) >= 250
 assert api("data/sql/shipment_lines")["total"] == 500
+for invalid in ([], ["sql", "sql"], ["unknown"], ["bc"], "sql"):
+    try:
+        api("runs", {"provider": "local", "model": "fixture-candidate",
+                     "judge_provider": "local", "judge_model": "fixture-judge", "track_plan": invalid})
+    except HTTPError as exc:
+        assert exc.code == 400
+    else:
+        raise AssertionError(f"Invalid track selection accepted: {invalid}")
+
 id = api("runs", {"provider": "local", "model": "fixture-candidate",
                   "judge_provider": "local", "judge_model": "fixture-judge"})["id"]
 running = None
@@ -143,3 +152,17 @@ if os.getenv("GITHUB_OUTPUT"):
     with open(os.environ["GITHUB_OUTPUT"], "a") as output:
         print(f"run_id={id}", file=output)
 print(f"Verified complete run {id}, report, API and dataset")
+
+targeted_id = api("runs", {"provider": "local", "model": "fixture-candidate",
+                          "judge_provider": "local", "judge_model": "fixture-judge",
+                          "track_plan": ["email"]})["id"]
+for _ in range(600):
+    targeted = api("runs/" + targeted_id + "?detail=summary")
+    if targeted["state"] == "completed":
+        break
+    time.sleep(0.1)
+assert targeted["state"] == "completed" and targeted["done"] == targeted["total"] == 60
+assert [area["track"] for area in targeted["summary"]] == ["email"]
+draft = api(f"runs/{targeted_id}/attempts/EM-01/1")
+assert draft["actual"]["email_draft"] and "email_thread" in draft["judge_prompt"]
+assert "-R1" not in draft["input"]

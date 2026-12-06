@@ -234,12 +234,14 @@ class Handler(BaseHTTPRequestHandler):
                     return self.send(public_settings(read_settings(db)))
             if path == "/api/runs":
                 with journal() as db:
-                    return self.send([dict(row) for row in db.execute(
+                    rows = db.execute(
                         "SELECT id, created, finished, state, provider, model, plan, total, "
                         "json_extract(settings, '$.scoring') AS scoring, "
                         "json_extract(settings, '$.judge_provider') AS judge_provider, "
-                        "json_extract(settings, '$.judge_model') AS judge_model "
-                        "FROM runs ORDER BY created DESC, rowid DESC")])
+                        "json_extract(settings, '$.judge_model') AS judge_model, "
+                        "json_extract(settings, '$.track_plan') AS track_plan "
+                        "FROM runs ORDER BY created DESC, rowid DESC")
+                    return self.send([{**dict(row), "track_plan": json.loads(row["track_plan"] or "null")} for row in rows])
             if path.startswith("/api/runs/"):
                 ending = path.removeprefix("/api/runs/").split("/")
                 if len(ending) == 4 and ending[1] == "attempts":

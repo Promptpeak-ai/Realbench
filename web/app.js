@@ -127,7 +127,7 @@ function start() {
         </fieldset>
       </div>
       <details class="run-plan">
-        <summary>CRONUS test plan ${meta.parallelism ? `<span class="muted">· ${meta.parallelism} parallel workers</span>` : ""}</summary>
+        <summary>Choose test areas ${meta.parallelism ? `<span class="muted">· ${meta.parallelism} parallel workers</span>` : ""}</summary>
         <ul class="plan-list">${tracks.map(([key, label]) => `<li><label><input type="checkbox" name="area" value="${e(key)}" checked> ${e(label)}</label></li>`).join("")}</ul>
       </details>
       <div class="run-action"><p id="run-readiness" class="muted" aria-live="polite"></p>
@@ -560,14 +560,15 @@ async function report(token, id) {
   if (token !== sequence) return;
   const times = run.results.filter(result => ["pass", "fail"].includes(result.status)).map(result => result.seconds).sort((a, b) => a - b);
   const p95 = times.length ? times[Math.ceil(times.length * 0.95) - 1] + " s" : "—";
-  const costs = run.results.flatMap(row => row.usage).map(item => item.cost_usd).filter(value => typeof value === "number");
+  const candidateCalls = run.results.flatMap(row => row.usage).filter(item => item.role !== "judge");
+  const costs = candidateCalls.map(item => item.cost_usd).filter(value => typeof value === "number");
   const count = run.summary.reduce((sum, item) => sum + item.stable, 0);
   main.innerHTML = heading("Result report", `${run.model} · ${run.provider} · ${run.id} · ${run.scoring}`) +
     `<div class="report-meta">${stateBadge(run.state)}
       ${run.judge_model ? `<span><strong>Judge</strong> ${e(run.judge_model)} · ${e(run.judge_provider)}</span>` : ""}
       ${run.parallelism ? `<span>${run.parallelism} parallel workers</span>` : ""}
     </div>` +
-    metrics([[count, "Stable cases"], [run.done + "/" + run.total, "Processed attempts"], [p95, "p95 scored attempt"], [costs.length ? "$" + costs.reduce((a, b) => a + b, 0).toFixed(4) : "—", "Reported API cost"]]) + `
+    metrics([[count, "Stable cases"], [run.done + "/" + run.total, "Processed attempts"], [p95, "p95 candidate execution"], [costs.length && costs.length === candidateCalls.length ? "$" + costs.reduce((a, b) => a + b, 0).toFixed(4) : "—", "Candidate API cost (attempts)"]]) + `
     <section class="panel"><div class="section-head"><h2>Results by test area</h2><a href="/api/runs/${e(id)}/report.md" class="btn secondary">Download Markdown ↓</a></div>
       ${table("Benchmark results", ["Test area", "Stable rate", "Planned cases", "Failed attempts", "Skipped", "Blocked", "Errors"], run.summary.map(track => [
         e(track.label), score(track), track.planned, track.fail, track.skipped, track.blocked, track.error,
@@ -588,13 +589,15 @@ async function compare(token) {
   const groups = new Map();
   for (const run of recent) {
     if (!run.judge_model) continue;
-    const judge = `${run.judge_model} · ${run.judge_provider}`;
+    const areas = (run.track_plan || []).map(track => meta.tracks[track] || track).join(", ");
+    const judge = `${run.judge_model} · ${run.judge_provider} · ${areas}`;
     if (!groups.has(judge)) groups.set(judge, []);
-    groups.get(judge).push(run);
+    const candidates = groups.get(judge);
+    if (!candidates.some(other => other.provider === run.provider && other.model === run.model)) candidates.push(run);
   }
   main.innerHTML = heading("Compare models", "Stable rates use all planned cases. Use the scored count to spot incomplete runs.") +
     `<section class="panel"><h2>Stable cases by test area</h2>${groups.size
-      ? '<label for="compare-judge">Judge</label><select id="compare-judge"></select><div id="comparison-results"></div>'
+      ? '<label for="compare-judge">Judge and test areas</label><select id="compare-judge"></select><div id="comparison-results"></div>'
       : '<div class="empty"><p>Complete a benchmark run to compare results here.</p><a href="#start" class="btn">New run →</a></div>'}</section>`;
   if (!groups.size) return;
   const picker = document.querySelector("#compare-judge");
@@ -605,7 +608,7 @@ async function compare(token) {
     const target = document.querySelector("#comparison-results");
     target.textContent = "Loading results…";
     try {
-      const confirmed = await Promise.all(groups.get(picker.value).slice(0, 6).map(run => api("runs/" + encodeURIComponent(run.id) + "?detail=summary")));
+      const confirmed = await Promise.all(groups.get(picker.value).map(run => api("runs/" + encodeURIComponent(run.id) + "?detail=summary")));
       if (token !== sequence || currentRequest !== requestId) return;
       const areas = new Map(confirmed.flatMap(run => run.summary.map(track => [track.track, track.label])));
       target.innerHTML = table("Model comparison", ["Test area", ...confirmed.map(run => `${run.model} · ${run.provider}`)], Array.from(areas, ([key, label]) => [

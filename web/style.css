@@ -121,6 +121,7 @@ input[type=checkbox] { width: 17px; min-height: 17px; margin: 0 5px 0 0; accent-
 .run-plan summary::marker, .fold > summary::marker { color: var(--green) }
 .fold[open] > summary { margin-bottom: 10px; border-bottom: 1px solid var(--line) }
 .plan-list { display: flex; flex-wrap: wrap; gap: 7px; list-style: none; padding: 0; margin: 5px 0 13px }
+.plan-list label { display: flex; align-items: center; margin: 0; cursor: pointer }
 .plan-list li { padding: 4px 9px; border: 1px solid var(--line); border-radius: 5px; background: #f0ebe3; font-size: 13px }
 .run-action { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px 14px; margin-top: 14px }
 .run-action p { margin: 0; font-size: 13px }

@@ -2,7 +2,10 @@ services:
   fixture-provider:
     image: python:3.12-slim
     command: ["python", "/tests/fixture_provider.py"]
+    environment:
+      FIXTURE_ERP_FILE: /fixtures/business-central.json
     volumes:
+      - ./data/business-central.json:/fixtures/business-central.json:ro
       - ./tests:/tests:ro
     healthcheck:
       test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8089/v1/models', timeout=2)"]

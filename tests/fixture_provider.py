@@ -1,9 +1,15 @@
 """OpenAI-compatible HTTP fixture for the Compose smoke test."""
 
 import json
+import os
+from pathlib import Path
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from threading import Lock
 import time
+
+
+ERP_FILE = Path(os.getenv("FIXTURE_ERP_FILE", Path(__file__).resolve().parents[1] / "data/business-central.json"))
+ERP = json.loads(ERP_FILE.read_text())["data"]
 
 
 class FixtureProvider(BaseHTTPRequestHandler):
@@ -48,10 +54,21 @@ class FixtureProvider(BaseHTTPRequestHandler):
                                  "annotations": {"readOnlyHint": True},
                                  "inputSchema": {"type": "object", "properties": {"invoice_no": {"type": "string"}},
                                                  "required": ["invoice_no"]}}]}
+            result["tools"].append({"name": "find_sales_documents", "description": "List quotes, orders and invoices by sales order number.",
+                                    "annotations": {"readOnlyHint": True},
+                                    "inputSchema": {"type": "object", "properties": {"order": {"type": "string"}},
+                                                    "required": ["order"]}})
         elif method == "tools/call":
-            assert message["params"] == {"name": "get_sales_invoice", "arguments": {"invoice_no": "RE-3051"}}
-            result = {"structuredContent": {"invoice": "RE-3051", "order": "CR-1042", "net": "800.00",
-                                            "currency": "EUR"}}
+            params = message["params"]
+            args = params["arguments"]
+            if params["name"] == "get_sales_invoice":
+                invoice = next((r for r in ERP if r["type"] == "Invoice" and r["id"] == args.get("invoice_no")), None)
+                result = {"structuredContent": {**invoice, "invoice": invoice["id"]}} if invoice else {"isError": True, "content": [{"type": "text", "text": "Invoice not found"}]}
+            elif params["name"] == "find_sales_documents":
+                result = {"structuredContent": {"records": [r for r in ERP if r["order"] == args.get("order")]}}
+            else:
+                self.send_error(400)
+                return
         else:
             self.send_error(400)
             return

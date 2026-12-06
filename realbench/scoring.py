@@ -96,6 +96,14 @@ def comparison_prompt(case, expected, actual, trace, *, before=None, documents=(
 
 
 
+RECORD_ID = re.compile(r"(?<![A-Z0-9])(?:[A-Z][A-Z0-9]*-)+[A-Z0-9]*[0-9][A-Z0-9-]*")
+DASHES = str.maketrans("‐‑–", "---")
+
+
+def record_ids(text):
+    return set(RECORD_ID.findall(text.upper().translate(DASHES)))
+
+
 def evidence_error(case, actual, trace):
     """Check observable prerequisites before accepting a semantic pass."""
     if case.track not in REQUIRED_TOOLS:
@@ -112,9 +120,8 @@ def evidence_error(case, actual, trace):
     for tool in REQUIRED_TOOLS[case.track]:
         if not any(call["tool"].split("__")[0] == tool for call in successful):
             return f"No successful {tool} call was recorded."
-    answer = json.dumps(actual, ensure_ascii=False).upper().translate(str.maketrans("‐‑–", "---"))
-    records = set(re.findall(r"(?<![A-Z0-9])(?:[A-Z][A-Z0-9]*-)+[A-Z0-9]*[0-9][A-Z0-9-]*", answer))
-    if not any(record in call["result"].upper() for record in records for call in successful):
+    records = record_ids(json.dumps(actual, ensure_ascii=False))
+    if not any(records & record_ids(call["result"]) for call in successful):
         return "The final answer identifies no supporting record from a successful tool result."
     return None
 
