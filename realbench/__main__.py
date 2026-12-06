@@ -10,7 +10,7 @@ from uuid import uuid4
 
 from .corpus import DOCS, ERP, LABELS, TABLES, TRACKS, VERSION
 from .runner import ATTEMPTS, attempt_record, connect, enabled_tracks, parallelism, planned_cases, reference_for, summarize, work
-from .scoring import LEGACY_SCORING, SCORING_VERSION
+from .scoring import LEGACY_SCORING, PREPARED_SCORING, SCORING_VERSION
 from .connectors import Blocked, list_models
 from . import provision
 from . import observer
@@ -182,7 +182,7 @@ def get_attempt(id, case_id, number):
             raise KeyError(case_id)
         attempt = {**attempt_record(case, number), "status": "pending" if live else "unavailable"}
     if ("expected" not in attempt and run["plan"] == VERSION
-            and json.loads(run["settings"]).get("scoring") != SCORING_VERSION and case_id in observer.CASES_BY_ID):
+            and json.loads(run["settings"]).get("scoring") not in {PREPARED_SCORING, SCORING_VERSION} and case_id in observer.CASES_BY_ID):
         attempt["expected"] = reference_for(observer.CASES_BY_ID[case_id])
     return {**attempt, "run_state": run["state"], "provider": run["provider"], "model": run["model"],
             "track_label": LABELS.get(attempt["track"], attempt["track"])}

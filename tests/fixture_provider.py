@@ -43,6 +43,9 @@ class FixtureProvider(BaseHTTPRequestHandler):
                 facts = payload["reference_facts"]
                 answer = json.dumps({"analysis": f"Reference source: {', '.join(facts['sources'])}.",
                                      "outcome": f"Expected: {facts['value']}."})
+            elif prompt.startswith("As the independent Observer"):
+                passed = "wiki_page" in payload["actual"]
+                answer = json.dumps({"pass": passed, "reason": "Fixture verdict."})
             else:
                 checks = {}
                 for key, instruction in payload["criteria"].items():

@@ -20,7 +20,7 @@ def api(path, body=None):
 meta = api("meta")
 assert set(meta["tracks"]) == {"sql", "ontology", "ingest", "retrieve"}
 assert meta["cases"] == 80
-assert meta["scoring"] == "observer-v4"
+assert meta["scoring"] == "observer-v5"
 assert "local" in meta["configured_providers"]
 assert "demo" not in meta["configured_providers"]
 assert {model["id"] for model in api("models?provider=local")["models"]} == {"fixture-candidate", "fixture-judge"}
@@ -100,7 +100,7 @@ for result in run["results"]:
     if result["status"] == "pass":
         assert result["judge"]["pass"]
         assert result["usage"][-1]["role"] == "judge"
-        assert "score_checks" not in result
+    assert "checks" not in result["judge"]
 report = read("/api/runs/" + id + "/report.md")
 assert b"Judge: local / fixture-judge" in report and b"Case analysis" in report
 assert any(row["id"] == id for row in api("runs"))

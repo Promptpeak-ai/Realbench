@@ -11,7 +11,8 @@ import time
 from .connectors import Blocked, InvalidAnswer, MCP, RunOntology, model_completion, parse_object, request
 from .corpus import CASES, DOCS, LABELS, TABLES, TRACKS, VERSION, WIKI
 from .scoring import (
-    ANSWER_FORMATS, CRITERIA_SCORING, PREVIOUS_OBSERVER_SCORING, SCORING_VERSION, expectation_prompt,
+    ANSWER_FORMATS, CRITERIA_SCORING, PREPARED_SCORING, PREVIOUS_OBSERVER_SCORING,
+    SCORING_VERSION, expectation_prompt,
 )
 from .storage import close_evaluated_run, journal, query_warehouse, secret_values
 from . import provision
@@ -76,7 +77,7 @@ def prepare_expectation(case, settings, credentials):
         inputs["source_documents"] = [doc for doc in DOCS if doc["id"] in case.sources]
         if case.order in WIKI and case.track in {"retrieve", "combined"}:
             inputs["wiki_context"] = WIKI[case.order]
-    signature = sha256(json.dumps([VERSION, SCORING_VERSION, inputs], sort_keys=True).encode()).hexdigest()
+    signature = sha256(json.dumps([VERSION, PREPARED_SCORING, inputs], sort_keys=True).encode()).hexdigest()
     with journal() as db:
         row = db.execute("SELECT payload FROM case_expectations WHERE signature=?", (signature,)).fetchone()
     if row:
@@ -333,7 +334,7 @@ def run_plan(run, settings, credentials):
         pending = []
 
         def enqueue(case, ontology=None):
-            if settings.get("scoring") == SCORING_VERSION:
+            if settings.get("scoring") in {PREPARED_SCORING, SCORING_VERSION}:
                 pending.append(pool.submit(run_case, case, run, settings, credentials, ontology))
             else:
                 for attempt in range(1, ATTEMPTS + 1):
@@ -371,7 +372,7 @@ def work():
             credentials = secret_values()
             settings = json.loads(run["settings"])
             if (run["provider"] == "demo" or run["plan"] != VERSION
-                    or settings.get("scoring") not in {SCORING_VERSION, CRITERIA_SCORING, PREVIOUS_OBSERVER_SCORING}):
+                    or settings.get("scoring") not in {SCORING_VERSION, PREPARED_SCORING, CRITERIA_SCORING, PREVIOUS_OBSERVER_SCORING}):
                 with journal() as db:
                     db.execute("UPDATE runs SET state='interrupted', finished=CURRENT_TIMESTAMP WHERE id=?", (run["id"],))
                 continue

@@ -119,3 +119,27 @@ class ObserverTests(unittest.TestCase):
                     "SELECT payload FROM observations ORDER BY run_id, attempt")]
             self.assertEqual([row["reused"] for row in results], [False] * 3 + [True] * 3)
             self.assertEqual([row["expected"]["outcome"] for row in results], ["Use May 27."] * 6)
+
+    def test_v5_keeps_observer_verdict_for_unmodified_wiki_text(self):
+        from realbench.scoring import SCORING_VERSION
+
+        case = next(case for case in CASES if case.id == "IN-02")
+        settings = {**self.settings, "scoring": SCORING_VERSION}
+        previous = "Shipment batch C-326."
+        page = "Batch C‑324 was blocked [INC‑116]. Shipment batch C-326."
+        key = ("run", case.id, 1)
+        step = {**attempt_record(case, 1), "status": "executed", "wiki_revision": 1,
+                "expected": {"outcome": "C-324 was blocked according to INC-116."},
+                "preparation": {"inputs": {"incoming_documents": [{"id": "INC-116"}]}},
+                "usage": [], "tool_calls": []}
+        with patch("realbench.observer.stored_wiki", return_value=(previous, page)), \
+                patch("realbench.observer.review_request", side_effect=AssertionError("Legacy rules called")), \
+                patch("realbench.observer.model_completion",
+                      return_value=('{"pass":true,"reason":"The cited ticket matches."}', self.usage)) as model:
+            result = evaluate(step, settings, {}, key)
+        prompt = model.call_args.args[2]
+        self.assertIn(page, prompt)
+        self.assertIn(step["expected"]["outcome"], prompt)
+        self.assertEqual(result["status"], "pass")
+        self.assertEqual(result["judge"]["reason"], "The cited ticket matches.")
+        self.assertNotIn("checks", result["judge"])
