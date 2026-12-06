@@ -18,6 +18,9 @@ services:
   worker:
     environment:
       LOCAL_BASE_URL: http://fixture-provider:8089/v1
+      REALBENCH_COMPILER_URL: http://fixture-provider:8089
+      REALBENCH_OLLAMA: http://fixture-provider:8089
+      REALBENCH_ONTOLOGY_EMBED_MODEL: nomic-embed-text
   observer:
     environment:
       LOCAL_BASE_URL: http://fixture-provider:8089/v1

@@ -25,6 +25,9 @@ class FixtureProvider(BaseHTTPRequestHandler):
                 peak = self.peak
             self.reply({"peak": peak})
             return
+        if self.path == "/api/tags":
+            self.reply({"models": [{"name": "nomic-embed-text:latest"}]})
+            return
         if self.path != "/v1/models":
             self.send_error(404)
             return
@@ -55,6 +58,15 @@ class FixtureProvider(BaseHTTPRequestHandler):
         self.reply({"jsonrpc": "2.0", "id": message["id"], "result": result})
 
     def do_POST(self):
+        if self.path == "/build":
+            request = json.loads(self.rfile.read(int(self.headers["Content-Length"])))
+            assert request["model"] == "fixture-candidate"
+            self.reply({"state": "ready", "terms": [
+                {"id": 1, "name": "Shipment", "description": "A warehouse dispatch", "synonyms": [],
+                 "attributes": [{"primary_column": {"table_name": "shipments", "column_name": "id"},
+                                 "referenced_columns": [{"table_name": "shipment_lines", "column_name": "shipment_id"}]}]}
+            ]})
+            return
         if self.path == "/mcp":
             return self.mcp()
         if self.path != "/v1/chat/completions":
@@ -88,14 +100,19 @@ class FixtureProvider(BaseHTTPRequestHandler):
                                    else ("warehouse_sql", {"sql": "SELECT id FROM shipments LIMIT 1"}))
                 if "bc__get_sales_invoice" in tools:
                     name, arguments = "bc__get_sales_invoice", {"invoice_no": "RE-3051"}
+                if "ao__search_terms" in tools:
+                    name, arguments = "ao__search_terms", {"query": "shipment"}
                 assert tools[name]["parameters"]["required"] == list(arguments)
                 if request["messages"][-1]["role"] == "tool":
                     result = request["messages"][-1]
                     assert result["tool_call_id"] == request["messages"][-2]["tool_calls"][0]["id"]
                     payload = json.loads(result["content"])
-                    result_key = {"wiki_search": "source_documents", "warehouse_sql": "rows",
-                                  "bc__get_sales_invoice": "structuredContent"}[name]
-                    assert payload[result_key]
+                    if name == "ao__search_terms":
+                        assert payload[0]["name"] == "Shipment"
+                    else:
+                        result_key = {"wiki_search": "source_documents", "warehouse_sql": "rows",
+                                      "bc__get_sales_invoice": "structuredContent"}[name]
+                        assert payload[result_key]
                     answer = json.dumps({"value": "Fixture answer", "sources": []})
                 else:
                     message["tool_calls"] = [{"id": "fixture-call", "type": "function",
