@@ -205,17 +205,9 @@ tbody tr:hover { background: #f6efe5 }
 .attempt-task p { margin: 0; overflow-wrap: anywhere }
 .attempt-task p + p { margin-top: 8px }
 .answer-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-top: 12px }
-.answer-card { border-top: 3px solid #6659ab }
-.answer-card.observed { border-top-color: #bc3400 }
-.answer-card h2 { font-size: 17px }
 .answer-value { margin: 0 0 10px; white-space: pre-wrap; overflow-wrap: anywhere; font: 660 clamp(16px, 2.2vw, 23px)/1.35 var(--display) }
 .source-list { display: flex; flex-wrap: wrap; gap: 5px }
 .source-list li { padding: 3px 6px; border-radius: 4px; background: #ede8fb; color: var(--green); font: 11px/1.5 var(--mono); overflow-wrap: anywhere }
-.verdict-panel p { margin-bottom: 0; overflow-wrap: anywhere }
-.verdict-panel .source-list { margin-top: 8px }
-.attempt-evidence details + details { border-top: 1px solid var(--line) }
-.attempt-evidence details[open] { padding-bottom: 12px }
-.attempt-evidence h3 { font-size: 14px }
 @media (max-width: 990px) { .case-rows > li { grid-template-columns: minmax(0, 1fr) } }
 @media (max-width: 530px) {
   .case-filters { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px }

@@ -254,12 +254,15 @@ function attemptStages(row, title) {
   const expectedText = expectedValue ?? (row.preparation_error ? "Preparation failed." : "Awaiting the expected result.");
   const observedText = actual.wiki_page ? "Saved wiki revision " + row.wiki_revision :
     row.actual ? displayValue(actualValue) : answerAvailable ? "Awaiting an answer." : "No candidate answer recorded.";
+  const wikiExcerpt = actual.wiki_page?.split("\n").map(line => line.trim())
+    .find(line => line && !/^(?:#|```|---$)/.test(line))?.replace(/[*`]/g, "");
   const verdictReason = row.judge?.reason || row.detail || "Awaiting comparison.";
   return `<article class="panel attempt-task"><div class="section-head"><h2 tabindex="-1">${e(title)}</h2>${badge(status, states[row.status] || "")}</div>
     <p class="attempt-question">${e(row.question)}</p>
     <div class="answer-grid">
       <div class="attempt-answer"><h3>Expected result</h3><p>${e(displayValue(expectedText))}</p></div>
-      <div class="attempt-answer observed"><h3>Actual result</h3><p>${e(observedText)}</p></div>
+      <div class="attempt-answer observed"><h3>Actual result${wikiExcerpt ? ' <span class="muted">· wiki excerpt</span>' : ""}</h3>
+        <p>${e(wikiExcerpt || observedText)}</p></div>
     </div>
     <section id="comparison" class="attempt-verdict" aria-labelledby="verdict-heading">
       <h3 id="verdict-heading">Observer verdict</h3>
