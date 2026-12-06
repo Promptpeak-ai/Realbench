@@ -243,8 +243,7 @@ function sourceList(values) {
 function attemptStages(row, title) {
   const expected = row.expected || {};
   const actual = row.actual || {};
-  const expectedValue = row.preparation_error ? null : expected.outcome ?? expected.value ??
-    (typeof row.expected === "string" ? row.expected : null);
+  const expectedValue = row.preparation_error ? null : expected.outcome ?? expected.value;
   const preparation = row.preparation;
   const actualValue = actual.value ?? actual.raw_answer ?? actual.protocol_note ??
     (Object.keys(actual).length ? actual : "Awaiting an answer.");
@@ -283,13 +282,8 @@ function attemptStages(row, title) {
     </details>
     <details id="comparison" class="fold"><summary id="comparison-toggle">4. Comparison and verdict</summary>
       ${row.execution_status ? `<p class="report-meta">Execution ${stateBadge(row.execution_status)} · Observer ${stateBadge(row.observer_status)}</p>` : ""}
-      <p>${e(row.judge?.reason || row.review?.reason || row.detail || (row.score_checks ? "Recorded checks" : "Awaiting comparison."))}</p>
-      ${row.judge || row.review ? `<p class="muted">${e((row.judge || row.review).model)}</p>` : ""}
-      ${row.judge?.checks ? `<details id="judge-criteria" class="fold"><summary>Observer criteria</summary><ul>${Object.entries(row.judge.checks).map(([name, check]) =>
-        `<li><strong>${e(name)} · ${check.pass === null ? "unverified" : check.pass ? "pass" : "fail"}</strong>
-          <p>${e(check.reason)}</p>${check.evidence ? `<blockquote>${e(check.evidence)}</blockquote>` : ""}</li>`).join("")}</ul></details>` : ""}
-      ${row.score_checks ? `<ul class="source-list">${Object.entries(row.score_checks).map(([name, ok]) =>
-        `<li>${e(name)}: ${ok ? "pass" : "fail"}</li>`).join("")}</ul>` : ""}
+      <p>${e(row.judge?.reason || row.detail || "Awaiting comparison.")}</p>
+      ${row.judge ? `<p class="muted">${e(row.judge.model)}</p>` : ""}
       ${row.usage?.length ? `<details id="model-usage" class="fold"><summary>Model usage</summary><pre class="preview">${e(displayValue(row.usage))}</pre></details>` : ""}
     </details>
   </article>
@@ -546,7 +540,6 @@ async function report(token, id) {
   const costs = run.results.flatMap(row => row.usage).map(item => item.cost_usd).filter(value => typeof value === "number");
   const count = run.summary.reduce((sum, item) => sum + item.stable, 0);
   main.innerHTML = heading("Result report", `${run.model} · ${run.provider} · ${run.id} · ${run.scoring}`) +
-    (run.provider === "demo" ? '<p class="notice">Archived simulation · illustrative results.</p>' : "") +
     `<div class="report-meta">${stateBadge(run.state)}
       ${run.judge_model ? `<span><strong>Judge</strong> ${e(run.judge_model)} · ${e(run.judge_provider)}</span>` : ""}
       ${run.parallelism ? `<span>${run.parallelism} parallel workers</span>` : ""}

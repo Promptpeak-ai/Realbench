@@ -364,8 +364,7 @@ def work():
         try:
             credentials = secret_values()
             settings = json.loads(run["settings"])
-            if (run["provider"] == "demo" or run["plan"] != VERSION
-                    or settings.get("scoring") != SCORING_VERSION):
+            if run["plan"] != VERSION or settings.get("scoring") != SCORING_VERSION:
                 with journal() as db:
                     db.execute("UPDATE runs SET state='interrupted', finished=CURRENT_TIMESTAMP WHERE id=?", (run["id"],))
                 continue

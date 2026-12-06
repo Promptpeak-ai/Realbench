@@ -9,8 +9,8 @@ from urllib.parse import parse_qs, urlsplit
 from uuid import uuid4
 
 from .corpus import CASES_BY_ID, DOCS, ERP, LABELS, TABLES, TRACKS, VERSION
-from .runner import ATTEMPTS, attempt_record, connect, enabled_tracks, parallelism, planned_cases, reference_for, summarize, work
-from .scoring import LEGACY_SCORING, SCORING_VERSION, SCORING_WITH_EXPECTATIONS
+from .runner import ATTEMPTS, attempt_record, connect, enabled_tracks, parallelism, planned_cases, summarize, work
+from .scoring import SCORING_VERSION
 from .connectors import Blocked, list_models
 from . import provision
 from . import observer
@@ -49,10 +49,6 @@ def report(run):
         lines[2:2] = [f"Judge: {safe(run['judge_provider'])} / {safe(run['judge_model'])}", ""]
     if run["parallelism"]:
         lines[2:2] = [f"Parallel workers: {run['parallelism']}", ""]
-    if run["review_provider"]:
-        lines[2:2] = [f"Historical review model: {safe(run['review_provider'])} / {safe(run['review_model'])}", ""]
-    if run["provider"] == "demo":
-        lines[2:2] = ["**Simulation. These values are illustrative.**", ""]
     for track in run["summary"]:
         lines.append("| " + " | ".join(str(track[key]) for key in
                      ("label", "stable", "eligible", "planned", "fail", "skipped", "blocked", "error")) + " |")
@@ -87,21 +83,9 @@ def report(run):
             lines.append("  - Tool protocol: native API tool calling.")
         if "wiki_revision" in row:
             lines.append(f"  - Wiki revision: {row['wiki_revision']}.")
-        checks = row.get("score_checks")
-        if checks:
-            lines.append("  - Checks: " + ", ".join(f"{key}={'pass' if value else 'fail'}" for key, value in checks.items()))
-        judge = row.get("judge")
-        if judge:
+        if judge := row.get("judge"):
             lines.append(f"  - Judge ({safe(judge['provider'])}/{safe(judge['model'])}): "
                          f"{'pass' if judge['pass'] else 'fail'}. {safe(judge['reason'])}")
-            for name, criterion in judge.get("checks", {}).items():
-                status = {True: "pass", False: "fail", None: "unverified"}[criterion["pass"]]
-                quote = f" Evidence: {safe(criterion['evidence'])}" if criterion["evidence"] else ""
-                lines.append(f"    - {safe(name)} · {status}. {safe(criterion['reason'])}{quote}")
-        review = row.get("review")
-        if review:
-            lines.append(f"  - Historical review ({safe(review['provider'])}/{safe(review['model'])}): "
-                         f"{'pass' if review['pass'] else 'fail'}. {safe(review.get('reason', ''))}")
         for call in row["tool_calls"]:
             lines.append(f"  - Tool: {safe(call['tool'])}. Arguments: {safe(call['arguments'])}.")
     return "\n".join(lines) + "\n"
@@ -131,11 +115,10 @@ def get_run(id, summary_only=False, include_attempts=False):
         ontology = {key: ontology.get(key) for key in ("state", "detail")}
     run.update(done=len(results), execution_done=len(results) + pending_count, observer_pending=pending_count if settings.get("scoring") == SCORING_VERSION else 0,
                summary=summarize(results, settings.get("track_plan", TRACKS)),
-               scoring=settings.get("scoring", LEGACY_SCORING),
+               scoring=settings.get("scoring"),
                parallelism=settings.get("parallelism"),
                judge_provider=settings.get("judge_provider", ""), judge_model=settings.get("judge_model", ""),
-               ontology=ontology,
-               review_provider=settings.get("review_provider", ""), review_model=settings.get("review_model", ""))
+               ontology=ontology)
     if not summary_only:
         run["results"] = results
     if include_attempts:
@@ -191,9 +174,6 @@ def get_attempt(id, case_id, number):
                 or not 1 <= number <= ATTEMPTS):
             raise KeyError(case_id)
         attempt = {**attempt_record(case, number), "status": "pending" if live else "unavailable"}
-    if ("expected" not in attempt and run["plan"] == VERSION
-            and settings.get("scoring") not in SCORING_WITH_EXPECTATIONS and case):
-        attempt["expected"] = reference_for(case)
     return {**attempt, "run_state": run["state"], "provider": run["provider"], "model": run["model"],
             "track_label": LABELS.get(attempt["track"], attempt["track"])}
 
@@ -252,10 +232,10 @@ class Handler(BaseHTTPRequestHandler):
                 with journal() as db:
                     return self.send([dict(row) for row in db.execute(
                         "SELECT id, created, finished, state, provider, model, plan, total, "
-                        "COALESCE(json_extract(settings, '$.scoring'), ?) AS scoring, "
+                        "json_extract(settings, '$.scoring') AS scoring, "
                         "json_extract(settings, '$.judge_provider') AS judge_provider, "
                         "json_extract(settings, '$.judge_model') AS judge_model "
-                        "FROM runs ORDER BY created DESC, rowid DESC", (LEGACY_SCORING,))])
+                        "FROM runs ORDER BY created DESC, rowid DESC")])
             if path.startswith("/api/runs/"):
                 ending = path.removeprefix("/api/runs/").split("/")
                 if len(ending) == 4 and ending[1] == "attempts":

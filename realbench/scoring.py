@@ -8,8 +8,6 @@ from .connectors import InvalidAnswer, parse_object
 SCORING_VERSION = "observer-v5"
 # Preserve the existing keys for stored expectations.
 EXPECTATION_CACHE_VERSION = "observer-v4"
-LEGACY_SCORING = "legacy-v1"
-SCORING_WITH_EXPECTATIONS = frozenset({EXPECTATION_CACHE_VERSION, SCORING_VERSION})
 ANSWER_FORMATS = {
     "count": "a whole number of units",
     "eur": "an amount in EUR",

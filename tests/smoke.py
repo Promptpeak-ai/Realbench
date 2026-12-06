@@ -22,9 +22,8 @@ assert set(meta["tracks"]) == {"sql", "ontology", "ingest", "retrieve"}
 assert meta["cases"] == 80
 assert meta["scoring"] == "observer-v5"
 assert "local" in meta["configured_providers"]
-assert "demo" not in meta["configured_providers"]
 assert {model["id"] for model in api("models?provider=local")["models"]} == {"fixture-candidate", "fixture-judge"}
-for provider, error in (("local", "judge"), ("demo", "supported provider")):
+for provider, error in (("local", "judge"), ("unknown", "supported provider")):
     try:
         api("runs", {"provider": provider, "model": "fixture-candidate"})
     except HTTPError as exc:
@@ -40,7 +39,6 @@ assert settings["credentials"]["OPENAI_API_KEY"] is True
 assert "fixture-local-test-value" not in json.dumps(settings)
 settings = api("settings", {"credentials": {"OPENAI_API_KEY": None}})
 assert settings["credentials"]["OPENAI_API_KEY"] is configured_before
-assert "review_provider" not in settings and "review_model" not in settings
 api("settings", {"bc_url": "https://example.com/mcp", "bc_tools": ""})
 assert "bc" not in api("meta")["tracks"]
 api("settings", {"bc_tools": "list_sales_orders"})
