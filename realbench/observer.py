@@ -5,15 +5,11 @@ import json
 import time
 
 from .connectors import Blocked, InvalidAnswer, model_completion
-from .corpus import CASES
+from .corpus import CASES_BY_ID
+from . import legacy_scoring
 from .runner import parallelism, reference_for, wiki_input
-from .scoring import (
-    PREPARED_SCORING, PREVIOUS_OBSERVER_SCORING, SCORING_VERSION, comparison_prompt,
-    comparison_verdict, judge_verdict, review_request, v2_judge_prompt, v2_wiki_judge_prompt,
-)
+from .scoring import SCORING_VERSION, SCORING_WITH_EXPECTATIONS, comparison_prompt, comparison_verdict
 from .storage import close_evaluated_run, journal, secret_values
-
-CASES_BY_ID = {case.id: case for case in CASES}
 
 
 def stored_wiki(key, revision):
@@ -31,36 +27,33 @@ def stored_wiki(key, revision):
 def evaluate(step, settings, credentials, key):
     result = dict(step)
     case = CASES_BY_ID[result["id"]]
-    reference = result.setdefault("expected", reference_for(case))
+    if "expected" not in result:
+        result["expected"] = reference_for(case)
+    reference = result["expected"]
     result["execution_status"] = result["status"]
     if result["status"] != "executed":
         result["observer_status"] = "skipped"
         return result
     started = time.monotonic()
     scoring = settings.get("scoring")
-    v2 = scoring == PREVIOUS_OBSERVER_SCORING
-    simple = scoring == SCORING_VERSION
     try:
         before, documents = None, ()
         if case.track == "ingest":
             before, page = stored_wiki(key, result["wiki_revision"])
             documents = (result["preparation"]["inputs"]["incoming_documents"]
-                         if scoring in {PREPARED_SCORING, SCORING_VERSION} else wiki_input(case)[1])
+                         if scoring in SCORING_WITH_EXPECTATIONS else wiki_input(case)[1])
             result.update(actual={"wiki_page": page}, wiki_before=before)
-        if simple:
+        if scoring == SCORING_VERSION:
             prompt = comparison_prompt(case, reference, result["actual"], result["tool_calls"],
                                        before=before, documents=documents)
-        elif v2 and before is not None:
-            prompt = v2_wiki_judge_prompt(case, reference, before, page, documents)
-        elif v2:
-            prompt = v2_judge_prompt(case, reference, result["actual"], result["tool_calls"], [])
+            parse_verdict, max_tokens = comparison_verdict, 1300
         else:
-            prompt, criteria = review_request(case, reference, result["actual"], result["tool_calls"],
-                                              before=before, documents=documents)
+            prompt, parse_verdict, max_tokens = legacy_scoring.observer_request(
+                scoring, case, reference, result["actual"], result["tool_calls"], before=before, documents=documents)
         provider, model = settings["judge_provider"], settings["judge_model"]
-        raw, usage = model_completion(provider, model, prompt, credentials, max_tokens=1300 if simple or v2 else 2600)
+        raw, usage = model_completion(provider, model, prompt, credentials, max_tokens=max_tokens)
         result["usage"] = [*result["usage"], {**usage, "role": "judge"}]
-        verdict = comparison_verdict(raw) if simple or v2 else judge_verdict(raw, criteria)
+        verdict = parse_verdict(raw)
         result.update(status="pass" if verdict["pass"] else "fail", observer_status="completed",
                       judge={"provider": provider, "model": model, **verdict})
     except (Blocked, InvalidAnswer) as exc:

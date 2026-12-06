@@ -9,7 +9,6 @@ x-app: &app
     REALBENCH_COMPILER_URL: http://ontology-compiler:3010
     REALBENCH_ONTOLOGY_TIMEOUT_SECONDS: ${REALBENCH_ONTOLOGY_TIMEOUT_SECONDS:-2700}
     REALBENCH_OLLAMA: http://ollama:11434
-    REALBENCH_ONTOLOGY_CHAT_MODEL: ${ONTOLOGY_CHAT_MODEL:-qwen3:4b}
     REALBENCH_ONTOLOGY_EMBED_MODEL: ${ONTOLOGY_EMBED_MODEL:-nomic-embed-text}
     POSTGRES_URL: postgresql://realbench:realbench@postgres:5432/cronus
     POSTGRES_READ_URL: postgresql://bench_reader:bench_reader@postgres:5432/cronus

@@ -8,9 +8,9 @@ import sys
 from urllib.parse import parse_qs, urlsplit
 from uuid import uuid4
 
-from .corpus import DOCS, ERP, LABELS, TABLES, TRACKS, VERSION
+from .corpus import CASES_BY_ID, DOCS, ERP, LABELS, TABLES, TRACKS, VERSION
 from .runner import ATTEMPTS, attempt_record, connect, enabled_tracks, parallelism, planned_cases, reference_for, summarize, work
-from .scoring import LEGACY_SCORING, PREPARED_SCORING, SCORING_VERSION
+from .scoring import LEGACY_SCORING, SCORING_VERSION, SCORING_WITH_EXPECTATIONS
 from .connectors import Blocked, list_models
 from . import provision
 from . import observer
@@ -173,6 +173,8 @@ def get_attempt(id, case_id, number):
                 if page:
                     snapshot["actual"] = {"wiki_page": page[0]}
     live = run["state"] in {"running", "queued"}
+    settings = json.loads(run["settings"]) if run["plan"] == VERSION else {}
+    case = CASES_BY_ID.get(case_id)
     if result:
         attempt = json.loads(result[0])
     elif evaluation:
@@ -181,15 +183,13 @@ def get_attempt(id, case_id, number):
     elif draft:
         attempt = {**json.loads(draft[0]), "status": "running" if live else "unavailable"}
     else:
-        settings = json.loads(run["settings"])
-        cases = planned_cases(settings.get("track_plan", TRACKS)) if run["plan"] == VERSION else ()
-        case = next((case for case in cases if case.id == case_id), None)
-        if not case or not 1 <= number <= ATTEMPTS:
+        if (run["plan"] != VERSION or not case or case.track not in settings.get("track_plan", TRACKS)
+                or not 1 <= number <= ATTEMPTS):
             raise KeyError(case_id)
         attempt = {**attempt_record(case, number), "status": "pending" if live else "unavailable"}
     if ("expected" not in attempt and run["plan"] == VERSION
-            and json.loads(run["settings"]).get("scoring") not in {PREPARED_SCORING, SCORING_VERSION} and case_id in observer.CASES_BY_ID):
-        attempt["expected"] = reference_for(observer.CASES_BY_ID[case_id])
+            and settings.get("scoring") not in SCORING_WITH_EXPECTATIONS and case):
+        attempt["expected"] = reference_for(case)
     return {**attempt, "run_state": run["state"], "provider": run["provider"], "model": run["model"],
             "track_label": LABELS.get(attempt["track"], attempt["track"])}
 

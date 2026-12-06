@@ -5,7 +5,7 @@ import unittest
 
 from realbench.connectors import InvalidAnswer
 from realbench.corpus import Case
-from realbench.scoring import judge_verdict, review_request
+from realbench.legacy_scoring import judge_verdict, review_request
 
 
 class ScoringTests(unittest.TestCase):

@@ -1,6 +1,6 @@
 """Run the same cases across providers and keep a durable per-attempt journal."""
 
-from collections import defaultdict
+from collections import Counter, defaultdict
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from hashlib import sha256
 import json
@@ -12,10 +12,8 @@ from .connectors import (
     Blocked, InvalidAnswer, MCP, RunOntology, ToolConversation, model_completion, parse_object, request, text_tool,
 )
 from .corpus import CASES, DOCS, LABELS, TABLES, TRACKS, VERSION, WIKI
-from .scoring import (
-    ANSWER_FORMATS, CRITERIA_SCORING, PREPARED_SCORING, PREVIOUS_OBSERVER_SCORING,
-    SCORING_VERSION, expectation_prompt,
-)
+from .legacy_scoring import RUNNABLE_SCORING
+from .scoring import ANSWER_FORMATS, EXPECTATION_CACHE_VERSION, SCORING_WITH_EXPECTATIONS, expectation_prompt
 from .storage import close_evaluated_run, journal, query_warehouse, secret_values
 from . import provision
 
@@ -80,7 +78,7 @@ def prepare_expectation(case, settings, credentials):
         inputs["source_documents"] = [doc for doc in DOCS if doc["id"] in case.sources]
         if case.order in WIKI and case.track in {"retrieve", "combined"}:
             inputs["wiki_context"] = WIKI[case.order]
-    signature = sha256(json.dumps([VERSION, PREPARED_SCORING, inputs], sort_keys=True).encode()).hexdigest()
+    signature = sha256(json.dumps([VERSION, EXPECTATION_CACHE_VERSION, inputs], sort_keys=True).encode()).hexdigest()
     with journal() as db:
         row = db.execute("SELECT payload FROM case_expectations WHERE signature=?", (signature,)).fetchone()
     if row:
@@ -337,7 +335,7 @@ def run_plan(run, settings, credentials):
         pending = []
 
         def enqueue(case, ontology=None):
-            if settings.get("scoring") in {PREPARED_SCORING, SCORING_VERSION}:
+            if settings.get("scoring") in SCORING_WITH_EXPECTATIONS:
                 pending.append(pool.submit(run_case, case, run, settings, credentials, ontology))
             else:
                 for attempt in range(1, ATTEMPTS + 1):
@@ -375,7 +373,7 @@ def work():
             credentials = secret_values()
             settings = json.loads(run["settings"])
             if (run["provider"] == "demo" or run["plan"] != VERSION
-                    or settings.get("scoring") not in {SCORING_VERSION, PREPARED_SCORING, CRITERIA_SCORING, PREVIOUS_OBSERVER_SCORING}):
+                    or settings.get("scoring") not in RUNNABLE_SCORING):
                 with journal() as db:
                     db.execute("UPDATE runs SET state='interrupted', finished=CURRENT_TIMESTAMP WHERE id=?", (run["id"],))
                 continue
@@ -393,17 +391,18 @@ def work():
                 db.execute("UPDATE runs SET state=?, finished=CURRENT_TIMESTAMP WHERE id=?", (state, run["id"]))
 
 def summarize(results, tracks=TRACKS):
+    by_track = defaultdict(lambda: defaultdict(list))
+    for result in results:
+        by_track[result["track"]][result["id"]].append(result["status"])
+    planned = Counter(case.track for case in CASES)
     totals = []
     for track in tracks:
-        cases = defaultdict(list)
-        for result in results:
-            if result["track"] == track:
-                cases[result["id"]].append(result)
-        eligible = [items for items in cases.values() if len(items) == ATTEMPTS and
-                    all(item["status"] in {"pass", "fail"} for item in items)]
-        stable = sum(all(item["status"] == "pass" for item in items) for items in eligible)
-        counts = {status: sum(item["status"] == status for items in cases.values() for item in items)
-                  for status in ("pass", "fail", "skipped", "blocked", "error")}
+        cases = by_track[track].values()
+        eligible = [statuses for statuses in cases if len(statuses) == ATTEMPTS
+                    and all(status in {"pass", "fail"} for status in statuses)]
+        stable = sum(all(status == "pass" for status in statuses) for statuses in eligible)
+        counts = Counter(status for statuses in cases for status in statuses)
         totals.append(dict(track=track, label=LABELS[track], stable=stable, eligible=len(eligible),
-                           planned=sum(case.track == track for case in CASES), **counts))
+                           planned=planned[track], **{status: counts[status] for status in
+                                                     ("pass", "fail", "skipped", "blocked", "error")}))
     return totals

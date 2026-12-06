@@ -55,7 +55,7 @@ def build_corpus():
     rows["sites"] = [("N", "North"), ("W", "West")]
     rows["items"] = [(f"A-{index}", name) for index, name in enumerate(
         ["Pipe coupling", "Seal", "Valve", "Flange", "Pressure gauge"], 274)]
-    erp, docs, cases, metadata, wiki = [], [], [], {}, {}
+    erp, docs, cases, wiki = [], [], [], {}
     archive = ("SOP-QM-07-v21", "SOP-QM-07-v22")
     for doc_id, version, effective, role in [
         (archive[0], "2.1", "2026-01-01", "Warehouse manager"),
@@ -99,7 +99,6 @@ def build_corpus():
         rows["holds"].append((f"H-{order}", f"Q-{order}", "Dimensional deviation", start + timedelta(days=1)))
         if index % 2:
             rows["release_events"].append((f"R-{order}", f"H-{order}", start + timedelta(days=12), "Quality manager"))
-        metadata[order] = dict(shipment=shipment_ids[1], quantity=qty, invoice=late_invoice, credit=f"{qty * price * percent / 100:.2f}", percent=percent)
         if index >= 50:
             continue
         email, reply = f"EM-{order}", f"EM-{order}-R1"
@@ -175,8 +174,10 @@ def build_corpus():
                  input_documents=(reply if index % 2 else ticket,)),
             Case(f"WI-{index:02}", "retrieve", wiki_question, wiki_value, wiki_sources, order, wiki_kind, wiki_aliases),
             Case(f"MX-{index:02}", "combined", f"What is the credit in EUR for the delayed remainder of order {order}? Use the ERP, warehouse, and contract records.",
-                 metadata[order]["credit"], (late_invoice, shipment_ids[1], contract), order, "eur"),
+                 f"{qty * price * percent / 100:.2f}", (late_invoice, shipment_ids[1], contract), order, "eur"),
         ])
-    return rows, erp, docs, wiki, metadata, tuple(cases)
+    return rows, erp, docs, wiki, tuple(cases)
 
-ROWS, ERP, DOCS, WIKI, METADATA, CASES = build_corpus()
+ROWS, ERP, DOCS, WIKI, CASES = build_corpus()
+
+CASES_BY_ID = {case.id: case for case in CASES}

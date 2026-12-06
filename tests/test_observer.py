@@ -133,7 +133,7 @@ class ObserverTests(unittest.TestCase):
                 "preparation": {"inputs": {"incoming_documents": [{"id": "INC-116"}]}},
                 "usage": [], "tool_calls": []}
         with patch("realbench.observer.stored_wiki", return_value=(previous, page)), \
-                patch("realbench.observer.review_request", side_effect=AssertionError("Legacy rules called")), \
+                patch("realbench.legacy_scoring.observer_request", side_effect=AssertionError("Legacy rules called")), \
                 patch("realbench.observer.model_completion",
                       return_value=('{"pass":true,"reason":"The cited ticket matches."}', self.usage)) as model:
             result = evaluate(step, settings, {}, key)
